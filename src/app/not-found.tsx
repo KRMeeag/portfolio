@@ -6,6 +6,7 @@ import { ErrorLayout } from '@/features/errors/error-layout';
 import styles from '@/features/errors/error-layout.module.css';
 import { NotFoundScene } from '@/features/errors/not-found-scene';
 import { errors, resume, site, ui } from '@/lib/content';
+import { routes } from '@/lib/routes';
 
 export const metadata: Metadata = { title: errors.notFound.title };
 
@@ -26,7 +27,7 @@ export default function NotFound() {
       scene={<NotFoundScene />}
     >
       <div className={styles.buttons}>
-        <a href="/" className={buttonStyles('solid', 'large')}>
+        <a href={routes.start} className={buttonStyles('solid', 'large')}>
           {home}
           <Icon name="arrow" />
         </a>
