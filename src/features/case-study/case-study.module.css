@@ -1,0 +1,50 @@
+.columns {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.words {
+  min-width: 0;
+  padding: 0 20px;
+}
+
+.links {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 88,
+    'opsz' 48;
+  line-height: 1.2;
+  letter-spacing: 0.004em;
+}
+
+@media (width >= 56.25rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    max-width: none;
+  }
+
+  .words {
+    padding: 0 clamp(28px, 4vw, 64px) 0 56px;
+  }
+
+  /* The first and the last stop fill the screen, so the panel can stop beside them. */
+  .words > section:first-child > :first-child,
+  .words > section:last-child > :last-child {
+    min-height: 100svh;
+    scroll-margin-top: 0;
+  }
+}
+
+@media (width >= 56.25rem) and (scripting: none) {
+  .columns {
+    grid-template-columns: minmax(0, 760px);
+  }
+}
+
+@media (width >= 75rem) {
+  .words {
+    padding-left: 88px;
+  }
+}
