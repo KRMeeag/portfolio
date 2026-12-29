@@ -92,10 +92,15 @@
             "ink": {
               "description": "Of the words printed on it",
               "$ref": "#/$defs/__schema1"
+            },
+            "picture": {
+              "description": "Shown when 3D doesn’t work",
+              "$ref": "#/$defs/__schema5"
             }
           },
           "required": [
-            "kind"
+            "kind",
+            "picture"
           ],
           "additionalProperties": false
         },
@@ -113,7 +118,7 @@
               "maxItems": 2,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema5"
+                "$ref": "#/$defs/__schema6"
               }
             },
             "note": {
@@ -124,7 +129,7 @@
               "minItems": 1,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "project": {
@@ -155,12 +160,15 @@
       "$ref": "#/$defs/__schema2"
     },
     "__schema5": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "A picture in the public folder. For example /images/awards/codex.webp"
+    },
+    "__schema6": {
       "type": "object",
       "properties": {
         "src": {
-          "type": "string",
-          "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
-          "description": "A picture in the public folder. For example /images/awards/codex.webp"
+          "$ref": "#/$defs/__schema5"
         },
         "alt": {
           "description": "What the picture shows, for people who can’t see it",
@@ -173,7 +181,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema6": {
+    "__schema7": {
       "type": "object",
       "properties": {
         "heading": {

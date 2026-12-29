@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
 import { About } from '@/features/about/about';
+import { Awards } from '@/features/awards/awards';
 import { Career } from '@/features/career/career';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
@@ -54,6 +55,7 @@ export default function Page() {
         <Projects />
         <Skills />
         <Career />
+        <Awards />
       </main>
     </>
   );
