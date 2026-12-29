@@ -52,6 +52,7 @@ export function Cover({ project, stops }: Props) {
               alt={alt}
               background={skim.pictureBackground}
               sizes="(min-width: 56.25rem) 52vw, 86vw"
+              isFirst
               labels={ui.pictures}
               className={styles.frame}
             />

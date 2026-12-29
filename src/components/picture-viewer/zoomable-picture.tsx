@@ -25,6 +25,8 @@ type Props = {
   sizes: string;
   /** The part to show, when the frame is smaller than the picture. */
   focus?: Focus;
+  /** Loads before everything else, for the picture that a visitor sees first. */
+  isFirst?: boolean;
   labels: { open: string; close: string };
   className?: string;
 };
@@ -47,6 +49,7 @@ export function ZoomablePicture({
   edge,
   sizes,
   focus,
+  isFirst,
   labels,
   className = '',
 }: Props) {
@@ -122,7 +125,13 @@ export function ZoomablePicture({
         data-open={Boolean(size)}
         onClick={open}
       >
-        <Image {...picture} alt={alt} sizes={sizes} />
+        <Image
+          {...picture}
+          alt={alt}
+          sizes={sizes}
+          loading={isFirst ? 'eager' : 'lazy'}
+          fetchPriority={isFirst ? 'high' : 'auto'}
+        />
         <span className="sr-only">. {labels.open}</span>
         <span className={styles.hint}>
           <Icon name="expand" size={18} />
