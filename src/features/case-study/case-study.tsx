@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 import { caseStudies, ui, type Evidence as Content, type Project } from '@/lib/content';
 import { caseStudySections } from '@/lib/content/options';
 import { getPicture } from '@/lib/pictures';
-import { routes } from '@/lib/routes';
 import { Block } from './block';
 import { getBlocks, getStops } from './blocks';
 import styles from './case-study.module.css';
@@ -99,7 +98,7 @@ export function CaseStudy({ project, next }: Props) {
           </Panel>
         </div>
       </main>
-      <NextSteps next={next} contact={`${routes.skim}#contact`} />
+      <NextSteps next={next} />
     </div>
   );
 }
