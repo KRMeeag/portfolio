@@ -23,7 +23,7 @@ A portfolio for a software engineer who also likes making things and IoT. It is 
 - **Author**: every commit is authored and committed by the owner, `KRMeeag <98804574+KRMeeag@users.noreply.github.com>`. Set this in the repository's own git config and check it with `git log --format='%an <%ae> | %cn <%ce>'` before pushing.
 - **No attribution of any kind**: no co-author lines, no session links and no "Generated with" lines, in commits or in pull requests.
 - **One pull request per part of the plan**, from a branch such as `feat/skim`. The title follows Conventional Commits too. Never push to `main`.
-- The owner reviews and merges. Use "Create a merge commit" or "Rebase and merge", never "Squash", so the atomic commits stay in the history.
+- The owner reviews and merges. Merge in order with "Create a merge commit", never "Squash", so the atomic commits stay in the history. "Rebase and merge" can cause conflicts in the pull requests that build on this one.
 
 ## Stack
 
