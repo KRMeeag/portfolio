@@ -15,6 +15,7 @@ import { getProfile } from '@/lib/seo/profile';
 
 export const metadata: Metadata = pageMetadata({
   ...skim.seo,
+  type: 'profile',
   path: routes.skim,
 });
 
