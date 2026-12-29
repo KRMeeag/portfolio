@@ -28,7 +28,34 @@ export const skimSchema = contentFile({
   download: text,
 });
 
-export const exploreSchema = contentFile({ seo });
+const position = text.includes('{current}').includes('{total}');
+
+export const exploreSchema = contentFile({
+  seo,
+  shelf: z.strictObject({
+    previous: text,
+    next: text,
+    show: text.includes('{title}').describe('Read out for the dots under the shelf'),
+    open: text,
+    about: text.includes('{title}').describe('Read out after "open"'),
+    number: position.describe('Printed on the side of each box'),
+    miniMe: text.describe('What the mini-me looks like, for people who can’t see it'),
+  }),
+  showAndTell: z.strictObject({
+    beats: z.strictObject({ label: text, what: text, contribution: text, how: text, result: text }),
+    next: text,
+    nextProject: text,
+    previousProject: text,
+    caseStudy: text,
+    caseStudyShort: text.describe('On the smallest phones'),
+    code: text,
+    position: z
+      .strictObject({ long: position, medium: position, short: position })
+      .describe('Which project this is, for a wide screen, a small one and a phone'),
+    miniMe: text.describe('What the mini-me is doing, for people who can’t see it'),
+    close: text,
+  }),
+});
 
 export const caseStudiesSchema = contentFile({
   back: text,
