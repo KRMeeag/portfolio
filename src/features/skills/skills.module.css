@@ -1,0 +1,157 @@
+.section {
+  position: relative;
+  padding: 64px 16px;
+  overflow: hidden;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  transition:
+    background-color 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.5s;
+}
+
+.section :focus-visible {
+  outline-color: currentColor;
+}
+
+.grid {
+  display: grid;
+  grid-template-areas: 'head' 'art' 'tabs' 'panels';
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1344px;
+  margin-inline: auto;
+}
+
+.head {
+  grid-area: head;
+}
+
+.tabs {
+  grid-area: tabs;
+}
+
+.panels {
+  grid-area: panels;
+}
+
+.art {
+  position: relative;
+  grid-area: art;
+  height: 300px;
+  margin: 4px -16px 0;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.name {
+  display: none;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skill {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--color-cream);
+  box-shadow: 0 5px 0 rgb(0 0 0 / 0.22);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.skill[data-shown='true'] {
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.22);
+  transform: translateY(3px);
+}
+
+/* The coin, for browsers without 3D. */
+.flat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: min(64%, 260px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 14px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--color-cream);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.24);
+  color: var(--page-paper);
+}
+
+@media (width >= 56.25rem) {
+  .section {
+    padding: 112px 48px;
+  }
+
+  .grid {
+    grid-template-areas: 'head art' 'tabs art' 'panels art';
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    column-gap: 56px;
+  }
+
+  .art {
+    align-self: center;
+    height: 540px;
+    margin: 0;
+  }
+
+  /* The section keeps its height when a group has fewer skills. */
+  .panels {
+    min-height: 276px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  }
+
+  .skill {
+    padding-right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .skill {
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  .tabs,
+  .art {
+    display: none;
+  }
+
+  .name {
+    display: block;
+  }
+
+  /* Tailwind hides it with "!important" in this layer, and only the same layer can undo that. */
+  @layer base {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+
+  .panel + .panel {
+    margin-top: 28px;
+  }
+}

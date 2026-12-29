@@ -6,6 +6,7 @@ import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
 import { returningVisitScript } from '@/features/loader/returning-visit-script';
 import { Projects } from '@/features/projects/projects';
+import { Skills } from '@/features/skills/skills';
 import { explore, hero, loader, resume, site, ui } from '@/lib/content';
 import { getModelBytes } from '@/lib/model-sizes';
 import { getPicture } from '@/lib/pictures';
@@ -50,6 +51,7 @@ export default function Page() {
         </Hero>
         <About />
         <Projects />
+        <Skills />
       </main>
     </>
   );
