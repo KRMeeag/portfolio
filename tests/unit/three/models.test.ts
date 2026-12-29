@@ -1,0 +1,67 @@
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { Texture } from 'three';
+import { describe, expect, it, vi } from 'vitest';
+import heroJson from '@/content/hero.json';
+import { outfits, props } from '@/lib/content/options';
+import { figureModel, outfitModels, propModels } from '@/three/models';
+import { motions } from '@/three/props/motion';
+import { poses } from '@/three/props/poses';
+import { readModel, sketchModel } from './model-file';
+
+vi.mock('@/three/lib/canvas-texture', () => ({
+  createCanvasTexture: () => ({ texture: new Texture(), redraw: vi.fn() }),
+}));
+
+const folder = (name: string) =>
+  readdirSync(fileURLToPath(new URL(`../../../src/three/models/${name}`, import.meta.url)))
+    .map((file) => file.replace(/\.glb$/, ''))
+    .sort();
+
+const names = (address: string) => readModel(address).nodes.map((node) => node.name);
+
+describe('model files', () => {
+  it('has one file for each outfit and each prop, and no other', () => {
+    expect(folder('outfits')).toEqual([...outfits].sort());
+    expect(folder('props')).toEqual([...props].sort());
+    expect(Object.keys(poses).sort()).toEqual([...props].sort());
+  });
+
+  it('has every part of the mini-me that moves', () => {
+    expect(names(figureModel)).toEqual(
+      expect.arrayContaining([
+        'root',
+        'head',
+        'head-centre',
+        'arm-right',
+        'elbow-right',
+        'wrist-right',
+        'skin',
+        'hands',
+        'eyes',
+        'eye-left',
+        'eye-right',
+        'brow',
+        'round',
+        'square',
+        'goggles',
+      ]),
+    );
+  });
+
+  it.each(Object.entries(outfitModels))('%s fits the same skeleton', (_name, address) => {
+    expect(names(address)).toEqual(expect.arrayContaining(['arm-right', 'elbow-right']));
+  });
+});
+
+describe('moving props', () => {
+  it.each(Object.entries(motions))('%s has the parts its motion needs', (name, animate) => {
+    const prop = sketchModel(propModels[name as keyof typeof propModels]);
+    const move = animate(prop, heroJson.screens);
+    for (const time of [0, 0.7, 3, 6, 12.6, 400]) move(time);
+    prop.updateMatrixWorld(true);
+    prop.traverse((part) => {
+      expect(part.matrixWorld.elements.every(Number.isFinite), part.name).toBe(true);
+    });
+  });
+});
