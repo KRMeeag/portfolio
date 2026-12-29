@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
+import { About } from '@/features/about/about';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
 import { returningVisitScript } from '@/features/loader/returning-visit-script';
@@ -46,6 +47,7 @@ export default function Page() {
         >
           <HeroHeader />
         </Hero>
+        <About />
       </main>
     </>
   );
