@@ -1,7 +1,8 @@
-import type { outfits, props } from '@/lib/content/options';
+import type { boxObjects, outfits, props } from '@/lib/content/options';
 
 export type OutfitName = (typeof outfits)[number];
 export type PropName = (typeof props)[number];
+type ShelfModelName = (typeof boxObjects)[number] | 'box' | 'question' | 'barrier' | 'cone';
 
 /** Each address is written out so the bundler can find the file and give it a permanent name. */
 export const figureModel = new URL('./figure/figure.glb', import.meta.url).href;
@@ -41,4 +42,15 @@ export const propModels: Record<PropName, string> = {
   volcano: new URL('./props/volcano.glb', import.meta.url).href,
   lomi: new URL('./props/lomi.glb', import.meta.url).href,
   fish: new URL('./props/fish.glb', import.meta.url).href,
+};
+
+/** The boxes of the project shelf, and what is in and around them. */
+export const shelfModels: Record<ShelfModelName, string> = {
+  box: new URL('./shelf/box.glb', import.meta.url).href,
+  glasses: new URL('./shelf/glasses.glb', import.meta.url).href,
+  'ballot-box': new URL('./shelf/ballot-box.glb', import.meta.url).href,
+  receipt: new URL('./shelf/receipt.glb', import.meta.url).href,
+  question: new URL('./shelf/question.glb', import.meta.url).href,
+  barrier: new URL('./shelf/barrier.glb', import.meta.url).href,
+  cone: new URL('./shelf/cone.glb', import.meta.url).href,
 };

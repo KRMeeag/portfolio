@@ -4,7 +4,7 @@ import { Texture } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import heroJson from '@/content/hero.json';
 import { outfits, props } from '@/lib/content/options';
-import { figureModel, outfitModels, propModels } from '@/three/models';
+import { figureModel, outfitModels, propModels, shelfModels } from '@/three/models';
 import { motions } from '@/three/props/motion';
 import { poses } from '@/three/props/poses';
 import { readModel, sketchModel } from './model-file';
@@ -25,6 +25,7 @@ describe('model files', () => {
     expect(folder('outfits')).toEqual([...outfits].sort());
     expect(folder('props')).toEqual([...props].sort());
     expect(Object.keys(poses).sort()).toEqual([...props].sort());
+    expect(folder('shelf')).toEqual(Object.keys(shelfModels).sort());
   });
 
   it('has every part of the mini-me that moves', () => {
@@ -52,6 +53,18 @@ describe('model files', () => {
 
   it.each(Object.entries(outfitModels))('%s fits the same skeleton', (_name, address) => {
     expect(names(address)).toEqual(expect.arrayContaining(['arm-right', 'elbow-right']));
+  });
+});
+
+describe('the shelf', () => {
+  it('has a box with a lid, a hazard band and two places to print on', () => {
+    expect(names(shelfModels.box)).toEqual(
+      expect.arrayContaining(['lid', 'band', 'front', 'side']),
+    );
+  });
+
+  it('has a barrier with two lamps', () => {
+    expect(names(shelfModels.barrier)).toEqual(expect.arrayContaining(['lamp-left', 'lamp-right']));
   });
 });
 
