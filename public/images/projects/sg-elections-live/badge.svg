@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-242.65 -242.65 485.3 485.3">
+  <circle r="242.65" fill="#005B2D" />
+  <g transform="translate(-300 -288.4)">
+    <path
+      fill="#FFFFFF"
+      d="M222 168h156a22 22 0 0 1 22 22v160H200V190a22 22 0 0 1 22-22Zm-46 132h8v68h232v-68h8a26 26 0 0 1 26 26v48a26 26 0 0 1-26 26H176a26 26 0 0 1-26-26v-48a26 26 0 0 1 26-26Z"
+    />
+    <path
+      fill="none"
+      stroke="#005B2D"
+      stroke-width="24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="m254 259 34 33 67-66"
+    />
+  </g>
+</svg>

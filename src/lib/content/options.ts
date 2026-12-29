@@ -82,8 +82,6 @@ export const skillIcons = [
 
 export const awardModels = ['trophy', 'medal', 'cap', 'rosette', 'star'] as const;
 
-export const boxBadges = ['innovision', 'ballot', 'sobre'] as const;
-
 export const boxObjects = ['glasses', 'ballot-box', 'receipt'] as const;
 
 export const caseStudySections = [

@@ -10,14 +10,14 @@
   },
   "box": {
     "picture": "/images/projects/sobre/box.webp",
-    "badge": "sobre",
+    "badge": "/images/projects/sobre/badge.webp",
     "object": "receipt",
     "color": "#86D3B0",
-    "ink": "#0F3D2A",
-    "badgeColor": "#0F3D2A"
+    "ink": "#0F3D2A"
   },
   "miniMe": {
     "outfit": "apron",
+    "eyewear": "none",
     "picture": "/images/mini-me/apron.webp",
     "says": "Small shops deserve good software too."
   },
