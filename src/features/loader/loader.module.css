@@ -1,0 +1,669 @@
+/*
+ * Everything here is measured in one unit, so the parcel keeps its proportions on every screen.
+ * The unit is one pixel of the design: 1440 by 900 on wide screens, 390 by 720 on phones.
+ */
+.loader {
+  --unit: min(100vw / 390, 100dvh / 720);
+  --slot: 50;
+  --margin: 110;
+  --design-height: 844;
+  --spare: calc(50dvh - var(--design-height) / 2 * var(--unit));
+  --paper-inside: #eadfcb;
+  --track: #e9e1d2;
+
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  color: var(--color-outline);
+  perspective: calc(1800 * var(--unit));
+}
+
+.lid {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  transform-style: preserve-3d;
+}
+
+.lid[data-side='top'] {
+  top: 0;
+  transform-origin: 50% 0;
+}
+
+.lid[data-side='bottom'] {
+  bottom: 0;
+  transform-origin: 50% 100%;
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.back {
+  inset-block: calc(var(--slot) / 2 * var(--unit));
+  background: var(--paper-inside);
+  transform: rotateX(180deg);
+}
+
+/* The sheet. It is whole until the page wakes up. Then it stops where the torn edges start, and it
+   covers the seam between the two. */
+.front::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-cream);
+  content: '';
+}
+
+.loader[data-tearing='true'] [data-side='top'] > .front::before {
+  bottom: calc((var(--slot) / 2 + 14) * var(--unit) - 2px);
+}
+
+.loader[data-tearing='true'] [data-side='bottom'] > .front::before {
+  top: calc((var(--slot) / 2 + 14) * var(--unit) - 2px);
+}
+
+.top,
+.label,
+.marks {
+  z-index: 2;
+}
+
+/* The smallest phones. */
+@media (width < 23rem) {
+  .top :is(a, button) {
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.top {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(104 * var(--unit) + var(--spare) * 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-size: calc(82 * var(--unit));
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 82,
+    'opsz' 48;
+  line-height: 0.9;
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+}
+
+.top[data-failed='true'] .title {
+  font-size: calc(64 * var(--unit));
+}
+
+.dots i {
+  display: inline-block;
+  margin-left: 0.035em;
+  font-style: normal;
+  animation: dot 1.5s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  20% {
+    opacity: 1;
+  }
+}
+
+.lead {
+  margin-top: calc(28 * var(--unit));
+  font-size: max(1rem, 20 * var(--unit));
+  font-weight: 800;
+  letter-spacing: 0.004em;
+}
+
+.top[data-failed='true'] .lead {
+  margin: calc(16 * var(--unit)) 24px 0;
+  font-size: max(1rem, 16 * var(--unit));
+  font-weight: 500;
+  color: var(--color-soft);
+  text-wrap: balance;
+}
+
+.shortcut {
+  position: relative;
+  margin-top: calc(12 * var(--unit));
+}
+
+.shortcut a {
+  position: relative;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: calc(18 * var(--unit));
+}
+
+/* The mini-me comes up from behind the button. */
+.peek {
+  position: absolute;
+  right: -8px;
+  bottom: calc(100% - 18px);
+  width: 62px;
+  height: 70px;
+  overflow: hidden;
+}
+
+.peek img {
+  width: 100%;
+  height: auto;
+  transform: translateY(5px);
+  animation: peek 0.6s var(--ease-spring);
+}
+
+@keyframes peek {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.label {
+  position: absolute;
+  top: calc(60 * var(--unit) + var(--spare) * 0.35);
+  left: 50%;
+  width: calc(342 * var(--unit));
+  padding: calc(14 * var(--unit)) calc(16 * var(--unit)) calc(18 * var(--unit));
+  border: 2.5px solid;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 5px 0 rgb(35 26 11 / 0.16);
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+.label dt {
+  font-size: max(0.75rem, 13 * var(--unit));
+  font-weight: 700;
+  color: var(--color-soft);
+}
+
+.label dd {
+  font-size: max(0.8125rem, 16 * var(--unit));
+  font-weight: 800;
+}
+
+.label dd.name {
+  margin-top: 1px;
+  font-size: max(0.875rem, 18 * var(--unit));
+}
+
+.label dd.place {
+  margin-top: 1px;
+  font-size: max(0.75rem, 14 * var(--unit));
+  font-weight: 500;
+  color: var(--color-prose);
+}
+
+.label dd[data-waiting='true'] {
+  visibility: hidden;
+}
+
+.from {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stamp {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(60 * var(--unit));
+  height: calc(72 * var(--unit));
+  padding: calc(5 * var(--unit));
+  background: var(--color-marigold);
+  transform: rotate(3deg);
+  mask:
+    radial-gradient(circle at center, transparent 3.2px, #000 3.7px) -5px -5px / 10px 10px round,
+    linear-gradient(#000 0 0) content-box;
+}
+
+.stamp svg {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid;
+  background: linear-gradient(transparent, transparent);
+}
+
+.postmark {
+  position: absolute;
+  top: calc(8 * var(--unit));
+  right: calc(24 * var(--unit));
+  width: calc(84 * var(--unit));
+  height: calc(44 * var(--unit));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-opacity: 0.5;
+}
+
+.to,
+.status {
+  margin-top: calc(11 * var(--unit));
+  padding-top: calc(11 * var(--unit));
+  border-top: 2px solid;
+}
+
+.to {
+  display: flex;
+  gap: calc(28 * var(--unit));
+}
+
+.barcode {
+  display: none;
+}
+
+.status {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.status strong {
+  font-size: max(0.875rem, 18 * var(--unit));
+  font-weight: 800;
+}
+
+.status[data-failed='true'] strong {
+  color: var(--color-red);
+}
+
+.status span {
+  font-size: max(0.75rem, 14 * var(--unit));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-prose);
+  white-space: nowrap;
+}
+
+.line {
+  position: relative;
+  height: 4px;
+  margin: calc(12 * var(--unit)) 8px 0;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.line::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(var(--travelled));
+  transform-origin: 0 50%;
+  transition: transform 0.2s linear;
+  content: '';
+}
+
+.line ol {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.line li {
+  position: relative;
+  width: 0;
+}
+
+.line li::before {
+  position: absolute;
+  top: -6px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: background-color 0.2s ease;
+  content: '';
+}
+
+.line li[data-state='done']::before {
+  background: var(--color-outline);
+}
+
+.line li[data-state='here']::before {
+  background: var(--color-marigold);
+}
+
+.line li[data-state='failed']::before {
+  background: var(--color-red);
+}
+
+.line span {
+  display: none;
+}
+
+.returned {
+  position: absolute;
+  top: calc(70 * var(--unit));
+  right: calc(14 * var(--unit));
+  padding: 6px 12px;
+  border: 3px solid;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.75);
+  font-size: max(1rem, 18 * var(--unit));
+  font-weight: 800;
+  color: var(--color-red);
+  transform: rotate(-9deg);
+}
+
+.marks {
+  position: absolute;
+  bottom: calc(30 * var(--unit));
+  left: calc(24 * var(--unit));
+  display: flex;
+  gap: calc(10 * var(--unit));
+}
+
+.marks li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.marks svg {
+  width: calc(40 * var(--unit));
+  height: calc(40 * var(--unit));
+  padding: calc(6 * var(--unit));
+  border: 2px solid;
+  border-radius: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marks span {
+  display: none;
+  font-size: max(0.75rem, 13 * var(--unit));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (width >= 56.25rem) {
+  .loader {
+    --unit: min(100vw / 1440, 100dvh / 900);
+    --slot: 64;
+    --margin: 130;
+    --design-height: 900;
+  }
+
+  .top {
+    top: calc(74 * var(--unit) + var(--spare) * 0.5);
+  }
+
+  .title {
+    font-size: calc(168 * var(--unit));
+  }
+
+  .top[data-failed='true'] .title {
+    font-size: calc(132 * var(--unit));
+  }
+
+  .lead {
+    margin-top: calc(34 * var(--unit));
+    font-size: max(1.0625rem, 24 * var(--unit));
+  }
+
+  .top[data-failed='true'] .lead {
+    margin-top: calc(22 * var(--unit));
+    font-size: max(1rem, 19 * var(--unit));
+  }
+
+  .shortcut {
+    margin-top: calc(16 * var(--unit));
+  }
+
+  .choices {
+    margin-top: calc(20 * var(--unit));
+  }
+
+  .peek {
+    right: -12px;
+    bottom: calc(100% - 22px);
+    width: 76px;
+    height: 86px;
+  }
+
+  .label {
+    top: calc(76 * var(--unit) + var(--spare) * 0.35);
+    width: calc(620 * var(--unit));
+    padding: calc(18 * var(--unit)) calc(24 * var(--unit)) calc(20 * var(--unit));
+    transform: translateX(-50%) rotate(-1.2deg);
+  }
+
+  .label dd {
+    font-size: max(0.9375rem, 20 * var(--unit));
+  }
+
+  .label dd.name {
+    margin-top: 2px;
+    font-size: max(1rem, 24 * var(--unit));
+  }
+
+  .label dd.place {
+    margin-top: 2px;
+    font-size: max(0.8125rem, 16 * var(--unit));
+  }
+
+  .stamp {
+    width: calc(88 * var(--unit));
+    height: calc(104 * var(--unit));
+    padding: calc(7 * var(--unit));
+  }
+
+  .postmark {
+    top: calc(8 * var(--unit));
+    right: calc(38 * var(--unit));
+    width: calc(120 * var(--unit));
+    height: calc(62 * var(--unit));
+  }
+
+  .to,
+  .status {
+    margin-top: calc(14 * var(--unit));
+    padding-top: calc(14 * var(--unit));
+  }
+
+  .to {
+    gap: calc(36 * var(--unit));
+  }
+
+  .barcode {
+    display: block;
+    width: calc(112 * var(--unit));
+    height: calc(40 * var(--unit));
+    margin-left: auto;
+  }
+
+  .status strong {
+    font-size: max(1rem, 22 * var(--unit));
+  }
+
+  .status span {
+    font-size: max(0.8125rem, 16 * var(--unit));
+  }
+
+  .line {
+    margin: calc(14 * var(--unit)) 8px calc(30 * var(--unit));
+  }
+
+  .line li {
+    display: flex;
+    justify-content: center;
+  }
+
+  .line li:first-child {
+    justify-content: flex-start;
+  }
+
+  .line li:last-child {
+    justify-content: flex-end;
+  }
+
+  .line span {
+    display: block;
+    margin: 12px -8px 0;
+    font-size: max(0.75rem, 13 * var(--unit));
+    font-weight: 600;
+    color: var(--color-soft);
+    white-space: nowrap;
+  }
+
+  .returned {
+    top: calc(96 * var(--unit));
+    right: calc(30 * var(--unit));
+    padding: 8px 16px;
+    border-width: 4px;
+    font-size: max(1.125rem, 26 * var(--unit));
+  }
+
+  .marks {
+    bottom: calc(46 * var(--unit));
+    left: calc(64 * var(--unit));
+    gap: calc(14 * var(--unit));
+  }
+
+  .marks svg {
+    width: calc(52 * var(--unit));
+    height: calc(52 * var(--unit));
+    padding: calc(9 * var(--unit));
+  }
+
+  .marks span {
+    display: block;
+  }
+}
+
+/* A phone on its side: only what matters fits. */
+@media (height < 30rem) {
+  .top {
+    top: 16px;
+  }
+
+  .title,
+  .top[data-failed='true'] .title {
+    font-size: 2.75rem;
+  }
+
+  .lead {
+    margin-top: 8px;
+  }
+
+  .shortcut,
+  .choices {
+    margin-top: 8px;
+  }
+
+  .label {
+    top: calc((var(--slot) / 2 + 14) * var(--unit) + 12px);
+    width: min(420px, 100vw - 48px);
+    padding: 12px 20px 20px;
+  }
+
+  .from,
+  .to,
+  .marks,
+  .returned {
+    display: none;
+  }
+
+  .status {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .line {
+    margin: 12px 8px 0;
+  }
+
+  .line span {
+    display: none;
+  }
+}
+
+/* The parcel opens, then it is gone. */
+.loader[data-open='true'] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease 1.15s,
+    visibility 0s linear 1.45s;
+}
+
+.loader[data-open='true'] .lid {
+  transition: transform 0.95s cubic-bezier(0.55, 0, 0.25, 1) 0.25s;
+}
+
+.loader[data-open='true'] .lid[data-side='top'] {
+  transform: rotateX(104deg);
+}
+
+.loader[data-open='true'] .lid[data-side='bottom'] {
+  transform: rotateX(-104deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i,
+  .peek img {
+    animation: none;
+  }
+
+  .loader[data-open='true'] {
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .loader[data-open='true'] .lid[data-side] {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Nothing loads without JavaScript, so there is nothing to wait for. */
+@media (scripting: none) {
+  .loader {
+    display: none;
+  }
+}

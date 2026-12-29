@@ -1,0 +1,67 @@
+.edge {
+  position: absolute;
+  left: 0;
+  width: calc(var(--period) * 5 * var(--unit));
+  max-width: none;
+  height: calc(50 * var(--unit));
+  overflow: visible;
+}
+
+.edge[data-size='wide'] {
+  --period: 1440;
+}
+
+.edge[data-size='narrow'] {
+  --period: 400;
+}
+
+/* The drawings reach 14 units into the lid. */
+.edge[data-side='top'] {
+  bottom: calc((var(--slot) / 2 - 36) * var(--unit));
+  filter: drop-shadow(0 5px 5px rgb(96 56 0 / 0.38));
+}
+
+.edge[data-side='bottom'] {
+  top: calc((var(--slot) / 2 - 36) * var(--unit));
+  filter: drop-shadow(0 -1px 1.5px rgb(96 56 0 / 0.3));
+}
+
+.lid {
+  fill: var(--color-cream);
+}
+
+.core {
+  fill: var(--color-white);
+}
+
+.strip {
+  position: absolute;
+  top: calc(50% - (var(--slot) / 2 + var(--margin)) * var(--unit));
+  left: 0;
+  width: 100%;
+  height: calc((var(--slot) + 2 * var(--margin)) * var(--unit));
+  pointer-events: none;
+}
+
+.strip[data-off='true'] {
+  opacity: 0;
+  transition: opacity 0.15s ease 0.25s;
+}
+
+@media (width < 56.25rem) {
+  .edge[data-size='wide'] {
+    display: none;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .edge[data-size='narrow'] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip[data-off='true'] {
+    transition: none;
+  }
+}
