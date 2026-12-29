@@ -1,11 +1,16 @@
 import { z } from 'zod';
-import { contentFile, fact, picturePath, text } from './shared';
+import { look } from './projects';
+import { contentFile, fact, hexColor, text } from './shared';
 
 export const aboutSchema = contentFile({
+  background: hexColor.describe('The board behind the card'),
   heading: text,
   lead: text,
   text: text,
   facts: z.array(fact).min(1),
-  figure: text.describe('What the 3D figure looks like, for people who can’t see it'),
-  picture: picturePath.describe('Shown when 3D doesn’t work'),
+  miniMe: z.strictObject({
+    background: hexColor.describe('Behind the mini-me'),
+    ...look,
+    description: text.describe('What it looks like, for people who can’t see it'),
+  }),
 });
