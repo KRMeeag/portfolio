@@ -30,12 +30,12 @@ export function SkillCoin({ groups, group, skill, screens, label }: Props) {
     create: async (stage, still) => {
       const { createSkillsView } = await import('@/three/skills/skills-view');
       const scenes = groups.map(({ props, theme }) => ({ props, color: theme.background }));
-      return createSkillsView(stage, { groups: scenes, group, icon, screens, still });
+      return createSkillsView(stage, { groups: scenes, group, icon, skill, screens, still });
     },
     visible: AUDIENCE,
   });
 
-  useEffect(() => view.current?.show(group, icon), [view, status, group, icon]);
+  useEffect(() => view.current?.show(group, icon, skill), [view, status, group, icon, skill]);
 
   return (
     <div

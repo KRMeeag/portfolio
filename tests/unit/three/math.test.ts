@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { approach, easeInBack, easeOutBack, fall, popIn, progress } from '@/three/lib/math';
+import {
+  approach,
+  easeInBack,
+  easeOutBack,
+  fall,
+  LANDS_AFTER,
+  passes,
+  popIn,
+  progress,
+} from '@/three/lib/math';
 import { createSpring } from '@/three/lib/spring';
 
 describe('progress', () => {
@@ -53,5 +62,21 @@ describe('fall', () => {
     expect(bounce).toBeGreaterThan(0.05);
     expect(bounce).toBeLessThan(0.2);
     expect(fall(5)).toBeCloseTo(0);
+  });
+
+  it('touches the ground at the moment that the sound waits for', () => {
+    expect(fall(LANDS_AFTER)).toBeCloseTo(0);
+    expect(fall(LANDS_AFTER - 0.05)).toBeGreaterThan(0.1);
+  });
+});
+
+describe('passes', () => {
+  it('is true in one frame only', () => {
+    const ages = [0.28, 0.3, 0.32];
+    expect(ages.map((age) => passes(age, 0.3, 0.02))).toEqual([false, true, false]);
+  });
+
+  it('is never true when the entrance is skipped', () => {
+    expect(passes(Infinity, 0.3, 0.02)).toBe(false);
   });
 });

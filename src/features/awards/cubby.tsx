@@ -21,7 +21,7 @@ export function Cubby({ award, index, background, open, onOpen }: Props) {
   const { canvas, view, status } = useAwardView({
     award: model,
     pedestal: background,
-    phase: index * 0.9,
+    place: index,
   });
 
   return (

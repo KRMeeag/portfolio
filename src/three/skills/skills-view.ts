@@ -1,5 +1,6 @@
 import { Scene } from 'three';
 import type { SkillIcon } from '@/lib/skill-logos';
+import { playSound } from '@/lib/sound/sound';
 import { clamp, easeInOut, popIn, progress, TAU } from '../lib/math';
 import { createFlash, createStudio } from '../lib/studio';
 import { createCamera, HALF_VIEW } from '../lib/view';
@@ -44,6 +45,8 @@ type Options = {
   groups: SkillGroup[];
   group: number;
   icon: SkillIcon;
+  /** The place of the skill in its group. The coin sounds a little higher with each one. */
+  skill: number;
   screens: ScreenWords;
   still: boolean;
 };
@@ -152,13 +155,15 @@ export async function createSkillsView(stage: Stage, options: Options) {
       if (arrivedAt !== null) return;
       arrivedAt = now;
       floating.enter(propsOf(current.group), now + PROPS_AFTER);
+      if (!still) playSound('coin', { step: options.skill, special: true });
       // The other groups are ready before anyone asks for them.
       groups.forEach(({ props }) => floating.prepare(props).catch(() => {}));
     },
-    show(group: number, icon: SkillIcon) {
+    show(group: number, icon: SkillIcon, skill: number) {
       const isNewGroup = group !== current.group;
       if (!isNewGroup && icon === current.icon) return;
       current = { group, icon };
+      if (arrivedAt !== null && !still) playSound('coin', { step: skill });
       if (isNewGroup) showProps(group).catch(() => {});
     },
     /** `x` and `y` are from -1 to 1. Without them, it looks around by itself. */

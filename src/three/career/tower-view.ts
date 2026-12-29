@@ -1,7 +1,8 @@
 import { Group, Scene } from 'three';
+import { playSound } from '@/lib/sound/sound';
 import { loadDisplayFont } from '../lib/fonts';
 import { loadModel } from '../lib/load-model';
-import { approach, fall } from '../lib/math';
+import { approach, fall, LANDS_AFTER, passes } from '../lib/math';
 import { pick } from '../lib/pick';
 import { createSpring } from '../lib/spring';
 import { createFloorShadow, createLights } from '../lib/studio';
@@ -96,6 +97,7 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
       else pull.update(dt);
       const out = pull.value;
       const ownAge = age - index * FALL_GAP;
+      if (passes(ownAge, LANDS_AFTER, dt)) playSound('block', { step: index });
       const isOnTop = index === stack.length - 1;
       holder.visible = ownAge > 0;
       holder.position.set(
