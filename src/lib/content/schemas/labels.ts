@@ -55,6 +55,7 @@ const twoLines = z.tuple([text, text]).describe('The heading, one entry for each
 
 export const errorsSchema = contentFile({
   notFound: z.strictObject({
+    title: text,
     heading: twoLines,
     text,
     home: text,
@@ -69,7 +70,9 @@ export const errorsSchema = contentFile({
       stamp: text,
     }),
   }),
-  broken: z.strictObject({
+  notOpened: z.strictObject({
+    title: text,
+    tape: text.max(9, 'is too long for the tape').describe('The word on the tape'),
     heading: twoLines,
     text,
     retryHint: text,
