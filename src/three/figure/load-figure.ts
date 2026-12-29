@@ -119,6 +119,7 @@ export async function loadFigure(
     eyelids: [part(model, 'eye-left'), part(model, 'eye-right')],
     brow: part(model, 'brow'),
     armRight: part(model, 'arm-right'),
+    sleeveRight: part(model, 'sleeve-right'),
     elbowRight: part(model, 'elbow-right'),
     wristRight: part(model, 'wrist-right'),
     prepare,

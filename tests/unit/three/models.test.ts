@@ -34,6 +34,7 @@ describe('model files', () => {
         'head',
         'head-centre',
         'arm-right',
+        'sleeve-right',
         'elbow-right',
         'wrist-right',
         'skin',
