@@ -50,12 +50,7 @@ export const countRequests = () => requests;
 export function setSound(value: boolean) {
   if (!value) playSound('off', { always: true });
   isOn = value;
-  // The first time, its code has to load first. This sound is worth the wait.
-  if (value)
-    loadPlayer().then(
-      () => playSound('on', { always: true }),
-      () => {},
-    );
+  if (value) playSound('on', { always: true });
   try {
     localStorage.setItem(key, value ? 'on' : 'off');
   } catch {

@@ -20,6 +20,8 @@ type Sound = {
   cuts?: string[];
   /** Milliseconds. The same sound again within this time is heard once. */
   apart?: number;
+  /** Heard even if the browser needs a while to start its audio. */
+  waits?: boolean;
   draw: (voice: Voice, options: Required<SoundOptions>) => void;
 };
 
@@ -94,6 +96,7 @@ export const sounds = define({
   // ---- The switches ----
   on: {
     level: -9.4,
+    waits: true,
     draw(voice) {
       pop(voice, 0.7);
       notes(voice, [783.99, 1046.5, 1567.98], {
