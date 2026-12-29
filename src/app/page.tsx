@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer/footer';
 import { JsonLd } from '@/components/json-ld';
+import { PageSounds } from '@/components/sound/page-sounds';
 import { About } from '@/features/about/about';
 import { Awards } from '@/features/awards/awards';
 import { Career } from '@/features/career/career';
@@ -30,6 +31,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={getProfile(routes.explore)} />
+      <PageSounds />
       <main id="content">
         <Hero
           words={words}
