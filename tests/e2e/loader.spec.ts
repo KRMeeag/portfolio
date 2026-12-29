@@ -1,10 +1,16 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect as baseExpect, test, type Page } from '@playwright/test';
 import hero from '../../src/content/hero.json' with { type: 'json' };
 import loader from '../../src/content/loader.json' with { type: 'json' };
 import site from '../../src/content/site.json' with { type: 'json' };
 import { watchErrors } from './helpers';
 
+/** Without a graphics card, preparing the 3D scene keeps the page busy for many seconds. */
+const PATIENCE = 25_000;
+const expect = baseExpect.configure({ timeout: PATIENCE });
+
+test.slow();
 test.use({
+  actionTimeout: PATIENCE,
   launchOptions: {
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   },
@@ -22,9 +28,9 @@ test('the parcel opens and the hero is behind it', async ({ page }) => {
   await expect(skimFromLoader(page)).toBeVisible();
   await expect(greeting(page)).toBeHidden();
 
-  await expect(greeting(page)).toBeVisible({ timeout: 20_000 });
+  await expect(greeting(page)).toBeVisible();
   await expect(skimFromLoader(page)).toHaveCount(0);
-  await expect(page.locator('#top canvas')).toBeVisible();
+  await expect(page.locator('#top canvas[data-engine]')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(hero.heading);
   expect(problems).toEqual([]);
 });
@@ -47,5 +53,5 @@ test('a failed download says so, and can be tried again', async ({ page }) => {
   await page.unroute(models);
   await page.getByRole('button', { name: loader.failed.retry }).click();
 
-  await expect(greeting(page)).toBeVisible({ timeout: 20_000 });
+  await expect(greeting(page)).toBeVisible();
 });
