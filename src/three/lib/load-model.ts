@@ -2,6 +2,7 @@ import { Mesh, type Group, type Material } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { download } from '@/lib/download';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const loaded = new Map<string, Promise<Group>>();
@@ -24,7 +25,9 @@ function applyNotes(model: Group) {
 export async function loadModel(address: string) {
   let model = loaded.get(address);
   if (!model) {
-    model = loader.loadAsync(address).then((file) => applyNotes(file.scene));
+    model = download(address)
+      .then((file) => loader.parseAsync(file, ''))
+      .then(({ scene }) => applyNotes(scene));
     loaded.set(address, model);
     // A failed download may work the next time.
     model.catch(() => loaded.delete(address));
