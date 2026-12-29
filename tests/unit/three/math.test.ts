@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approach, easeInBack, easeOutBack, progress } from '@/three/lib/math';
+import { approach, easeInBack, easeOutBack, popIn, progress } from '@/three/lib/math';
 import { createSpring } from '@/three/lib/spring';
 
 describe('progress', () => {
@@ -33,5 +33,13 @@ describe('createSpring', () => {
     expect(Math.max(...values)).toBeGreaterThan(0.1);
     expect(Math.max(...values.map(Math.abs))).toBeLessThanOrEqual(0.25);
     expect(spring.value).toBeCloseTo(0, 3);
+  });
+});
+
+describe('popIn', () => {
+  it('starts at nothing, goes past its size and settles on it', () => {
+    expect(popIn(-1)).toBeLessThan(0.001);
+    expect(popIn(0.4)).toBeGreaterThan(1);
+    expect(popIn(5)).toBeCloseTo(1);
   });
 });

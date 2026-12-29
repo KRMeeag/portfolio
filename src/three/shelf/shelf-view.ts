@@ -1,13 +1,14 @@
 import type { PerspectiveCamera } from 'three';
-import { Group, Mesh, PlaneGeometry, Raycaster, Scene, ShadowMaterial, Vector2 } from 'three';
+import { Group, Scene } from 'three';
 import { loadDisplayFont } from '../lib/fonts';
-import { approach, clamp, easeOutBack, progress, smooth, TAU } from '../lib/math';
-import { createLights } from '../lib/studio';
+import { approach, clamp, easeOutBack, popIn, progress, smooth, TAU } from '../lib/math';
+import { pick } from '../lib/pick';
+import { createFloorShadow, createLights } from '../lib/studio';
 import { createCamera, HALF_VIEW } from '../lib/view';
 import type { Stage, View } from '../stage/stage';
 import { loadBuildingSite } from './building-site';
 import { loadQuestionMarks } from './question-marks';
-import { createRing, popIn } from './ring';
+import { createRing } from './ring';
 import { loadShelfBox, type BoxLook, type ShelfBox } from './shelf-box';
 
 const LIGHTS = { shadowSize: 2048, reach: 7, z: -1.5, rim: 0.4 };
@@ -48,12 +49,7 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
   const scene = new Scene();
   const camera: PerspectiveCamera = createCamera();
   const lights = createLights(scene, { room: stage.room, ...LIGHTS });
-  const shadows = new ShadowMaterial({ color: '#000000', opacity: FLOOR_SHADOW });
-  const floor = new Mesh(new PlaneGeometry(60, 40), shadows);
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = FLOOR_Y - 0.002;
-  floor.receiveShadow = true;
-  scene.add(floor);
+  const floor = createFloorShadow(scene, { y: FLOOR_Y - 0.002, opacity: FLOOR_SHADOW });
 
   // The small print on the boxes uses the page's font.
   await loadDisplayFont();
@@ -75,7 +71,6 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
   scene.add(shelf);
 
   const ring = createRing(items.length, index);
-  const raycaster = new Raycaster();
   let radius = NARROW.radius;
   let now = 0;
   let arrivedAt: number | null = null;
@@ -175,8 +170,7 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
         extras?.marks.dispose();
         extras?.site.dispose();
       }
-      floor.geometry.dispose();
-      shadows.dispose();
+      floor.dispose();
       lights.dispose();
     },
   };
@@ -196,18 +190,13 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
       isInstant = true;
     },
     /** The box at a point of the picture, from -1 to 1. */
-    boxAt(x: number, y: number) {
-      raycaster.setFromCamera(new Vector2(x, y), camera);
-      const visible = items.filter(({ holder }) => holder.visible);
-      const hit = raycaster.intersectObjects(visible.map(({ holder }) => holder)).at(0)?.object;
-      if (!hit) return undefined;
-      const found = items.findIndex(({ holder }) => {
-        let part: typeof hit | null = hit;
-        while (part && part !== holder) part = part.parent;
-        return part !== null;
-      });
-      return found < 0 ? undefined : found;
-    },
+    boxAt: (x: number, y: number) =>
+      pick(
+        camera,
+        items.map(({ holder }) => holder),
+        x,
+        y,
+      ),
     hover(place: number | undefined) {
       hovered = place;
     },

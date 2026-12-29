@@ -12,7 +12,7 @@ import { createFlash, createStudio } from '../lib/studio';
 import { createCamera, pointInView, WALL_Z } from '../lib/view';
 import type { PropName } from '../models';
 import type { ScreenWords } from '../props/motion';
-import { createFloatingProps } from './floating-props';
+import { createFloatingProps } from '../props/floating-props';
 import { heroLayout } from './layout';
 
 const SHADOW_SIZE = 2048;

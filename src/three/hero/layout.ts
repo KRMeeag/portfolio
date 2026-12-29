@@ -1,19 +1,13 @@
 import type { BubblePlace } from '../figure/speech-bubble';
 import { HALF_VIEW } from '../lib/view';
+import type { FloatingLayout } from '../props/floating-props';
 
-type Slot = readonly [x: number, y: number, z: number];
-
-export type HeroLayout = {
+export type HeroLayout = Required<FloatingLayout> & {
   cameraZ: number;
   /** Height of the head's middle in the picture, from -1 to 1. */
   headY: number;
   figureScale: number;
-  propScale: number;
   bubble: BubblePlace;
-  /** The four places around the mini-me. */
-  slots: readonly Slot[];
-  /** How far the prop next to the head makes room for the speech bubble. */
-  makeRoom: { x: number; y: number };
 };
 
 const PHONE_BELOW = 0.85;

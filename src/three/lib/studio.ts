@@ -23,7 +23,8 @@ const SHADOW_OPACITY = 0.34;
 
 type LightOptions = {
   room: Texture;
-  shadowSize: number;
+  /** Leave it out when this light should cast no shadows. */
+  shadowSize?: number;
   /** How far from the middle the shadows go. A smaller reach makes sharper shadows. */
   reach?: number;
   /** The depth of the things to light. */
@@ -43,8 +44,8 @@ export function createLights(scene: Scene, options: LightOptions) {
   const key = new DirectionalLight('#fff6ea', 2.4);
   key.position.set(KEY_OFFSET[0], KEY_OFFSET[1], KEY_OFFSET[2] + z);
   key.target.position.z = z;
-  key.castShadow = true;
-  key.shadow.mapSize.set(shadowSize, shadowSize);
+  key.castShadow = shadowSize !== undefined;
+  if (shadowSize) key.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(key.shadow.camera, {
     left: -reach,
     right: reach,
@@ -63,16 +64,33 @@ export function createLights(scene: Scene, options: LightOptions) {
   return { dispose: () => key.dispose() };
 }
 
-type StudioOptions = LightOptions & { shadowColor: string };
+/** A floor that only shows the shadows on it. */
+export function createFloorShadow(scene: Scene, { y, opacity }: { y: number; opacity: number }) {
+  const shadows = new ShadowMaterial({ color: '#000000', opacity });
+  const floor = new Mesh(new PlaneGeometry(60, 40), shadows);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = y;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  return {
+    dispose() {
+      floor.geometry.dispose();
+      shadows.dispose();
+    },
+  };
+}
+
+type StudioOptions = LightOptions & { shadowColor: string; shadowOpacity?: number };
 
 /**
  * The lights, and a paper wall that only shows shadows. The colour of the paper is the page's own
  * background.
  */
-export function createStudio(scene: Scene, { shadowColor, ...options }: StudioOptions) {
+export function createStudio(scene: Scene, options: StudioOptions) {
+  const { shadowColor, shadowOpacity = SHADOW_OPACITY } = options;
   const lights = createLights(scene, options);
 
-  const paper = new ShadowMaterial({ color: shadowColor, opacity: SHADOW_OPACITY });
+  const paper = new ShadowMaterial({ color: shadowColor, opacity: shadowOpacity });
   const wall = new Mesh(new PlaneGeometry(80, 60), paper);
   wall.position.z = WALL_Z;
   wall.receiveShadow = true;
