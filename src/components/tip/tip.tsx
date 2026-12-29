@@ -22,10 +22,22 @@ type Props = TipProps & {
   delay: number;
   /** False while the page has something more important to show. */
   isReady?: boolean;
+  /** Closes when the visitor has scrolled this many screens, because it would cover the page. */
+  leavesAfter?: number;
 };
 
+const hasLeft = (screens: number) => window.scrollY > window.innerHeight * screens;
+
 /** The mini-me points out the other version of the site, once in every visit. */
-export function Tip({ about, labels, text, picture, delay, isReady = true }: Props) {
+export function Tip({
+  about,
+  labels,
+  text,
+  picture,
+  delay,
+  isReady = true,
+  leavesAfter = Infinity,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   const close = useCallback(() => {
@@ -35,9 +47,16 @@ export function Tip({ about, labels, text, picture, delay, isReady = true }: Pro
 
   useEffect(() => {
     if (!isReady || hasClosedTip(about)) return;
-    const timer = setTimeout(() => setIsOpen(true), delay);
+    const timer = setTimeout(() => setIsOpen(!hasLeft(leavesAfter)), delay);
     return () => clearTimeout(timer);
-  }, [about, delay, isReady]);
+  }, [about, delay, isReady, leavesAfter]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const leave = () => hasLeft(leavesAfter) && close();
+    window.addEventListener('scroll', leave, { passive: true });
+    return () => window.removeEventListener('scroll', leave);
+  }, [close, isOpen, leavesAfter]);
 
   useEffect(() => {
     // Skim's tip covers nothing on a wide screen, so there it stays until someone closes it.
