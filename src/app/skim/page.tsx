@@ -8,7 +8,7 @@ import { RecordList } from '@/features/skim/record-list';
 import { Section } from '@/features/skim/section';
 import { SkillList } from '@/features/skim/skill-list';
 import { SkimHeader } from '@/features/skim/skim-header';
-import { awards, career, getProjects, resume, skim } from '@/lib/content';
+import { awards, career, getProjects, resume, site, skim } from '@/lib/content';
 import { routes } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { getProfile } from '@/lib/seo/profile';
@@ -17,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
   ...skim.seo,
   type: 'profile',
   path: routes.skim,
+  preview: `${site.name}. ${site.jobTitle}. ${site.availability}`,
 });
 
 export default async function Page() {

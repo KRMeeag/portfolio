@@ -12,6 +12,11 @@ export default defineConfig([
       'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
+  {
+    // These draw a picture for link previews. They are not part of a page.
+    files: ['src/features/link-preview/**'],
+    rules: { '@next/next/no-img-element': 'off' },
+  },
   globalIgnores([
     '.next/**',
     'coverage/**',

@@ -21,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
   ...explore.seo,
   type: 'profile',
   path: routes.explore,
+  preview: `${hero.traits[0]?.line} ${site.headline}`,
 });
 
 const { city, region, country } = site.location;
