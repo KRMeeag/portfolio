@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "heading": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "intro": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "introOnPhone": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "order": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "description": "The folders in src/content/projects, the most important first"
+    },
+    "upcoming": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "brief": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "background": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "box": {
+          "type": "object",
+          "properties": {
+            "picture": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "ink": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "badgeColor": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "picture",
+            "color",
+            "ink",
+            "badgeColor"
+          ],
+          "additionalProperties": false
+        },
+        "miniMe": {
+          "type": "object",
+          "properties": {
+            "outfit": {
+              "type": "string",
+              "enum": [
+                "jacket",
+                "hoodie",
+                "cardigan",
+                "apron",
+                "sweater",
+                "zip-up",
+                "barong"
+              ]
+            },
+            "picture": {
+              "description": "Shown when 3D doesn’t work",
+              "$ref": "#/$defs/__schema3"
+            },
+            "says": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "outfit",
+            "picture",
+            "says"
+          ],
+          "additionalProperties": false
+        },
+        "link": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "title",
+        "brief",
+        "background",
+        "box",
+        "miniMe",
+        "link"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "heading",
+    "intro",
+    "introOnPhone",
+    "order",
+    "upcoming"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "A colour, written as # and six digits. For example #F2B33D"
+    },
+    "__schema3": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "A picture in the public folder. For example /images/awards/codex.webp"
+    }
+  }
+}

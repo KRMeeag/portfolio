@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "greeting": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "heading": {
+      "description": "The whole introduction in one sentence, for search and screen readers",
+      "$ref": "#/$defs/__schema0"
+    },
+    "traits": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "work": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "contact",
+        "work"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "greeting",
+    "heading",
+    "traits",
+    "links"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "line": {
+          "description": "The sentence on the page",
+          "$ref": "#/$defs/__schema0"
+        },
+        "label": {
+          "description": "Read out for the button that shows this line",
+          "$ref": "#/$defs/__schema0"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 20,
+          "description": "How long it stays before the next one"
+        },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "ink": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "soft": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "shadow": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "background",
+            "ink",
+            "soft",
+            "shadow"
+          ],
+          "additionalProperties": false
+        },
+        "outfit": {
+          "type": "string",
+          "enum": [
+            "jacket",
+            "hoodie",
+            "cardigan",
+            "apron",
+            "sweater",
+            "zip-up",
+            "barong"
+          ]
+        },
+        "eyewear": {
+          "type": "string",
+          "enum": [
+            "none",
+            "square",
+            "round",
+            "goggles"
+          ]
+        },
+        "props": {
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "description": "Up to four things that float around the mini-me"
+        }
+      },
+      "required": [
+        "line",
+        "label",
+        "seconds",
+        "theme",
+        "outfit",
+        "eyewear",
+        "props"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "A colour, written as # and six digits. For example #F2B33D"
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "code",
+        "crt",
+        "keycap",
+        "duck",
+        "loop",
+        "cloud",
+        "rack",
+        "container",
+        "spool",
+        "printer",
+        "calipers",
+        "gluegun",
+        "iron",
+        "breadboard",
+        "board",
+        "bulb",
+        "trophy",
+        "laptop",
+        "pizza",
+        "can",
+        "mug",
+        "volcano",
+        "lomi",
+        "fish"
+      ]
+    }
+  }
+}

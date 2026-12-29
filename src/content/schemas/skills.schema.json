@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "heading": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "intro": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "groups": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    }
+  },
+  "required": [
+    "heading",
+    "intro",
+    "groups"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "ink": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "soft": {
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "required": [
+            "background",
+            "ink",
+            "soft"
+          ],
+          "additionalProperties": false
+        },
+        "props": {
+          "minItems": 3,
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema5"
+          }
+        },
+        "skills": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema6"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "theme",
+        "props",
+        "skills"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "A colour, written as # and six digits. For example #F2B33D"
+    },
+    "__schema3": {
+      "description": "Text on the background",
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema4": {
+      "description": "Less important text on the background",
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema5": {
+      "type": "string",
+      "enum": [
+        "code",
+        "crt",
+        "keycap",
+        "duck",
+        "loop",
+        "cloud",
+        "rack",
+        "container",
+        "spool",
+        "printer",
+        "calipers",
+        "gluegun",
+        "iron",
+        "breadboard",
+        "board",
+        "bulb",
+        "trophy",
+        "laptop",
+        "pizza",
+        "can",
+        "mug",
+        "volcano",
+        "lomi",
+        "fish"
+      ]
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "icon": {
+          "type": "string",
+          "enum": [
+            "react",
+            "nextdotjs",
+            "angular",
+            "typescript",
+            "javascript",
+            "tailwindcss",
+            "sass",
+            "html5",
+            "framer",
+            "nodedotjs",
+            "express",
+            "fastapi",
+            "python",
+            "java",
+            "springboot",
+            "api",
+            "sql",
+            "postgresql",
+            "supabase",
+            "mongodb",
+            "docker",
+            "githubactions",
+            "jenkins",
+            "git",
+            "linux",
+            "vercel",
+            "railway",
+            "jira",
+            "claude",
+            "yolo",
+            "hailo",
+            "vision",
+            "fiftyone",
+            "scikitlearn",
+            "jupyter",
+            "anaconda",
+            "raspberrypi",
+            "solder"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "icon"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "title": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "brief": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "theme": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "box": {
+      "$ref": "#/$defs/__schema9"
+    },
+    "miniMe": {
+      "$ref": "#/$defs/__schema11"
+    },
+    "links": {
+      "$ref": "#/$defs/__schema12"
+    },
+    "pictures": {
+      "$ref": "#/$defs/__schema14"
+    },
+    "skim": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "showAndTell": {
+      "$ref": "#/$defs/__schema18"
+    }
+  },
+  "required": [
+    "title",
+    "brief",
+    "theme",
+    "box",
+    "miniMe",
+    "links",
+    "pictures",
+    "skim",
+    "showAndTell"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema2": {
+      "description": "Under the box in Explore",
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "ink": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "background": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "tint": {
+          "$ref": "#/$defs/__schema8"
+        }
+      },
+      "required": [
+        "color",
+        "ink",
+        "background",
+        "tint"
+      ],
+      "additionalProperties": false
+    },
+    "__schema4": {
+      "description": "The project’s own colour",
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema5": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "A colour, written as # and six digits. For example #F2B33D"
+    },
+    "__schema6": {
+      "description": "Text on that colour",
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema7": {
+      "description": "Behind the shelf and the case study cover",
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema8": {
+      "description": "A very light version",
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "picture": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "badge": {
+          "type": "string",
+          "enum": [
+            "innovision",
+            "ballot",
+            "sobre"
+          ]
+        },
+        "badgeColor": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "object": {
+          "type": "string",
+          "enum": [
+            "glasses",
+            "ballot-box",
+            "receipt"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "ink": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "picture",
+        "badge",
+        "object",
+        "color",
+        "ink"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "A picture in the public folder. For example /images/awards/codex.webp"
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "outfit": {
+          "type": "string",
+          "enum": [
+            "jacket",
+            "hoodie",
+            "cardigan",
+            "apron",
+            "sweater",
+            "zip-up",
+            "barong"
+          ]
+        },
+        "picture": {
+          "description": "Shown when 3D doesn’t work",
+          "$ref": "#/$defs/__schema10"
+        },
+        "says": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "outfit",
+        "picture",
+        "says"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema13"
+      },
+      "description": "Where the code is"
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "$ref": "#/$defs/__schema10"
+          },
+          "alt": {
+            "description": "What the picture shows, for people who can’t see it",
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "required": [
+          "src",
+          "alt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
+        "line": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "picture": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "pictureBackground": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "result": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "tools": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "did": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "steps": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema17"
+          }
+        }
+      },
+      "required": [
+        "line",
+        "picture",
+        "pictureBackground",
+        "role",
+        "result",
+        "tools",
+        "did",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "__schema16": {
+      "description": "A name from \"pictures\" in this file",
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema17": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "text": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "name",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema18": {
+      "type": "object",
+      "properties": {
+        "what": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "contribution": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "how": {
+          "type": "object",
+          "properties": {
+            "steps": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema17"
+              }
+            },
+            "picture": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "focus": {
+              "$ref": "#/$defs/__schema20"
+            }
+          },
+          "required": [
+            "steps",
+            "picture",
+            "focus"
+          ],
+          "additionalProperties": false
+        },
+        "result": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "teaser": {
+          "description": "What the full case study answers",
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "what",
+        "contribution",
+        "how",
+        "result",
+        "teaser"
+      ],
+      "additionalProperties": false
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "picture": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "focus": {
+          "$ref": "#/$defs/__schema20"
+        }
+      },
+      "required": [
+        "text",
+        "picture",
+        "focus"
+      ],
+      "additionalProperties": false
+    },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 is the left edge, 1 is the right edge"
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 is the top, 1 is the bottom"
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "1 shows the whole picture"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

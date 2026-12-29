@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "back": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "when": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "builtWith": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "role",
+        "when",
+        "builtWith"
+      ],
+      "additionalProperties": false
+    },
+    "sectionsLabel": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "sections": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "context",
+          "ownership",
+          "approach",
+          "execution",
+          "challenges",
+          "outcomes"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema0"
+      },
+      "required": [
+        "context",
+        "ownership",
+        "approach",
+        "execution",
+        "challenges",
+        "outcomes"
+      ]
+    },
+    "progress": {
+      "type": "string",
+      "minLength": 1,
+      "format": "includes",
+      "allOf": [
+        {
+          "pattern": "\\{current\\}"
+        },
+        {
+          "pattern": "\\{total\\}"
+        }
+      ],
+      "$ref": "#/$defs/__schema0"
+    },
+    "links": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "next": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "contact": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "back",
+    "facts",
+    "sectionsLabel",
+    "sections",
+    "progress",
+    "links",
+    "next",
+    "contact"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
