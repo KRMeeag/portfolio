@@ -1,8 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
+import { ModeLink } from '@/components/mode-change/mode-link';
 import { ResumeLink } from '@/components/resume/resume-link';
+import type { Mode } from '@/lib/routes';
 import { useDisclosure } from '@/lib/use-disclosure';
 import { currentSection } from './current-section';
 import styles from './menu.module.css';
@@ -19,8 +20,11 @@ type Props = {
   sections: Section[];
   resume: string;
   /** The other version of the site. */
-  other: { label: string; href: string };
+  other: { label: string; mode: Mode };
 };
+
+/** Milliseconds. The menu folds away before the page behind it changes. */
+const FOLDS = 280;
 
 /** Every part of the page, from one button. */
 export function Menu({ labels, sections, resume, other }: Props) {
@@ -35,6 +39,11 @@ export function Menu({ labels, sections, resume, other }: Props) {
     return () => window.removeEventListener('scroll', follow);
   }, [open, sections]);
 
+  const fold = () => {
+    close();
+    return new Promise<void>((resolve) => setTimeout(resolve, FOLDS));
+  };
+
   const press = () => {
     setCurrent(currentSection(sections.map(({ id }) => id)));
     toggle();
@@ -43,7 +52,13 @@ export function Menu({ labels, sections, resume, other }: Props) {
   return (
     <div className={styles.menu} {...around}>
       {open && <div className={styles.outside} onClick={close} />}
-      <button {...button} className={styles.button} aria-label={labels.button} onClick={press}>
+      <button
+        {...button}
+        className={styles.button}
+        data-menu-button
+        aria-label={labels.button}
+        onClick={press}
+      >
         <i />
         <i />
       </button>
@@ -78,9 +93,9 @@ export function Menu({ labels, sections, resume, other }: Props) {
           <ResumeLink pdf={resume} beforeOpen={closeToButton}>
             {labels.resume}
           </ResumeLink>
-          <Link href={other.href} onClick={close}>
+          <ModeLink to={other.mode} before={fold}>
             {other.label}
-          </Link>
+          </ModeLink>
         </div>
       </nav>
     </div>

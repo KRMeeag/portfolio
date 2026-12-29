@@ -1,0 +1,56 @@
+/*
+ * While Skim and Explore change places, the browser shows pictures of both pages. The movement is in
+ * components/mode-change/mode-change.ts. The switch and the menu button stay in front of them.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+html[data-changing] {
+  [data-mode-switch] {
+    view-transition-name: mode-switch;
+  }
+
+  [data-mode-switch] [aria-current] {
+    view-transition-name: mode-mark;
+  }
+
+  [data-menu-button] {
+    view-transition-name: menu-button;
+  }
+
+  /* Skim passes behind them, so they need a background of their own. */
+  :is([data-mode-switch], [data-menu-button]) {
+    --page-paper: var(--color-cream);
+    --page-ink: var(--color-ink);
+
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-changing]::view-transition-old(root),
+  html[data-changing]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html[data-changing='explore']::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-group(mode-mark) {
+    animation-duration: 0.32s;
+    animation-timing-function: var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.18s;
+    animation-timing-function: linear;
+  }
+}

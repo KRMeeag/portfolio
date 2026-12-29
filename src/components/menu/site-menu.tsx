@@ -1,5 +1,5 @@
 import { getProjects, resume, ui } from '@/lib/content';
-import { routes, type Mode } from '@/lib/routes';
+import type { Mode } from '@/lib/routes';
 import { Menu } from './menu';
 
 /** The menu of the page you are in, with its sections and projects. */
@@ -25,8 +25,8 @@ export async function SiteMenu({ mode }: { mode: Mode }) {
       resume={resume.pdf}
       other={
         mode === 'skim'
-          ? { label: ui.modes.toExplore, href: routes.explore }
-          : { label: ui.modes.toSkim, href: routes.skim }
+          ? { label: ui.modes.toExplore, mode: 'explore' }
+          : { label: ui.modes.toSkim, mode: 'skim' }
       }
     />
   );

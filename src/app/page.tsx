@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer/footer';
-import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
 import { About } from '@/features/about/about';
 import { Awards } from '@/features/awards/awards';
@@ -8,7 +7,6 @@ import { Career } from '@/features/career/career';
 import { Contact } from '@/features/contact/contact';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
-import { returningVisitScript } from '@/features/loader/returning-visit-script';
 import { Projects } from '@/features/projects/projects';
 import { Skills } from '@/features/skills/skills';
 import { explore, hero, loader, resume, site, ui } from '@/lib/content';
@@ -31,7 +29,6 @@ const bytes = getModelBytes(hero.traits[0]!);
 export default function Page() {
   return (
     <>
-      <InlineScript code={returningVisitScript} />
       <JsonLd data={getProfile(routes.explore)} />
       <main id="content">
         <Hero
