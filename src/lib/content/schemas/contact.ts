@@ -4,6 +4,7 @@ import { contentFile, picturePath, text, url } from './shared';
 export const contactSchema = contentFile({
   heading: text,
   text: text,
+  emailLabel: text,
   email: z.email(),
   links: z
     .array(

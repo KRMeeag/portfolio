@@ -11,6 +11,9 @@
     "text": {
       "$ref": "#/$defs/__schema0"
     },
+    "emailLabel": {
+      "$ref": "#/$defs/__schema0"
+    },
     "email": {
       "type": "string",
       "format": "email",
@@ -36,6 +39,7 @@
   "required": [
     "heading",
     "text",
+    "emailLabel",
     "email",
     "links",
     "figure",

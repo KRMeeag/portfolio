@@ -2,6 +2,7 @@
   "$schema": "schemas/contact.schema.json",
   "heading": "Say hello back.",
   "text": "Whether it’s a role, a project, or a hard problem you’d like made simple, I’d like to hear about it.",
+  "emailLabel": "Email",
   "email": "kenthrazen+portfolio@gmail.com",
   "links": [
     {

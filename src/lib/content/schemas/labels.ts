@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { caseStudySections } from '../options';
-import { contentFile, hexColor, picturePath, text } from './shared';
+import { contentFile, hexColor, picturePath, seo, text } from './shared';
 
 const heading = z.strictObject({ heading: text });
 
 export const skimSchema = contentFile({
+  seo,
   projects: z.strictObject({
     heading: text,
     role: text,

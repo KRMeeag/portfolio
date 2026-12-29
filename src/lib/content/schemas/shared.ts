@@ -26,6 +26,12 @@ export const fact = z.strictObject({ label: text, value: text });
 
 export const step = z.strictObject({ name: text, text });
 
+/** What search engines and link previews say about a page. */
+export const seo = z.strictObject({
+  title: text.max(60, 'is cut off in search results after 60 characters'),
+  description: text.max(160, 'is cut off in search results after 160 characters'),
+});
+
 /** Where a picture is centred, from 0 to 1, and how far it is zoomed in. */
 export const focus = z.strictObject({
   x: z.number().min(0).max(1).describe('0 is the left edge, 1 is the right edge'),
