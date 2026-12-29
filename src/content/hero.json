@@ -13,6 +13,7 @@
         "soft": "#4A3511",
         "shadow": "#6B4300"
       },
+      "says": "Hello!",
       "outfit": "jacket",
       "eyewear": "none",
       "props": []
@@ -102,6 +103,17 @@
       "props": ["mug", "volcano", "lomi", "fish"]
     }
   ],
+  "screens": {
+    "terminal": [
+      "function hello(you) {",
+      "  return `nice to",
+      "    meet ${you}`;",
+      "}",
+      "",
+      "hello(\"there\");"
+    ],
+    "laptop": { "timer": "Time left", "status": "git push, then sleep" }
+  },
   "links": {
     "contact": "Get my contact details",
     "work": "See the work"

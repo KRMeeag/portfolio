@@ -37,3 +37,4 @@ export const ui = parseContent('ui.json', schemas.ui, uiJson);
 
 export { getProject, getProjects, type CaseStudy, type Project } from './projects';
 export type { Evidence } from './schemas/case-study';
+export type Hero = typeof hero;
