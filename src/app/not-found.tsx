@@ -11,7 +11,7 @@ import { routes } from '@/lib/routes';
 export const metadata: Metadata = { title: errors.notFound.title };
 
 export default function NotFound() {
-  const { heading, text, home } = errors.notFound;
+  const { heading, text, home, skim } = errors.notFound;
 
   return (
     <ErrorLayout
@@ -30,6 +30,9 @@ export default function NotFound() {
         <a href={routes.explore} className={buttonStyles('solid', 'large')}>
           {home}
           <Icon name="arrow" />
+        </a>
+        <a href={routes.skim} className={buttonStyles('outline', 'large')}>
+          {skim}
         </a>
       </div>
     </ErrorLayout>
