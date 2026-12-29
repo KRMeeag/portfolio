@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Scrollbar } from '@/components/scrollbar/scrollbar';
 import { TabNap } from '@/components/tab-nap';
 import { site } from '@/lib/content';
 import '@/styles/globals.css';
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={bricolage.variable} data-scroll-behavior="smooth">
       <body>
         {children}
+        <Scrollbar />
         <TabNap icon="/images/tab-icon/nap.svg" />
       </body>
     </html>
