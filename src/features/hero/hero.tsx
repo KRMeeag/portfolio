@@ -16,6 +16,7 @@ import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loade
 import { rememberVisit, useIsReturning } from '@/features/loader/returning-visit';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
+import { useInView } from '@/lib/use-in-view';
 import { viewPoint } from '@/lib/view-point';
 import { HeroLinks } from './hero-links';
 import styles from './hero.module.css';
@@ -31,6 +32,8 @@ const OPEN_AFTER = { moving: 1450, still: 450 };
 const RETURN_AFTER = 300;
 /** The other outfits load once the entrance is over. */
 const LOAD_REST_AFTER = 1500;
+/** With less of the hero on screen, the lines wait. */
+const AUDIENCE = 0.1;
 
 type Props = {
   words: Omit<HeroContent, 'picture' | 'links'>;
@@ -46,6 +49,8 @@ type Props = {
 /** The first screen of Explore: the mini-me says who it is, one line at a time. */
 export function Hero({ words, picture, links, loader, bytes, children }: Props) {
   const { greeting, heading, traits, screens, controls } = words;
+  const section = useRef<HTMLElement>(null);
+  const isInView = useInView(section, { share: AUDIENCE });
   const three = useHeroScene({ traits, screens, bytes });
   const { stage, scene, status, still, prepare } = three;
   const { current, previous, go } = useTraits({ count: traits.length, onChange: three.show });
@@ -120,6 +125,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
 
   return (
     <section
+      ref={section}
       id="top"
       className={styles.hero}
       data-phase={isReturning ? 'open' : isOpening ? 'opening' : 'loading'}
@@ -149,6 +155,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
             isFirst={previous === undefined}
             hasStarted={hasArrived}
             isPaused={isPaused}
+            isInView={isInView}
             still={still}
             onPause={setIsPausedByVisitor}
             onShow={go}

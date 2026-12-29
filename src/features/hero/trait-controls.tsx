@@ -14,6 +14,8 @@ type Props = {
   /** The mini-me is here, so the lines may start to change. */
   hasStarted: boolean;
   isPaused: boolean;
+  /** Nothing changes while the hero is off the screen. */
+  isInView: boolean;
   still: boolean;
   onPause: (isPaused: boolean) => void;
   onShow: (index: number) => void;
@@ -22,8 +24,19 @@ type Props = {
 
 /** One bar for each line. The bar that fills up is also the clock: when it is full, the next line comes. */
 export function TraitControls(props: Props) {
-  const { words, traits, current, isFirst, hasStarted, isPaused, still, onPause, onShow, onEnd } =
-    props;
+  const {
+    words,
+    traits,
+    current,
+    isFirst,
+    hasStarted,
+    isPaused,
+    isInView,
+    still,
+    onPause,
+    onShow,
+    onEnd,
+  } = props;
 
   const stateOf = (index: number) => {
     if (index !== current) return index < current ? 'full' : 'empty';
@@ -55,7 +68,7 @@ export function TraitControls(props: Props) {
         >
           <span
             data-state={stateOf(index)}
-            data-paused={isPaused}
+            data-paused={isPaused || !isInView}
             style={
               { '--seconds': `${seconds + (isFirst ? ARRIVAL_SECONDS : 0)}s` } as CSSProperties
             }
