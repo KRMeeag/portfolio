@@ -1,0 +1,152 @@
+.toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 700;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 4px;
+}
+
+.toggle svg {
+  transition: transform 0.35s var(--ease-glide);
+}
+
+.toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-glide);
+}
+
+.details > div {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.55s;
+}
+
+.details[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.details[data-open='true'] > div {
+  visibility: visible;
+  transition: none;
+}
+
+.heading {
+  margin-bottom: 8px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 84,
+    'opsz' 48;
+  line-height: 1.15;
+  letter-spacing: 0.004em;
+}
+
+.did {
+  display: grid;
+  gap: 9px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.did li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.did li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--color);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  content: '';
+  transform: rotate(12deg);
+}
+
+/* Each step is a dot on a line. */
+.steps {
+  margin-top: 4px;
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 16px 32px;
+}
+
+.steps li::before {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  content: '';
+}
+
+.steps li::after {
+  position: absolute;
+  top: 20px;
+  bottom: -4px;
+  left: 7px;
+  width: 2px;
+  background: var(--color-ink);
+  content: '';
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li:last-child::after {
+  display: none;
+}
+
+.steps b {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.steps span {
+  display: block;
+  color: var(--color-prose);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (scripting: none) {
+  .toggle {
+    display: none;
+  }
+
+  .details {
+    grid-template-rows: 1fr;
+  }
+
+  .details > div {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle svg,
+  .details,
+  .details > div {
+    transition: none;
+  }
+}
