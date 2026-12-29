@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import type { Mode } from '@/components/mode-switch/mode-switch';
+import type { Mode } from '@/lib/routes';
 
 const key = 'last-mode';
 

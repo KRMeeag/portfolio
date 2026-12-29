@@ -1,6 +1,5 @@
 import { getProjects, resume, ui } from '@/lib/content';
-import { routes } from '@/lib/routes';
-import type { Mode } from '@/components/mode-switch/mode-switch';
+import { routes, type Mode } from '@/lib/routes';
 import { Menu } from './menu';
 
 /** The menu of the page you are in, with its sections and projects. */

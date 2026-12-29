@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import { ui } from '@/lib/content';
-import { routes } from '@/lib/routes';
+import { routes, type Mode } from '@/lib/routes';
 import styles from './mode-switch.module.css';
-
-export type Mode = 'skim' | 'explore';
 
 const modes: Mode[] = ['skim', 'explore'];
 

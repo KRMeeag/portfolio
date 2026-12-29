@@ -6,3 +6,6 @@ export const routes = {
   /** Says which country the visitor is in. */
   country: '/api/country',
 };
+
+/** The two versions of the site. */
+export type Mode = 'skim' | 'explore';

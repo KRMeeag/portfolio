@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { RememberMode } from '@/components/home-link/last-mode';
 import { SiteMenu } from '@/components/menu/site-menu';
-import { ModeSwitch, type Mode } from '@/components/mode-switch/mode-switch';
+import { ModeSwitch } from '@/components/mode-switch/mode-switch';
+import type { Mode } from '@/lib/routes';
 
 type Props = { mode: Mode; className?: string; children?: ReactNode };
 
