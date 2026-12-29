@@ -16,6 +16,7 @@ import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loade
 import { rememberVisit, useIsReturning } from '@/features/loader/returning-visit';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
+import { viewPoint } from '@/lib/view-point';
 import { HeroLinks } from './hero-links';
 import styles from './hero.module.css';
 import { TraitControls } from './trait-controls';
@@ -40,12 +41,6 @@ type Props = {
   /** The size of the first trait's models. */
   bytes: number;
   children: ReactNode;
-};
-
-/** A point on the element, from -1 to 1, with (0, 0) in the middle. */
-const toView = ({ currentTarget, clientX, clientY }: MouseEvent) => {
-  const { left, top, width, height } = currentTarget.getBoundingClientRect();
-  return [((clientX - left) / width) * 2 - 1, 1 - ((clientY - top) / height) * 2] as const;
 };
 
 /** The first screen of Explore: the mini-me says who it is, one line at a time. */
@@ -113,13 +108,13 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
 
   const follow = (event: PointerEvent) => {
     if (!hasArrived || !scene.current) return;
-    const point = toView(event);
+    const point = viewPoint(event.currentTarget, event);
     scene.current.pointAt(...point);
     setIsOnFigure(scene.current.isOnFigure(...point));
   };
   const press = (event: MouseEvent) => {
     const isControl = event.target instanceof Element && event.target.closest('a, button');
-    if (hasArrived && !isControl) scene.current?.press(...toView(event));
+    if (hasArrived && !isControl) scene.current?.press(...viewPoint(event.currentTarget, event));
   };
   const open = useCallback(() => setIsOpening(true), []);
 

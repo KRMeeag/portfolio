@@ -1,18 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { HeroScene } from '@/three/hero/hero-scene';
 import type { Hero } from '@/lib/content';
+import { viewPoint } from '@/lib/view-point';
 
 type Props = Pick<Hero, 'traits' | 'screens'>;
-
-const toView = (event: PointerEvent<HTMLElement>) => {
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  return [
-    ((event.clientX - left) / width) * 2 - 1,
-    1 - ((event.clientY - top) / height) * 2,
-  ] as const;
-};
 
 /** Every outfit and prop, one button each. */
 export function ScenePreview({ traits, screens }: Props) {
@@ -57,13 +50,13 @@ export function ScenePreview({ traits, screens }: Props) {
     <main
       className="relative h-dvh overflow-hidden"
       style={{ background: traits[current]?.theme.background }}
-      onPointerMove={(event) => scene.current?.pointAt(...toView(event))}
+      onPointerMove={(event) => scene.current?.pointAt(...viewPoint(event.currentTarget, event))}
       onPointerLeave={() => scene.current?.pointAway()}
     >
       <div
         ref={stage}
         className="absolute inset-0 size-full"
-        onPointerDown={(event) => scene.current?.press(...toView(event))}
+        onPointerDown={(event) => scene.current?.press(...viewPoint(event.currentTarget, event))}
       />
       <div className="absolute inset-x-0 top-0 flex flex-wrap gap-2 p-4">
         {traits.map((trait, index) => (
