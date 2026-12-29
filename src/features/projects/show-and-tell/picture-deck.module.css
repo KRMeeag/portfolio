@@ -1,0 +1,107 @@
+.frame {
+  position: relative;
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-cream);
+  box-shadow:
+    0 0 0 10px var(--color-cream),
+    0 34px 60px -24px rgb(0 0 0 / 0.6);
+}
+
+.deck {
+  --radius: 0;
+
+  position: absolute;
+  inset: 0;
+}
+
+/* The frame would hide an outline around the picture, so it goes inside. */
+.deck :focus-visible {
+  outline-color: var(--color-ink);
+  outline-offset: -6px;
+}
+
+.deck[data-state='away'] {
+  visibility: hidden;
+}
+
+/* The one that comes in goes over the one that leaves. */
+.deck[data-state^='in'] {
+  z-index: 1;
+}
+
+.deck[data-state='in-next'] {
+  animation: slide-in 0.72s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+.deck[data-state='in-previous'] {
+  animation: slide-in-back 0.72s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+.deck[data-state='out-next'] {
+  animation: slide-out 0.72s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+.deck[data-state='out-previous'] {
+  animation: slide-out-back 0.72s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-back {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-out-back {
+  to {
+    visibility: hidden;
+    transform: translateX(100%);
+  }
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+
+.picture[data-shown='false'] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck[data-state^='in'] {
+    animation: appear 0.3s ease both;
+  }
+
+  .deck[data-state^='out'] {
+    animation: none;
+  }
+
+  .picture {
+    transition: none;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}

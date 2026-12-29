@@ -1,0 +1,249 @@
+.actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.story {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 16px 8px 20px;
+  border-radius: 30px;
+  background: var(--color-cream);
+  color: var(--page-paper);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.story svg {
+  transition: transform 0.3s var(--ease-glide);
+}
+
+.story:hover svg {
+  transform: translateX(4px);
+}
+
+/* After the last thing to know, the full story is what comes next. */
+.story[data-calls='true'] {
+  animation: call 0.6s var(--ease-spring) 0.5s 2;
+}
+
+@keyframes call {
+  40% {
+    transform: scale(1.06);
+  }
+}
+
+.teasers {
+  display: grid;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.teasers > * {
+  grid-area: 1 / 1;
+}
+
+.teasers > [data-current='false'] {
+  visibility: hidden;
+}
+
+.tiny {
+  display: none;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 14px;
+  border: 2px solid;
+  border-radius: 999px;
+  background: var(--page-paper);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.chevron {
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+.code[aria-expanded='true'] .chevron {
+  transform: none;
+}
+
+/* Opens over the button, because there is no room under it. */
+.list {
+  --focus: var(--color-ink);
+
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  min-width: 100%;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--color-cream);
+  box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.6);
+  color: var(--color-ink);
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 46px;
+  padding-inline: 14px;
+  border-radius: 12px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  background: var(--color-hover);
+}
+
+.list a:focus-visible {
+  outline-offset: -3px;
+}
+
+.turn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: var(--page-paper);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.arrow {
+  width: 44px;
+  height: 44px;
+  border-color: transparent;
+}
+
+/* The wider the screen, the longer the words. */
+@media (width < 61.25rem) {
+  .turn [data-size]:not([data-size='short']) {
+    display: none;
+  }
+}
+
+@media (61.25rem <= width < 75rem) {
+  .turn [data-size]:not([data-size='medium']) {
+    display: none;
+  }
+}
+
+@media (width >= 75rem) {
+  .turn [data-size]:not([data-size='long']) {
+    display: none;
+  }
+}
+
+@media (width < 21.875rem) {
+  .actions {
+    gap: 4px;
+  }
+
+  .wide,
+  .teasers {
+    display: none;
+  }
+
+  .tiny {
+    display: inline;
+  }
+
+  .code {
+    gap: 7px;
+    padding: 0 12px 0 10px;
+    font-size: 0.9375rem;
+  }
+
+  .turn {
+    gap: 0;
+    padding: 0;
+  }
+}
+
+@media (width >= 61.25rem) {
+  .actions {
+    align-items: center;
+    justify-content: start;
+    gap: 24px;
+  }
+
+  .links {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .story {
+    gap: 10px;
+    padding: 8px 24px;
+  }
+
+  .teasers {
+    font-size: 0.9375rem;
+  }
+
+  .code {
+    min-height: 50px;
+    padding-inline: 20px;
+    background: none;
+  }
+
+  .code:hover {
+    background: color-mix(in srgb, currentcolor 16%, transparent);
+  }
+}
+
+@media (width >= 75rem) {
+  .turn {
+    gap: 12px;
+    padding: 0;
+    background: none;
+  }
+
+  .arrow {
+    width: 50px;
+    height: 50px;
+    border-color: currentcolor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story svg,
+  .chevron {
+    transition: none;
+    animation: none;
+  }
+}
