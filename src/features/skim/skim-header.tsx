@@ -1,11 +1,12 @@
 import { Header } from '@/components/header/header';
 import { SiteMenu } from '@/components/menu/site-menu';
 import { ResumeLink } from '@/components/resume/resume-link';
-import { resume, ui } from '@/lib/content';
+import { resume, site, ui } from '@/lib/content';
 
 export function SkimHeader() {
   return (
     <Header
+      name={site.name}
       home="#top"
       className="sticky top-0 z-30 border-b-[1.5px] border-line bg-cream text-ink"
     >
