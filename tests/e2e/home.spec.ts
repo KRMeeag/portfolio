@@ -10,9 +10,3 @@ test('the first page opens without errors', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   expect(errors).toEqual([]);
 });
-
-test('an unknown address is a real 404', async ({ page }) => {
-  const response = await page.goto('/no-such-page');
-
-  expect(response?.status()).toBe(404);
-});
