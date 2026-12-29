@@ -24,7 +24,10 @@ export function useDisclosure() {
     /** For the element around both. */
     around: {
       onKeyDown: (event: KeyboardEvent) => {
-        if (event.key === 'Escape' && open) closeToButton();
+        if (event.key !== 'Escape' || !open) return;
+        // Escape closes the list, and not also the window it is in.
+        event.preventDefault();
+        closeToButton();
       },
       onBlur: ({ currentTarget, relatedTarget }: FocusEvent) => {
         if (relatedTarget && !currentTarget.contains(relatedTarget)) close();
