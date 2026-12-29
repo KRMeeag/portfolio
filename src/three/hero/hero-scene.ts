@@ -1,13 +1,13 @@
-import { Mesh, MeshBasicMaterial, PlaneGeometry, Scene } from 'three';
+import { Mesh, PlaneGeometry, Scene } from 'three';
 import { watchVisibility } from '@/lib/watch-visibility';
 import { createFigure } from '../figure/figure';
 import { shapePatches, type Look } from '../figure/load-figure';
 import { FEET_Y } from '../figure/measures';
-import { createCanvasTexture } from '../lib/canvas-texture';
 import { loadDisplayFont } from '../lib/fonts';
 import { clamp } from '../lib/math';
 import { createRenderer, createRoomLight } from '../lib/renderer';
 import { createShadowSplit } from '../lib/shadow-split';
+import { createSoftShadow } from '../lib/soft-shadow';
 import { createFlash, createStudio } from '../lib/studio';
 import { createCamera, pointInView, WALL_Z } from '../lib/view';
 import type { PropName } from '../models';
@@ -19,6 +19,7 @@ const SHADOW_SIZE = 2048;
 const MAX_PIXEL_RATIO = 2;
 const LONGEST_STEP = 0.05;
 const FLOOR_DEPTH = 14;
+/** The soft dark spot under the feet. */
 const CONTACT = { width: 2.3, depth: 1.2, opacity: 0.5 };
 /** Seconds after the mini-me arrives, or after the clothes change. */
 const PROPS_AFTER = { arrival: 0.42, change: 0.12 };
@@ -30,30 +31,6 @@ export type HeroTrait = Look & {
   /** What the mini-me says while it waves. Leave out for no wave. */
   says?: string;
 };
-
-/** The soft dark spot under the feet. */
-function createContactShadow(color: string) {
-  const { texture, redraw } = createCanvasTexture<[]>(128, 128, (context, width, height) => {
-    const middle = width / 2;
-    const fade = context.createRadialGradient(middle, middle, 0, middle, middle, middle);
-    fade.addColorStop(0, '#ffffff');
-    fade.addColorStop(0.55, '#737373');
-    fade.addColorStop(1, '#000000');
-    context.fillStyle = fade;
-    context.fillRect(0, 0, width, height);
-  });
-  redraw();
-  const material = new MeshBasicMaterial({
-    color,
-    alphaMap: texture,
-    transparent: true,
-    opacity: CONTACT.opacity,
-    depthWrite: false,
-  });
-  const spot = new Mesh(new PlaneGeometry(CONTACT.width, CONTACT.depth), material);
-  spot.rotation.x = -Math.PI / 2;
-  return spot;
-}
 
 type HeroOptions = { traits: HeroTrait[]; screens: ScreenWords; still: boolean };
 
@@ -88,7 +65,7 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = WALL_Z + FLOOR_DEPTH / 2;
   floor.receiveShadow = true;
-  const contact = createContactShadow(first.shadow);
+  const contact = createSoftShadow({ ...CONTACT, color: first.shadow });
   scene.add(floor, contact);
 
   const [figure] = await Promise.all([
