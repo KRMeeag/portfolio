@@ -30,8 +30,8 @@ test('the hero leads to the projects, and About me is on the way', async ({ page
   await page.getByRole('link', { name: hero.links.work }).click();
 
   await expect(inFront(page)).toBeInViewport();
-  await expect(page.getByRole('heading', { name: about.heading })).toBeAttached();
-  for (const { value } of about.facts) await expect(page.getByText(value)).toBeAttached();
+  const card = page.getByRole('region', { name: about.heading });
+  for (const { value } of about.facts) await expect(card.getByText(value)).toBeAttached();
 });
 
 test('the buttons turn the shelf, all the way round', async ({ page }) => {
