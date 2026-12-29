@@ -7,6 +7,7 @@ import { heroSchema } from './hero';
 import { caseStudiesSchema, errorsSchema, loaderSchema, skimSchema, uiSchema } from './labels';
 import { projectDetailsSchema } from './project-details';
 import { projectsSchema } from './projects';
+import { resumeSchema } from './resume';
 import { siteSchema } from './site';
 import { skillsSchema } from './skills';
 
@@ -23,6 +24,7 @@ export const schemas = {
   loader: loaderSchema,
   'project-details': projectDetailsSchema,
   projects: projectsSchema,
+  resume: resumeSchema,
   site: siteSchema,
   skills: skillsSchema,
   skim: skimSchema,
