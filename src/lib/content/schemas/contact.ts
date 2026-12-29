@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { contactLinks } from '../options';
 import { look } from './projects';
 import { contentFile, hexColor, plainTheme, text, url } from './shared';
 
@@ -11,7 +12,7 @@ export const contactSchema = contentFile({
   links: z
     .array(
       z.strictObject({
-        id: z.enum(['linkedin', 'github']),
+        id: z.enum(contactLinks),
         label: text,
         url,
         handle: text.describe('The short address people see'),
