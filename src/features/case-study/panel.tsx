@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
+import { lastFocus } from '@/components/picture-viewer/last-focus';
 import { ZoomablePicture } from '@/components/picture-viewer/zoomable-picture';
 import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
@@ -27,15 +28,7 @@ export function Panel({ stops, pictures, background, labels, sections, children 
   const passed = stops.slice(0, position + 1);
   const current =
     passed.findLast(({ shows }) => shows) ?? stops.find(({ shows }) => shows) ?? stops[0];
-
-  /** Where a picture was left, so it doesn't jump while it fades out. */
-  const focusOf = (name: string) => {
-    const views = (part: Props['stops']) =>
-      part.flatMap(({ shows }) =>
-        shows && 'picture' in shows && shows.picture === name ? [shows.focus] : [],
-      );
-    return views(passed).at(-1) ?? views(stops)[0];
-  };
+  const views = stops.map(({ shows }) => (shows && 'picture' in shows ? shows : undefined));
 
   return (
     <div className={styles.panel}>
@@ -55,7 +48,7 @@ export function Panel({ stops, pictures, background, labels, sections, children 
               alt={alt}
               background={background}
               sizes="(min-width: 56.25rem) 100vw, 1px"
-              focus={focusOf(name)}
+              focus={lastFocus(views, position, name)}
               labels={labels}
             />
           </div>
