@@ -1,0 +1,349 @@
+/* Sizes follow the screen through one unit: a pixel of the 1440 by 900 design, or 390 by 760 on phones. */
+.hero {
+  --unit: clamp(0.8px, min(100vw / 390, 100svh / 760), 1.5px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  height: max(100svh, 40rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 64%, rgb(255 255 255 / 0.24), transparent 72%),
+    linear-gradient(rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.1));
+  background-color: var(--page-paper);
+  color: var(--page-ink);
+  transition:
+    background-color 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.7s;
+}
+
+.hero[data-on-figure='true'] {
+  cursor: pointer;
+}
+
+.hero :focus-visible {
+  outline-color: currentColor;
+}
+
+/* Leaves room for the controls, which stay on the screen while this scrolls away. */
+.hero .header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  padding-right: 216px;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.flat {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  height: min(62svh, 86vw);
+  pointer-events: none;
+  transform: translateX(-50%);
+  transform-origin: 50% 62%;
+  animation: pop 0.62s linear;
+}
+
+@keyframes pop {
+  0% {
+    transform: translateX(-50%) scale(0) rotate(-14deg);
+  }
+
+  30% {
+    transform: translateX(-50%) scale(1.02, 1.18) rotate(5deg);
+  }
+
+  48% {
+    transform: translateX(-50%) scale(1.07, 0.94) rotate(-2deg);
+  }
+
+  68% {
+    transform: translateX(-50%) scale(0.98, 1.03);
+  }
+}
+
+.words {
+  z-index: 3;
+  padding: calc(88 * var(--unit)) 20px 0;
+}
+
+.greeting {
+  margin-bottom: calc(8 * var(--unit));
+  font-size: max(1.125rem, 21 * var(--unit));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.004em;
+}
+
+.lines {
+  display: grid;
+  min-height: 1.9em;
+  font-size: max(2.375rem, 50 * var(--unit));
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 78,
+    'opsz' 48;
+  line-height: 0.94;
+  letter-spacing: 0.004em;
+}
+
+.lines span {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.6s var(--ease-glide) 0.26s,
+    opacity 0.45s ease 0.26s,
+    filter 0.5s ease 0.26s;
+}
+
+.lines [data-state='out'] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(-0.32em);
+  transition:
+    transform 0.3s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.25s ease,
+    filter 0.3s ease;
+}
+
+.lines [data-state='waiting'] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.42em);
+  transition: none;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: calc(4 * var(--unit));
+}
+
+.pause {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 7px;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+
+.pause::after {
+  position: absolute;
+  inset: -5px;
+  content: '';
+}
+
+.pause svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.bar {
+  width: 30px;
+  padding-block: 20px;
+}
+
+.bar span {
+  position: relative;
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.bar span::before,
+.bar span::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.bar span::before {
+  opacity: 0.28;
+}
+
+.bar span::after {
+  transform: translateX(-100%);
+}
+
+.bar [data-state='full']::after {
+  transform: none;
+}
+
+.bar [data-state='filling']::after {
+  animation: fill var(--seconds) linear both;
+}
+
+/* A window over the page stops the clock too. */
+.bar [data-paused='true']::after,
+:global(html:has(dialog[open])) .bar span::after {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+.links {
+  display: flex;
+  gap: clamp(12px, 6vw, 24px);
+  color: var(--page-soft);
+  font-size: clamp(0.875rem, 4.2vw, 1rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (orientation: landscape) {
+  .hero {
+    height: max(100svh, 30rem);
+  }
+}
+
+@media (width >= 56.25rem) {
+  .hero {
+    --unit: min(100vw / 1440, 100svh / 900);
+
+    background-image:
+      radial-gradient(ellipse 46% 52% at 50% 62%, rgb(255 255 255 / 0.26), transparent 72%),
+      linear-gradient(rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.1));
+  }
+
+  .hero .header {
+    padding-right: 290px;
+  }
+
+  .flat {
+    height: min(62svh, 60vw);
+  }
+
+  .words {
+    padding: calc(128 * var(--unit)) 0 0;
+    text-align: center;
+  }
+
+  .greeting {
+    margin-bottom: calc(12 * var(--unit));
+    font-size: max(1.25rem, 32 * var(--unit));
+  }
+
+  .lines {
+    min-height: 0;
+    font-size: max(2.75rem, 96 * var(--unit));
+  }
+
+  .controls {
+    justify-content: center;
+    margin-top: calc(12 * var(--unit));
+  }
+
+  .bar {
+    width: 34px;
+  }
+
+  .links {
+    position: absolute;
+    inset: auto 48px 26px;
+    justify-content: space-between;
+    color: inherit;
+    font-weight: 600;
+  }
+}
+
+/* Behind the parcel, the words and everything around them wait for it to open. */
+.introduction {
+  transition:
+    transform 0.8s var(--ease-glide) 0.42s,
+    opacity 0.4s ease 0.42s;
+}
+
+.hero [data-arrives],
+.links {
+  transition: opacity 0.35s ease 0.8s;
+}
+
+.hero[data-phase='loading'] :is(.introduction, .links, [data-arrives]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.hero[data-phase='loading'] .introduction {
+  transform: translateY(calc(32 * var(--unit)));
+}
+
+/* The page stays where it is until the parcel is open. */
+:global(html):has(.hero:not([data-phase='open'])) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flat {
+    animation: none;
+  }
+
+  .lines span,
+  .lines [data-state='out'] {
+    transition: opacity 0.15s linear;
+  }
+
+  .lines :is([data-state='out'], [data-state='waiting']) {
+    filter: none;
+    transform: none;
+  }
+
+  .introduction,
+  .hero[data-phase='loading'] .introduction {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .hero [data-arrives],
+  .links {
+    transition: opacity 0.3s ease 0.25s;
+  }
+}
+
+/* A returning visitor, and a browser without JavaScript, see the words from the first moment. */
+:global(html[data-returning]) .hero :is(.introduction, .links, [data-arrives]) {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+:global(html[data-returning]):has(.hero) {
+  overflow: visible;
+}
+
+@media (scripting: none) {
+  .hero.hero :is(.introduction, .links, [data-arrives]) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  :global(html):has(.hero.hero) {
+    overflow: visible;
+  }
+}
