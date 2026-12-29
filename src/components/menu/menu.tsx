@@ -1,15 +1,8 @@
 'use client';
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FocusEvent,
-  type KeyboardEvent,
-} from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ResumeLink } from '@/components/resume/resume-link';
+import { useDisclosure } from '@/lib/use-disclosure';
 import { currentSection } from './current-section';
 import styles from './menu.module.css';
 
@@ -28,9 +21,7 @@ type Props = {
 
 /** Every part of the page, from one button. */
 export function Menu({ labels, sections, resume }: Props) {
-  const panel = useId();
-  const button = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
+  const { open, toggle, close, closeToButton, button, list, around } = useDisclosure();
   const [current, setCurrent] = useState<string>();
 
   useEffect(() => {
@@ -41,38 +32,19 @@ export function Menu({ labels, sections, resume }: Props) {
     return () => window.removeEventListener('scroll', follow);
   }, [open, sections]);
 
-  const toggle = () => {
+  const press = () => {
     setCurrent(currentSection(sections.map(({ id }) => id)));
-    setOpen(!open);
-  };
-  const close = () => setOpen(false);
-  const closeToButton = () => {
-    close();
-    button.current?.focus({ preventScroll: true });
-  };
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && open) closeToButton();
-  };
-  const onBlur = ({ currentTarget, relatedTarget }: FocusEvent) => {
-    if (relatedTarget && !currentTarget.contains(relatedTarget)) close();
+    toggle();
   };
 
   return (
-    <div className={styles.menu} onKeyDown={onKeyDown} onBlur={onBlur}>
+    <div className={styles.menu} {...around}>
       {open && <div className={styles.outside} onClick={close} />}
-      <button
-        ref={button}
-        type="button"
-        className={styles.button}
-        aria-label={labels.button}
-        aria-expanded={open}
-        aria-controls={panel}
-        onClick={toggle}
-      >
+      <button {...button} className={styles.button} aria-label={labels.button} onClick={press}>
         <i />
         <i />
       </button>
-      <nav id={panel} aria-label={labels.navigation} className={styles.panel} data-open={open}>
+      <nav {...list} aria-label={labels.navigation} className={styles.panel} data-open={open}>
         <ul>
           {sections.map(({ id, label, color, pages }) => (
             <li key={id}>
