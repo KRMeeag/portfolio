@@ -1,0 +1,45 @@
+.switch {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1.5px solid;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mode {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding-inline: 13px;
+  border-radius: 999px;
+}
+
+/* The touch target is taller than the button. */
+.mode::after {
+  position: absolute;
+  inset: -5px 0;
+  content: '';
+}
+
+.mode[aria-current] {
+  background: var(--page-ink);
+  color: var(--page-paper);
+  font-weight: 700;
+  transition:
+    background-color 0.7s,
+    color 0.7s;
+}
+
+@media (width >= 56.25rem) {
+  .switch {
+    font-size: 0.875rem;
+  }
+
+  .mode {
+    min-height: 35px;
+    padding-inline: 16px;
+  }
+}

@@ -1,6 +1,6 @@
 import { Header } from '@/components/header/header';
-import { SiteMenu } from '@/components/menu/site-menu';
 import { ResumeLink } from '@/components/resume/resume-link';
+import { SiteControls } from '@/components/site-controls';
 import { resume, site, ui } from '@/lib/content';
 
 export function SkimHeader() {
@@ -16,7 +16,7 @@ export function SkimHeader() {
       >
         {ui.resume.label}
       </ResumeLink>
-      <SiteMenu mode="skim" />
+      <SiteControls mode="skim" />
     </Header>
   );
 }

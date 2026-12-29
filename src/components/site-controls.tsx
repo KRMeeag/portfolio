@@ -1,0 +1,16 @@
+import type { ReactNode } from 'react';
+import { SiteMenu } from '@/components/menu/site-menu';
+import { ModeSwitch, type Mode } from '@/components/mode-switch/mode-switch';
+
+type Props = { mode: Mode; className?: string; children?: ReactNode };
+
+/** The corner that Skim and Explore share: the switch between them, and the menu. */
+export function SiteControls({ mode, className = 'relative', children }: Props) {
+  return (
+    <div className={`flex items-center gap-2 md:gap-3 ${className}`}>
+      <ModeSwitch mode={mode} />
+      <SiteMenu mode={mode} />
+      {children}
+    </div>
+  );
+}

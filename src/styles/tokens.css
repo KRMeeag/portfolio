@@ -22,6 +22,9 @@
   --color-slate: #2b323c;
   --color-thumb: rgb(120 112 104 / 0.62);
 
+  --page-paper: var(--color-cream);
+  --page-ink: var(--color-ink);
+
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
