@@ -8,6 +8,8 @@ type Props = {
   background: string;
   /** One entry for each line. */
   heading: string[];
+  /** A short line under the heading. */
+  code?: string;
   headerLink?: ReactNode;
   text: ReactNode;
   children: ReactNode;
@@ -19,6 +21,7 @@ export function ErrorLayout({
   name,
   background,
   heading,
+  code,
   headerLink,
   text,
   children,
@@ -37,6 +40,7 @@ export function ErrorLayout({
             <span key={line}>{line} </span>
           ))}
         </h1>
+        {code && <p className={styles.code}>{code}</p>}
         <p className={styles.text}>{text}</p>
         {children}
       </main>

@@ -37,6 +37,17 @@
   white-space: nowrap;
 }
 
+.code {
+  margin-top: 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.code + .text {
+  margin-top: 6px;
+}
+
 .text {
   max-width: 23em;
   margin-top: 14px;
@@ -83,6 +94,11 @@
     --column: min(44vw, 640px);
 
     font-size: min(9.6vw, 17.5svh, 150px, var(--fits));
+  }
+
+  .code {
+    margin-top: min(3.4svh, 30px);
+    font-size: 1.75rem;
   }
 
   .text {

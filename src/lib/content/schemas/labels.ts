@@ -133,6 +133,7 @@ export const errorsSchema = contentFile({
     title: text,
     tape: text.max(9, 'is too long for the tape').describe('The word on the tape'),
     heading: lines,
+    code: text.describe('The line under the heading'),
     text,
     retryHint: text,
     reloadHint: text,

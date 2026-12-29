@@ -86,6 +86,10 @@
         "heading": {
           "$ref": "#/$defs/__schema1"
         },
+        "code": {
+          "description": "The line under the heading",
+          "$ref": "#/$defs/__schema0"
+        },
         "text": {
           "$ref": "#/$defs/__schema0"
         },
@@ -118,6 +122,7 @@
         "title",
         "tape",
         "heading",
+        "code",
         "text",
         "retryHint",
         "reloadHint",

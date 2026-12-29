@@ -9,7 +9,9 @@ const words = errors.notOpened;
 describe('the page for when something did not open', () => {
   const html = renderToString(<PageError error={new Error('secret detail')} retry={() => {}} />);
 
-  it('says what to do next', () => {
+  it('says what happened, and what to do next', () => {
+    for (const line of words.heading) expect(html).toContain(line);
+    expect(html).toContain(words.code);
     expect(html).toContain(words.retryHint);
     expect(html).toContain(words.retry);
     expect(html).toContain(words.home);

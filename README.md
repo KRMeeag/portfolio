@@ -35,7 +35,7 @@ Every word, link, colour and picture name is in [`src/content`](src/content). No
 | Its case study                        | `projects/<name>/case-study.json`                 |
 | The order of the projects             | `projects.json`                                   |
 | The résumé                            | `resume.json`, and the files it names             |
-| The 404 and “Be right back” pages     | `errors.json`                                     |
+| The 404 and “Oops” pages              | `errors.json`                                     |
 | What search results and links say     | `seo` in `explore.json` and `skim.json`           |
 | Buttons, menus, labels                | `ui.json`, `skim.json`, `loader.json`, and others |
 

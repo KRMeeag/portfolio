@@ -33,6 +33,7 @@ export function RetryPage({ hint, action, onAction, children }: Props) {
       name={site.name}
       background="bg-cream"
       heading={words.heading}
+      code={words.code}
       text={
         <>
           <span>{words.text}</span> <span>{hint}</span>

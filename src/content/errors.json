@@ -17,9 +17,10 @@
     }
   },
   "notOpened": {
-    "title": "Be right back",
-    "tape": "BACK SOON",
-    "heading": ["Be right", "back."],
+    "title": "Page didn’t open",
+    "tape": "OOPS",
+    "heading": ["Oops, that", "wasn’t supposed", "to happen."],
+    "code": "Error 500",
     "text": "This page didn’t open this time.",
     "retryHint": "Try again in a moment.",
     "reloadHint": "Reload the page to try again.",
@@ -28,6 +29,6 @@
     "busy": "Reloading",
     "home": "Back to the start",
     "resume": "Open my résumé",
-    "picture": "A closed parcel with blue tape that says back soon, and a clock sticker"
+    "picture": "A closed parcel with far too much blue tape on it. The tape says oops, and the roll is still attached"
   }
 }
