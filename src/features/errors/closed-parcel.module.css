@@ -98,7 +98,8 @@
   }
 }
 
-@media (width >= 56.25rem) {
+/* Beside the words, also on a phone that lies on its side. */
+@media (width >= 56.25rem), (width >= 37.5rem) and (height <= 30rem) {
   .parcel {
     --size: min(41.7vw, 69svh);
 
