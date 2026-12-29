@@ -8,8 +8,9 @@ import { useFollowPointer } from '@/lib/use-follow-pointer';
 import { useStageView } from '@/lib/use-stage-view';
 import { viewPoint } from '@/lib/view-point';
 import type { GestureName } from '@/three/figure/gesture';
+import type { Frame } from '@/three/figure/frame';
 import type { Look } from '@/three/figure/load-figure';
-import type { FigureViewOptions, Frame } from '@/three/stage/figure-view';
+import type { FigureViewOptions } from '@/three/stage/figure-view';
 import styles from './mini-me.module.css';
 
 type Props = Pick<FigureViewOptions, 'shadow' | 'idle'> & {

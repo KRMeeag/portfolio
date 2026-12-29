@@ -12,10 +12,10 @@ import { createBlink } from './blink';
 import { createCostumeChange } from './costume-change';
 import { createFlinch } from './flinch';
 import { createGaze } from './gaze';
-import { createGesture, type GestureName } from './gesture';
 import { createIdle } from './idle';
 import { loadFigure, type Look } from './load-figure';
 import { CHEST_Y, FEET_Y, HIP_Y } from './measures';
+import { createCalm, type Movement } from './movement';
 import { createPopLines } from './pop-lines';
 import { createPress } from './press';
 import { createSpeechBubble, type BubblePlace } from './speech-bubble';
@@ -68,7 +68,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
   const blink = createBlink();
   const flinch = createFlinch();
   const wave = createWave(bubble);
-  const gesture = createGesture(rig);
+  let movement = createCalm();
   const change = createCostumeChange(idleSettings.hop);
   const rest = createIdle(idleSettings);
 
@@ -89,6 +89,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
 
   return {
     group,
+    rig,
     prepare: rig.prepare,
     isReady: rig.isReady,
     /** How high above the ground it is. */
@@ -105,6 +106,10 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     },
     setPlace(next: Place) {
       place = next;
+    },
+    /** What can take over the arms and the head. */
+    setMovement(next: Movement) {
+      movement = next;
     },
     /** Pops in from nothing. */
     arrive() {
@@ -132,11 +137,6 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     wave(word: string, delay = 0) {
       wave.start(word, now + delay);
     },
-    /** Shows something beside it, until `null` ends it. */
-    present(name: GestureName | null) {
-      if (name) rest.stop();
-      gesture.set(name);
-    },
     lookAt(x: number, y: number) {
       gaze.lookAt(x, y, now);
     },
@@ -155,12 +155,16 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     update(dt: number, camera: PerspectiveCamera) {
       now += dt;
       const { springs } = flinch;
-      gesture.update(dt, still);
-      const { head: pull } = gesture;
+      movement.update(dt, still);
+      const { head: pull, isActive } = movement;
+      if (isActive) {
+        wave.stop();
+        rest.stop();
+      }
       gaze.update(now, dt, camera, place.yaw, pull.weight);
       flinch.update(now, dt, still);
       wave.update(now, dt, still);
-      const isBusy = wave.isWaving || change.isChanging || gesture.isActive;
+      const isBusy = wave.isWaving || change.isChanging || isActive;
       const isFree = !still && !isBusy && arrivedAt !== null;
       if (idle) rest.update(now, isFree);
 
@@ -197,8 +201,8 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
       rig.brow.position.y = 0.007 * wave.greet + 0.012 * eyes.wince + 0.006 * Math.abs(rest.tilt);
 
       wave.pose(rig, springs.arm.value);
-      gesture.pose();
-      const shapes = { wave: wave.open * (1 - gesture.open), show: gesture.open };
+      movement.pose();
+      const shapes = { wave: wave.open * (1 - movement.open), show: movement.open };
       for (const { morphTargetDictionary: names, morphTargetInfluences: amounts } of rig.hands) {
         for (const [name, amount] of Object.entries(shapes)) {
           const shape = names?.[name];

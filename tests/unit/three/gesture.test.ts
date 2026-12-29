@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { gestures, solveArm } from '@/three/figure/gesture';
+import { gestures, solveGesture } from '@/three/figure/gesture';
 
 /** The arm of the model at rest: from the shoulder to the bend, and from there to the wrist. */
 const upper = new Vector3(-0.015, -0.08, -0.002);
@@ -10,9 +10,9 @@ const arms = Object.entries(gestures).flatMap(([name, gesture]) =>
   'arm' in gesture ? [{ name, arm: gesture.arm }] : [],
 );
 
-describe('solveArm', () => {
+describe('solveGesture', () => {
   it.each(arms)('$name: every part of the arm points where it should', ({ arm }) => {
-    const { shoulder, bend, wrist } = solveArm(arm, upper, lower);
+    const { shoulder, bend, wrist } = solveGesture(arm, upper, lower);
     const forearm = shoulder.clone().multiply(bend);
     const hand = forearm.clone().multiply(wrist);
 

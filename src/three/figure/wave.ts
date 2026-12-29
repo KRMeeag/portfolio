@@ -79,10 +79,8 @@ export function createWave(speech: { say: (word: string) => void; stop: () => vo
         0.62 * raise + 1.2 * tuck,
         -0.75 * raise - 0.55 * fling,
       );
-      elbowRight.rotation.z = Math.max(
-        LOWEST_ELBOW,
-        -1.82 * fold - 0.5 * tuck - 0.3 * rock - 0.95 * fling,
-      );
+      const bend = Math.max(LOWEST_ELBOW, -1.82 * fold - 0.5 * tuck - 0.3 * rock - 0.95 * fling);
+      elbowRight.rotation.set(0, 0, bend);
       wristRight.rotation.set(0, -1.5 * fold, -0.14 * flap);
     },
   };
