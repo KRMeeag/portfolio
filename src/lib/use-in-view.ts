@@ -9,7 +9,10 @@ type Options = Pick<IntersectionObserverInit, 'rootMargin'> & {
 };
 
 /** Whether an element is on screen. It counts as on screen until the browser says it isn't. */
-export function useInView(element: RefObject<Element | null>, { share = 0, rootMargin }: Options) {
+export function useInView(
+  element: RefObject<Element | null>,
+  { share = 0, rootMargin }: Options = {},
+) {
   const [isInView, setIsInView] = useState(true);
 
   useEffect(() => {

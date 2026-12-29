@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { Footer } from '@/components/footer/footer';
 import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
 import { About } from '@/features/about/about';
 import { Awards } from '@/features/awards/awards';
 import { Career } from '@/features/career/career';
+import { Contact } from '@/features/contact/contact';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
 import { returningVisitScript } from '@/features/loader/returning-visit-script';
@@ -36,8 +38,7 @@ export default function Page() {
           words={words}
           picture={getPicture(picture)}
           links={{
-            // Until Explore has this section, Skim shows it.
-            contact: { label: links.contact, href: `${routes.skim}#contact` },
+            contact: { label: links.contact, href: '#contact' },
             work: { label: links.work, href: '#work' },
             resume: { label: ui.resume.label, href: resume.pdf },
           }}
@@ -56,7 +57,9 @@ export default function Page() {
         <Skills />
         <Career />
         <Awards />
+        <Contact />
       </main>
+      <Footer tone="dark" />
     </>
   );
 }
