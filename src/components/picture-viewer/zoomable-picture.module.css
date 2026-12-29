@@ -2,8 +2,9 @@
   position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: var(--shape, var(--ratio));
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--radius, 18px);
   cursor: zoom-in;
 }
 
@@ -22,8 +23,28 @@
   transition: transform 0.7s var(--ease-glide);
 }
 
-.thumbnail:hover img {
+.thumbnail[data-framed='false']:hover img {
   transform: scale(1.035);
+}
+
+/*
+ * One part of the picture, in a frame of any shape: --shape is the frame's width over its height.
+ * The point at --x, --y goes to the middle, as far as the picture's edges allow.
+ */
+.thumbnail[data-framed='true'] img {
+  --fit: calc(var(--ratio) / var(--shape, var(--ratio)));
+  --scale: max(var(--zoom), var(--fit));
+  --left: clamp(1 - var(--scale), 0.5 - var(--x) * var(--scale), 0);
+  --top: clamp(var(--fit) - var(--scale), var(--fit) / 2 - var(--y) * var(--scale), 0);
+
+  /* A button would centre a picture that is lower than the frame. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  transform: translate(calc(var(--left) * 100%), calc(var(--top) * 100%)) scale(var(--scale));
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
 }
 
 .thumbnail[data-open='true'] img {
@@ -32,8 +53,7 @@
 
 .hint {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  inset: var(--hint-place, auto 10px 10px auto);
   z-index: 1;
   display: grid;
   place-items: center;
@@ -163,7 +183,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumbnail img,
+  .thumbnail[data-framed] img,
   .hint,
   .close {
     transition: none;
