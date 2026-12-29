@@ -82,7 +82,7 @@ export function ShowAndTell({ ref, projects, words, pictureLabels, index, onChan
     open() {
       if (!dialog.current || dialog.current.open) return;
       base.start(index);
-      showDialog(dialog.current);
+      showDialog(dialog.current, 'show');
       setIsOpen(true);
       showing.show('arriving');
     },

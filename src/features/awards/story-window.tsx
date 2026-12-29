@@ -46,7 +46,7 @@ export function StoryWindow({ ref, awards, labels, pictureLabels }: Props) {
   useImperativeHandle(ref, () => ({
     open(next) {
       show(next);
-      if (dialog.current && !dialog.current.open) showDialog(dialog.current);
+      if (dialog.current && !dialog.current.open) showDialog(dialog.current, 'award');
     },
   }));
 

@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ModeLink } from '@/components/mode-change/mode-link';
 import { ResumeLink } from '@/components/resume/resume-link';
 import type { Mode } from '@/lib/routes';
+import { playSound } from '@/lib/sound/sound';
 import { useDisclosure } from '@/lib/use-disclosure';
 import { currentSection } from './current-section';
 import styles from './menu.module.css';
@@ -30,7 +31,9 @@ const FOLDS = 280;
 
 /** Every part of the page, from one button. */
 export function Menu({ labels, sections, resume, other, children }: Props) {
-  const { open, toggle, close, closeToButton, button, list, around } = useDisclosure();
+  const { open, toggle, close, dismiss, closeToButton, button, list, around } = useDisclosure({
+    onDismiss: () => playSound('close'),
+  });
   const [current, setCurrent] = useState<string>();
 
   useEffect(() => {
@@ -48,12 +51,13 @@ export function Menu({ labels, sections, resume, other, children }: Props) {
 
   const press = () => {
     setCurrent(currentSection(sections.map(({ id }) => id)));
+    playSound(open ? 'close' : 'menu');
     toggle();
   };
 
   return (
     <div className={styles.menu} {...around}>
-      {open && <div className={styles.outside} onClick={close} />}
+      {open && <div className={styles.outside} onClick={dismiss} />}
       <button
         {...button}
         className={styles.button}

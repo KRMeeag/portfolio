@@ -14,7 +14,7 @@ export function ResumeLink({ pdf, beforeOpen, children, ...props }: Props) {
   const open = (event: MouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     beforeOpen?.();
-    if (openDialog(resumeDialog)) event.preventDefault();
+    if (openDialog(resumeDialog, 'page')) event.preventDefault();
   };
 
   return (

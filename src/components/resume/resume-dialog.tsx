@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/icon/icon';
 import type { Labels } from '@/lib/content/labels';
+import { playSound } from '@/lib/sound/sound';
 import { resumeDialog } from './resume-dialog-id';
 import styles from './resume.module.css';
 
@@ -31,7 +32,12 @@ export function ResumeDialog({ labels, pdf, children }: Props) {
         <h2 id={heading} className="mr-auto text-[1.375rem] font-bold sm:text-[1.625rem]">
           {labels.heading}
         </h2>
-        <a href={pdf} download className={`${styles.button} bg-marigold px-4 text-outline sm:px-5`}>
+        <a
+          href={pdf}
+          download
+          className={`${styles.button} bg-marigold px-4 text-outline sm:px-5`}
+          onClick={() => playSound('done')}
+        >
           <Icon name="download" size={18} />
           <span className="sm:hidden">{labels.downloadShort}</span>
           <span className="max-sm:hidden">{labels.download}</span>

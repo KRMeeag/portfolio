@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { Icon } from '@/components/icon/icon';
 import type { Picture } from '@/lib/pictures';
+import { playSound } from '@/lib/sound/sound';
 import { hasClosedTip, rememberClosedTip } from './closed-tips';
 import styles from './tip.module.css';
 
@@ -44,6 +45,10 @@ export function Tip({
     setIsOpen(false);
     rememberClosedTip(about);
   }, [about]);
+  const dismiss = () => {
+    playSound('close');
+    close();
+  };
 
   useEffect(() => {
     if (!isReady || hasClosedTip(about)) return;
@@ -71,13 +76,13 @@ export function Tip({
       className={styles.tip}
       data-about={about}
       data-open={isOpen}
-      onKeyDown={(event) => event.key === 'Escape' && close()}
+      onKeyDown={(event) => event.key === 'Escape' && dismiss()}
     >
       <span className={styles.figure}>
         <Image {...picture} alt="" sizes="100px" />
       </span>
       <p>{text}</p>
-      <button type="button" aria-label={labels.dismiss} onClick={close}>
+      <button type="button" aria-label={labels.dismiss} onClick={dismiss}>
         <Icon name="close" size={18} />
       </button>
     </aside>
