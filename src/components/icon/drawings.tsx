@@ -7,6 +7,7 @@ const drawing = (shapes: ReactNode, filled = false): Drawing => ({ shapes, fille
 /** Every icon, drawn on a 24 by 24 grid. Lines follow the text colour. */
 export const drawings = {
   arrow: drawing(<path d="M5 12h14M13 6l6 6-6 6" />),
+  down: drawing(<path d="M12 5v14M6 13l6 6 6-6" />),
   chevron: drawing(<path d="M6 9l6 6 6-6" />),
   close: drawing(<path d="M5 5l14 14M19 5L5 19" />),
   download: drawing(<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />),
