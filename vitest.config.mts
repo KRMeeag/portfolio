@@ -8,6 +8,6 @@ export default defineConfig({
     alias: { '@': path('./src'), 'server-only': path('./tests/server-only.ts') },
   },
   test: {
-    include: ['tests/unit/**/*.test.ts'],
+    include: ['tests/unit/**/*.test.{ts,tsx}'],
   },
 });
