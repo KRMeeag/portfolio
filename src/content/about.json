@@ -1,0 +1,26 @@
+{
+  "$schema": "schemas/about.schema.json",
+  "heading": "About me",
+  "lead": "I’m a Computer Science student at De La Salle Lipa and a frontend engineering intern at Manulife. Full stack is home base; DevOps and cloud are where I’m heading.",
+  "text": "How I work: start with the person who’ll use it, then the system around them, then break it into parts small enough to build. I’m proudest when a hard problem ends up simple, people like using it, and it holds up.",
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Batangas, Philippines"
+    },
+    {
+      "label": "Studying",
+      "value": "BS Computer Science, De La Salle Lipa, 2023 – now"
+    },
+    {
+      "label": "Right now",
+      "value": "Frontend Engineer Intern, Manulife"
+    },
+    {
+      "label": "Looking for",
+      "value": "Full-stack, frontend or backend engineering roles"
+    }
+  ],
+  "figure": "The 3D figure in a grey hoodie and square glasses, looking around on its own and breathing; it hops and tilts its head now and then, and flinches when clicked.",
+  "picture": "/images/mini-me/hoodie.webp"
+}

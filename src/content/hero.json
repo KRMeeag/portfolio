@@ -1,0 +1,109 @@
+{
+  "$schema": "schemas/hero.schema.json",
+  "greeting": "Nice to meet you!",
+  "heading": "Nice to meet you! I’m Kenth Magbanua: a software engineer, an aspiring DevOps engineer, a maker, an IoT tinkerer, a hackathon regular, a Filipino from Batangas.",
+  "traits": [
+    {
+      "line": "I’m Kenth.",
+      "label": "Kenth",
+      "seconds": 4.4,
+      "theme": {
+        "background": "#F2B33D",
+        "ink": "#231A0B",
+        "soft": "#4A3511",
+        "shadow": "#6B4300"
+      },
+      "outfit": "jacket",
+      "eyewear": "none",
+      "props": []
+    },
+    {
+      "line": "I’m a software engineer.",
+      "label": "software engineer",
+      "seconds": 3.6,
+      "theme": {
+        "background": "#3C4FD4",
+        "ink": "#FFFFFF",
+        "soft": "#DCE1FF",
+        "shadow": "#0C1460"
+      },
+      "outfit": "hoodie",
+      "eyewear": "square",
+      "props": ["code", "crt", "keycap", "duck"]
+    },
+    {
+      "line": "I’m an aspiring DevOps engineer.",
+      "label": "aspiring DevOps engineer",
+      "seconds": 3.8,
+      "theme": {
+        "background": "#2B323C",
+        "ink": "#F4F6F9",
+        "soft": "#BAC3CF",
+        "shadow": "#06080B"
+      },
+      "outfit": "cardigan",
+      "eyewear": "round",
+      "props": ["loop", "cloud", "rack", "container"]
+    },
+    {
+      "line": "I’m a maker.",
+      "label": "maker",
+      "seconds": 3.6,
+      "theme": {
+        "background": "#86D3B0",
+        "ink": "#0F2A1E",
+        "soft": "#23503B",
+        "shadow": "#0B4630"
+      },
+      "outfit": "apron",
+      "eyewear": "none",
+      "props": ["spool", "printer", "calipers", "gluegun"]
+    },
+    {
+      "line": "I’m an IoT tinkerer.",
+      "label": "IoT tinkerer",
+      "seconds": 3.6,
+      "theme": {
+        "background": "#B8A5F0",
+        "ink": "#1C1537",
+        "soft": "#3B2F6E",
+        "shadow": "#2C1F6E"
+      },
+      "outfit": "sweater",
+      "eyewear": "goggles",
+      "props": ["iron", "breadboard", "board", "bulb"]
+    },
+    {
+      "line": "I’m a hackathon regular.",
+      "label": "hackathon regular",
+      "seconds": 3.6,
+      "theme": {
+        "background": "#E5533A",
+        "ink": "#210804",
+        "soft": "#2E0D06",
+        "shadow": "#5E1204"
+      },
+      "outfit": "zip-up",
+      "eyewear": "square",
+      "props": ["trophy", "laptop", "pizza", "can"]
+    },
+    {
+      "line": "I’m a Filipino, from Batangas.",
+      "label": "Filipino, from Batangas",
+      "seconds": 3.6,
+      "theme": {
+        "background": "#6B4532",
+        "ink": "#FFF4E8",
+        "soft": "#F1D6BF",
+        "shadow": "#1E0F07"
+      },
+      "outfit": "barong",
+      "eyewear": "none",
+      "props": ["mug", "volcano", "lomi", "fish"]
+    }
+  ],
+  "links": {
+    "contact": "Get my contact details",
+    "work": "See the work"
+  }
+}

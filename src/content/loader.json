@@ -1,0 +1,24 @@
+{
+  "$schema": "schemas/loader.schema.json",
+  "loading": "Loading",
+  "hurry": "In a hurry?",
+  "slow": "Slow connection?",
+  "skim": "Look at my simplified portfolio",
+  "label": {
+    "from": "From",
+    "to": "To",
+    "you": "You",
+    "destination": "Destination",
+    "unknownPlace": "Somewhere on the internet"
+  },
+  "steps": ["Packed", "In transit", "Out for delivery", "Delivered"],
+  "marks": ["This side up", "Fragile", "Keep dry"],
+  "failed": {
+    "heading": "Didn’t arrive.",
+    "text": "The 3D part didn’t load. The simplified portfolio has everything.",
+    "status": "Delivery failed",
+    "stamp": "Return to sender",
+    "retry": "Try again"
+  },
+  "progress": "Loading the 3D figure"
+}

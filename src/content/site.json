@@ -1,0 +1,15 @@
+{
+  "$schema": "schemas/site.schema.json",
+  "name": "Kenth Magbanua",
+  "fullName": "Kenth Razen Magbanua",
+  "jobTitle": "Full-stack software engineer",
+  "headline": "Full-stack software engineer, heading toward DevOps and cloud.",
+  "availability": "Open to full-stack, frontend or backend engineering roles.",
+  "location": {
+    "city": "Lipa City",
+    "region": "Batangas",
+    "country": "Philippines"
+  },
+  "employer": "Manulife IT Delivery Center Asia",
+  "school": "De La Salle Lipa"
+}
