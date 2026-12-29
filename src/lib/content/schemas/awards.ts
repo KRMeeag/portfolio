@@ -5,8 +5,8 @@ import { contentFile, hexColor, picture, plainTheme, text } from './shared';
 const model = z.strictObject({
   kind: z.enum(awardModels),
   label: text.max(9).optional().describe('Printed on a medal or a rosette'),
-  color: hexColor.optional(),
-  ink: hexColor.optional(),
+  color: hexColor.optional().describe('Of a rosette'),
+  ink: hexColor.optional().describe('Of the words printed on it'),
 });
 
 const story = z.strictObject({
@@ -18,6 +18,7 @@ const story = z.strictObject({
 });
 
 export const awardsSchema = contentFile({
+  theme: plainTheme,
   heading: text,
   intro: text,
   awards: z

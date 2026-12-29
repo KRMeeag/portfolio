@@ -34,5 +34,36 @@
     },
     "miniMe": "The mini-me, showing the picture",
     "close": "Close"
+  },
+  "skills": {
+    "groups": "Skill groups",
+    "scene": "Floating 3D props for {group} around a coin stamped with the {skill} logo."
+  },
+  "career": {
+    "tower": "Toy blocks stacked on a striped plinth, oldest at the bottom: {blocks}. A crane above lowers a see-through block marked with a question mark."
+  },
+  "awards": {
+    "open": "Read the story",
+    "story": "The story",
+    "previous": "Previous",
+    "previousStory": "Previous story",
+    "next": "Next",
+    "nextStory": "Next story",
+    "position": "{current} of {total}",
+    "turn": "Drag to turn it",
+    "model": "The {model}, turning on a pedestal. Drag to turn it.",
+    "models": {
+      "trophy": "trophy",
+      "medal": "medal on its stand",
+      "cap": "graduation cap",
+      "rosette": "rosette",
+      "star": "star"
+    },
+    "caseStudy": "Read the {title} case study",
+    "close": "Close"
+  },
+  "contact": {
+    "emailAddress": "email address",
+    "emailCopied": "Email address copied."
   }
 }

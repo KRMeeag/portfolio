@@ -1,5 +1,6 @@
 {
   "$schema": "schemas/career.schema.json",
+  "background": "#E6E1D6",
   "heading": "Career so far.",
   "intro": "Still under construction: every role is a block on the stack, and the next one is still on the hook.",
   "next": {

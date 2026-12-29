@@ -1,5 +1,9 @@
 {
   "$schema": "schemas/awards.schema.json",
+  "theme": {
+    "background": "#E5533A",
+    "ink": "#210804"
+  },
   "heading": "Trophy shelf.",
   "intro": "Wins so far, with the teams that got them. Pick one for the story behind it.",
   "awards": [

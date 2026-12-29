@@ -1,7 +1,9 @@
 import { z } from 'zod';
-import { contentFile, picturePath, text, url } from './shared';
+import { look } from './projects';
+import { contentFile, hexColor, plainTheme, text, url } from './shared';
 
 export const contactSchema = contentFile({
+  theme: plainTheme,
   heading: text,
   text: text,
   emailLabel: text,
@@ -13,9 +15,13 @@ export const contactSchema = contentFile({
         label: text,
         url,
         handle: text.describe('The short address people see'),
+        color: hexColor.describe('Of its coin beside the mini-me'),
       }),
     )
     .min(1),
-  figure: text.describe('What the 3D figure looks like, for people who can’t see it'),
-  picture: picturePath.describe('Shown when 3D doesn’t work'),
+  miniMe: z.strictObject({
+    ...look,
+    says: text.describe('Short: it is in a speech bubble'),
+    description: text.describe('What it looks like, for people who can’t see it'),
+  }),
 });

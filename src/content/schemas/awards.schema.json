@@ -5,22 +5,26 @@
     "$schema": {
       "type": "string"
     },
-    "heading": {
+    "theme": {
       "$ref": "#/$defs/__schema0"
     },
+    "heading": {
+      "$ref": "#/$defs/__schema2"
+    },
     "intro": {
-      "$ref": "#/$defs/__schema0"
+      "$ref": "#/$defs/__schema2"
     },
     "awards": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema1"
+        "$ref": "#/$defs/__schema3"
       },
       "description": "The most important first"
     }
   },
   "required": [
+    "theme",
     "heading",
     "intro",
     "awards"
@@ -28,20 +32,41 @@
   "additionalProperties": false,
   "$defs": {
     "__schema0": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "ink": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "background",
+        "ink"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "A colour, written as # and six digits. For example #F2B33D"
+    },
+    "__schema2": {
       "type": "string",
       "minLength": 1
     },
-    "__schema1": {
+    "__schema3": {
       "type": "object",
       "properties": {
         "title": {
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         },
         "event": {
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         },
         "when": {
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         },
         "model": {
           "type": "object",
@@ -58,13 +83,15 @@
             },
             "label": {
               "description": "Printed on a medal or a rosette",
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "color": {
-              "$ref": "#/$defs/__schema3"
+              "description": "Of a rosette",
+              "$ref": "#/$defs/__schema1"
             },
             "ink": {
-              "$ref": "#/$defs/__schema3"
+              "description": "Of the words printed on it",
+              "$ref": "#/$defs/__schema1"
             }
           },
           "required": [
@@ -73,49 +100,36 @@
           "additionalProperties": false
         },
         "theme": {
-          "type": "object",
-          "properties": {
-            "background": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "ink": {
-              "$ref": "#/$defs/__schema3"
-            }
-          },
-          "required": [
-            "background",
-            "ink"
-          ],
-          "additionalProperties": false
+          "$ref": "#/$defs/__schema0"
         },
         "story": {
           "type": "object",
           "properties": {
             "lead": {
-              "$ref": "#/$defs/__schema0"
+              "$ref": "#/$defs/__schema2"
             },
             "pictures": {
               "minItems": 1,
               "maxItems": 2,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema4"
+                "$ref": "#/$defs/__schema5"
               }
             },
             "note": {
               "description": "A short line under the pictures",
-              "$ref": "#/$defs/__schema0"
+              "$ref": "#/$defs/__schema2"
             },
             "parts": {
               "minItems": 1,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema5"
+                "$ref": "#/$defs/__schema6"
               }
             },
             "project": {
               "description": "The folder name of a project whose case study tells more",
-              "$ref": "#/$defs/__schema0"
+              "$ref": "#/$defs/__schema2"
             }
           },
           "required": [
@@ -136,16 +150,11 @@
       ],
       "additionalProperties": false
     },
-    "__schema2": {
-      "maxLength": 9,
-      "$ref": "#/$defs/__schema0"
-    },
-    "__schema3": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$",
-      "description": "A colour, written as # and six digits. For example #F2B33D"
-    },
     "__schema4": {
+      "maxLength": 9,
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema5": {
       "type": "object",
       "properties": {
         "src": {
@@ -155,7 +164,7 @@
         },
         "alt": {
           "description": "What the picture shows, for people who can’t see it",
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         }
       },
       "required": [
@@ -164,14 +173,14 @@
       ],
       "additionalProperties": false
     },
-    "__schema5": {
+    "__schema6": {
       "type": "object",
       "properties": {
         "heading": {
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         },
         "text": {
-          "$ref": "#/$defs/__schema0"
+          "$ref": "#/$defs/__schema2"
         }
       },
       "required": [

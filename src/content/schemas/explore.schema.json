@@ -171,12 +171,163 @@
         "close"
       ],
       "additionalProperties": false
+    },
+    "skills": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "scene": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "allOf": [
+            {
+              "pattern": "\\{group\\}"
+            },
+            {
+              "pattern": "\\{skill\\}"
+            }
+          ],
+          "description": "What the 3D shows, for people who can’t see it",
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "groups",
+        "scene"
+      ],
+      "additionalProperties": false
+    },
+    "career": {
+      "type": "object",
+      "properties": {
+        "tower": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "pattern": "\\{blocks\\}",
+          "description": "What the 3D shows, for people who can’t see it",
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "tower"
+      ],
+      "additionalProperties": false
+    },
+    "awards": {
+      "type": "object",
+      "properties": {
+        "open": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "story": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "previous": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "previousStory": {
+          "description": "Read out in place of \"previous\"",
+          "$ref": "#/$defs/__schema0"
+        },
+        "next": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "nextStory": {
+          "description": "Read out in place of \"next\"",
+          "$ref": "#/$defs/__schema0"
+        },
+        "position": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "turn": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "pattern": "\\{model\\}",
+          "description": "What the 3D shows, for people who can’t see it",
+          "$ref": "#/$defs/__schema0"
+        },
+        "models": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "trophy",
+              "medal",
+              "cap",
+              "rosette",
+              "star"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "required": [
+            "trophy",
+            "medal",
+            "cap",
+            "rosette",
+            "star"
+          ]
+        },
+        "caseStudy": {
+          "format": "includes",
+          "pattern": "\\{title\\}",
+          "$ref": "#/$defs/__schema0"
+        },
+        "close": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "open",
+        "story",
+        "previous",
+        "previousStory",
+        "next",
+        "nextStory",
+        "position",
+        "turn",
+        "model",
+        "models",
+        "caseStudy",
+        "close"
+      ],
+      "additionalProperties": false
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "emailAddress": {
+          "description": "Read out after \"Copy\"",
+          "$ref": "#/$defs/__schema0"
+        },
+        "emailCopied": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "emailAddress",
+        "emailCopied"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
     "seo",
     "shelf",
-    "showAndTell"
+    "showAndTell",
+    "skills",
+    "career",
+    "awards",
+    "contact"
   ],
   "additionalProperties": false,
   "$defs": {
