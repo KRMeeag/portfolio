@@ -17,6 +17,11 @@
     "skim": {
       "$ref": "#/$defs/__schema0"
     },
+    "picture": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "The mini-me that comes up when the connection is slow"
+    },
     "label": {
       "type": "object",
       "properties": {
@@ -89,6 +94,23 @@
       ],
       "additionalProperties": false
     },
+    "amount": {
+      "type": "string",
+      "minLength": 1,
+      "format": "includes",
+      "allOf": [
+        {
+          "pattern": "\\{percent\\}"
+        },
+        {
+          "pattern": "\\{received\\}"
+        },
+        {
+          "pattern": "\\{total\\}"
+        }
+      ],
+      "$ref": "#/$defs/__schema0"
+    },
     "progress": {
       "$ref": "#/$defs/__schema0"
     }
@@ -98,10 +120,12 @@
     "hurry",
     "slow",
     "skim",
+    "picture",
     "label",
     "steps",
     "marks",
     "failed",
+    "amount",
     "progress"
   ],
   "additionalProperties": false,

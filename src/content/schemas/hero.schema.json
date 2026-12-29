@@ -36,6 +36,31 @@
       "additionalProperties": false,
       "description": "Words on the screens of the toys around the mini-me"
     },
+    "controls": {
+      "type": "object",
+      "properties": {
+        "show": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "pattern": "\\{label\\}",
+          "description": "Read out for the buttons that jump to a line",
+          "$ref": "#/$defs/__schema0"
+        },
+        "pause": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "play": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "show",
+        "pause",
+        "play"
+      ],
+      "additionalProperties": false
+    },
     "links": {
       "type": "object",
       "properties": {
@@ -51,6 +76,11 @@
         "work"
       ],
       "additionalProperties": false
+    },
+    "picture": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "The mini-me, for browsers that can’t draw 3D"
     }
   },
   "required": [
@@ -58,7 +88,9 @@
     "heading",
     "traits",
     "screens",
-    "links"
+    "controls",
+    "links",
+    "picture"
   ],
   "additionalProperties": false,
   "$defs": {

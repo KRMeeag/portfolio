@@ -28,6 +28,8 @@ export const skimSchema = contentFile({
   download: text,
 });
 
+export const exploreSchema = contentFile({ seo });
+
 export const caseStudiesSchema = contentFile({
   back: text,
   facts: z.strictObject({ role: text, when: text, builtWith: text }),
@@ -44,10 +46,12 @@ export const loaderSchema = contentFile({
   hurry: text,
   slow: text,
   skim: text,
+  picture: picturePath.describe('The mini-me that comes up when the connection is slow'),
   label: z.strictObject({ from: text, to: text, you: text, destination: text, unknownPlace: text }),
   steps: z.array(text).length(4),
   marks: z.array(text).length(3),
   failed: z.strictObject({ heading: text, text, status: text, stamp: text, retry: text }),
+  amount: text.includes('{percent}').includes('{received}').includes('{total}'),
   progress: text,
 });
 
