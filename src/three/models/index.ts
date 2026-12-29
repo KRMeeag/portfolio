@@ -1,7 +1,8 @@
-import type { boxObjects, outfits, props } from '@/lib/content/options';
+import type { awardModels, boxObjects, outfits, props } from '@/lib/content/options';
 
 export type OutfitName = (typeof outfits)[number];
 export type PropName = (typeof props)[number];
+export type AwardModelName = (typeof awardModels)[number];
 type ShelfModelName = (typeof boxObjects)[number] | 'box' | 'question' | 'barrier' | 'cone';
 
 /** Each address is written out so the bundler can find the file and give it a permanent name. */
@@ -53,4 +54,32 @@ export const shelfModels: Record<ShelfModelName, string> = {
   question: new URL('./shelf/question.glb', import.meta.url).href,
   barrier: new URL('./shelf/barrier.glb', import.meta.url).href,
   cone: new URL('./shelf/cone.glb', import.meta.url).href,
+};
+
+/** A blank coin. The logo is pressed into it in the browser, so a new skill only needs a drawing. */
+export const coinModel = new URL('./skills/coin.glb', import.meta.url).href;
+
+/** The tower of roles. */
+export const careerModels = {
+  block: new URL('./career/block.glb', import.meta.url).href,
+  'next-block': new URL('./career/next-block.glb', import.meta.url).href,
+  crane: new URL('./career/crane.glb', import.meta.url).href,
+  plinth: new URL('./career/plinth.glb', import.meta.url).href,
+  cone: shelfModels.cone,
+};
+
+export const awardModelFiles: Record<AwardModelName, string> = {
+  trophy: propModels.trophy,
+  medal: new URL('./awards/medal.glb', import.meta.url).href,
+  rosette: new URL('./awards/rosette.glb', import.meta.url).href,
+  cap: new URL('./awards/cap.glb', import.meta.url).href,
+  star: new URL('./awards/star.glb', import.meta.url).href,
+};
+export const pedestalModel = new URL('./awards/pedestal.glb', import.meta.url).href;
+
+/** What floats around the mini-me in the contact section, and what it holds. */
+export const contactModels = {
+  envelope: new URL('./contact/envelope.glb', import.meta.url).href,
+  phone: new URL('./contact/phone.glb', import.meta.url).href,
+  laptop: new URL('./contact/laptop.glb', import.meta.url).href,
 };

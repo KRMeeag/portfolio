@@ -4,7 +4,15 @@ import { Texture } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import heroJson from '@/content/hero.json';
 import { outfits, props } from '@/lib/content/options';
-import { figureModel, outfitModels, propModels, shelfModels } from '@/three/models';
+import {
+  awardModelFiles,
+  careerModels,
+  contactModels,
+  figureModel,
+  outfitModels,
+  propModels,
+  shelfModels,
+} from '@/three/models';
 import { motions } from '@/three/props/motion';
 import { poses } from '@/three/props/poses';
 import { readModel, sketchModel } from './model-file';
@@ -18,6 +26,12 @@ const folder = (name: string) =>
     .map((file) => file.replace(/\.glb$/, ''))
     .sort();
 
+/** The names of files that only one folder has: the trophy is a prop, and the cone is on the shelf. */
+const filesIn = (name: string, models: Record<string, string>) =>
+  Object.keys(models)
+    .filter((key) => models[key]?.includes(`/models/${name}/`))
+    .sort();
+
 const names = (address: string) => readModel(address).nodes.map((node) => node.name);
 
 describe('model files', () => {
@@ -26,6 +40,9 @@ describe('model files', () => {
     expect(folder('props')).toEqual([...props].sort());
     expect(Object.keys(poses).sort()).toEqual([...props].sort());
     expect(folder('shelf')).toEqual(Object.keys(shelfModels).sort());
+    expect(folder('career')).toEqual(filesIn('career', careerModels));
+    expect(folder('awards')).toEqual([...filesIn('awards', awardModelFiles), 'pedestal'].sort());
+    expect(folder('contact')).toEqual(Object.keys(contactModels).sort());
   });
 
   it('has every part of the mini-me that moves', () => {
@@ -65,6 +82,20 @@ describe('the shelf', () => {
 
   it('has a barrier with two lamps', () => {
     expect(names(shelfModels.barrier)).toEqual(expect.arrayContaining(['lamp-left', 'lamp-right']));
+  });
+});
+
+describe('the sections after the shelf', () => {
+  it('has a crane with a mast to stack and a hook on a cable', () => {
+    expect(names(careerModels.crane)).toEqual(
+      expect.arrayContaining(['foot', 'mast', 'top', 'hook', 'cable', 'trolley']),
+    );
+  });
+
+  it('has a block to print on, a medal that swings and a laptop that opens', () => {
+    expect(names(careerModels.block)).toContain('front');
+    expect(names(awardModelFiles.medal)).toContain('swing');
+    expect(names(contactModels.laptop)).toContain('lid');
   });
 });
 
