@@ -4,13 +4,13 @@ import { ResumeViewer } from '@/components/resume/resume-viewer';
 import { Scrollbar } from '@/components/scrollbar/scrollbar';
 import { TabNap } from '@/components/tab-nap';
 import { site, ui } from '@/lib/content';
+import { getSiteUrl } from '@/lib/seo/site-url';
 import '@/styles/globals.css';
 import { bricolage } from './fonts';
 
 export const metadata: Metadata = {
-  title: site.name,
-  // The site isn't ready to be found yet: this goes away with the first real page.
-  robots: { index: false },
+  metadataBase: getSiteUrl(),
+  title: { default: site.name, template: `%s | ${site.name}` },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
