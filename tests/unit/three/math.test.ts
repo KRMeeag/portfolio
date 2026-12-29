@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approach, easeInBack, easeOutBack, popIn, progress } from '@/three/lib/math';
+import { approach, easeInBack, easeOutBack, fall, popIn, progress } from '@/three/lib/math';
 import { createSpring } from '@/three/lib/spring';
 
 describe('progress', () => {
@@ -41,5 +41,17 @@ describe('popIn', () => {
     expect(popIn(-1)).toBeLessThan(0.001);
     expect(popIn(0.4)).toBeGreaterThan(1);
     expect(popIn(5)).toBeCloseTo(1);
+  });
+});
+
+describe('fall', () => {
+  it('falls, bounces a little once, and lies still', () => {
+    expect(fall(-1)).toBe(1);
+    const heights = Array.from({ length: 60 }, (_, frame) => fall(frame / 100));
+    const landing = heights.findIndex((height) => height < 0.02);
+    const bounce = Math.max(...heights.slice(landing));
+    expect(bounce).toBeGreaterThan(0.05);
+    expect(bounce).toBeLessThan(0.2);
+    expect(fall(5)).toBeCloseTo(0);
   });
 });
