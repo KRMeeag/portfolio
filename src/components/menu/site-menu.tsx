@@ -1,8 +1,10 @@
 import { getProjects, resume, ui } from '@/lib/content';
+import { routes } from '@/lib/routes';
+import type { Mode } from '@/components/mode-switch/mode-switch';
 import { Menu } from './menu';
 
 /** The menu of the page you are in, with its sections and projects. */
-export async function SiteMenu({ mode }: { mode: 'skim' | 'explore' }) {
+export async function SiteMenu({ mode }: { mode: Mode }) {
   const projects = (await getProjects()).map(({ slug, title }) => ({
     label: title,
     href: `#${slug}`,
@@ -22,6 +24,11 @@ export async function SiteMenu({ mode }: { mode: 'skim' | 'explore' }) {
         pages: listsProjects ? projects : [],
       }))}
       resume={resume.pdf}
+      other={
+        mode === 'skim'
+          ? { label: ui.modes.toExplore, href: routes.explore }
+          : { label: ui.modes.toSkim, href: routes.skim }
+      }
     />
   );
 }
