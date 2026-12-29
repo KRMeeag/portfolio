@@ -17,6 +17,12 @@ describe('the page for when something did not open', () => {
     expect(html).toContain(words.home);
   });
 
+  it('shows the parcel between the words and the buttons', () => {
+    const picture = html.indexOf(`aria-label="${words.picture}"`);
+    expect(picture).toBeGreaterThan(html.indexOf(words.retryHint));
+    expect(picture).toBeLessThan(html.indexOf('<button'));
+  });
+
   it('still offers every way to get in touch', () => {
     expect(html).toContain(`mailto:${contact.email}`);
     for (const { url } of contact.links) expect(html).toContain(url);

@@ -146,7 +146,7 @@ tests/           unit tests for content, browser tests for the main paths
 ## Error pages
 
 - `not-found`: "Wrong address." The label shows the address the visitor typed, shortened if long.
-- `error` and `global-error`: "Oops, that wasn't supposed to happen." with "Error 500" under it. One design for both: a closed parcel with far too much OOPS tape on it, so it does not open. It is drawn inline. Nothing on it is broken, and no word says that the site is faulty. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
+- `error` and `global-error`: "Oops, that wasn't supposed to happen." with "Error 500" under it. One design for both: a closed parcel with far too much OOPS tape on it, so it does not open. It is drawn inline, beside the words on a computer and between the words and the buttons on a phone. Nothing on it is broken, and no word says that the site is faulty. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
 - `not-found` offers both versions: the start, and Skim.
 - None of them uses live 3D or needs a download to make sense: they must work when that is what failed.
 

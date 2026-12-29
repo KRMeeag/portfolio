@@ -39,9 +39,9 @@ export function RetryPage({ hint, action, onAction, children }: Props) {
           <span>{words.text}</span> <span>{hint}</span>
         </>
       }
-      scene={<ClosedParcel label={words.picture} tape={words.tape} />}
     >
       <title>{`${words.title} | ${site.name}`}</title>
+      <ClosedParcel label={words.picture} tape={words.tape} />
       <div className={styles.buttons}>
         <button
           type="button"

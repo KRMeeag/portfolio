@@ -13,7 +13,8 @@ type Props = {
   headerLink?: ReactNode;
   text: ReactNode;
   children: ReactNode;
-  scene: ReactNode;
+  /** A picture that stands on the bottom edge of the page. */
+  scene?: ReactNode;
 };
 
 /** The frame of every error page: what happened and what to do on one side, a picture on the other. */

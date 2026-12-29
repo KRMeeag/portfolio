@@ -33,7 +33,7 @@ function Print({ word, size, room, place }: PrintProps) {
  */
 export function ClosedParcel({ label, tape }: { label: string; tape: string }) {
   return (
-    <svg viewBox="0 0 560 500" role="img" aria-label={label} className={styles.parcel}>
+    <svg viewBox="46 70 508 408" role="img" aria-label={label} className={styles.parcel}>
       <ellipse cx="300" cy="455" rx="250" ry="20" fill="#231A0B" opacity=".13" />
       <g
         className={styles.box}
