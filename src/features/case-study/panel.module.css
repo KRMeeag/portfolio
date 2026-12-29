@@ -1,0 +1,112 @@
+.panel {
+  display: none;
+}
+
+@media (width >= 56.25rem) {
+  .panel {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding: 16px 16px 16px 0;
+  }
+}
+
+@media (scripting: none) {
+  .panel {
+    display: none;
+  }
+}
+
+.screen {
+  --behind: var(--background);
+  --focus: var(--color-cream);
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--background);
+  color: var(--color-cream);
+}
+
+.top {
+  position: absolute;
+  inset: 8px 40px auto;
+  z-index: 2;
+}
+
+.links {
+  position: absolute;
+  inset: auto 0 22px;
+  z-index: 2;
+}
+
+/* As large as fits between the links at the top and at the bottom. */
+.picture {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  width: min(100% - 80px, (100svh - 216px) * var(--ratio));
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.7);
+  transform: translateY(-50%);
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s var(--ease-glide);
+}
+
+.picture[data-shown='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% - 26px)) scale(0.97);
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s var(--ease-glide),
+    visibility 0s 0.35s;
+}
+
+.drawing {
+  position: absolute;
+  inset: 92px 26px;
+  display: grid;
+  align-items: center;
+  transition:
+    opacity 0.35s ease 0.08s,
+    transform 0.55s var(--ease-glide) 0.08s;
+}
+
+.drawing[data-shown='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(22px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s var(--ease-glide),
+    visibility 0s 0.35s;
+}
+
+@media (width >= 75rem) {
+  .drawing {
+    inset-inline: 40px;
+  }
+}
+
+@media (height <= 45rem) {
+  .drawing {
+    inset-block: 76px 78px;
+  }
+
+  .links {
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture,
+  .drawing {
+    transition: none;
+  }
+}
