@@ -1,6 +1,7 @@
 import { Header } from '@/components/header/header';
 import { ResumeLink } from '@/components/resume/resume-link';
 import { SiteControls } from '@/components/site-controls';
+import { SoundButton } from '@/components/sound/sound-button';
 import { getTip } from '@/components/tip/tip-content';
 import { resume, site, ui } from '@/lib/content';
 import { FloatingControls } from './floating-controls';
@@ -24,6 +25,7 @@ export function HeroHeader() {
           <HeroTip {...getTip('explore')} />
         </SiteControls>
       </FloatingControls>
+      <SoundButton labels={ui.sound} className="absolute right-4 bottom-4 z-4 md:hidden" />
     </div>
   );
 }

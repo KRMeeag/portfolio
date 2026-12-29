@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ModeLink } from '@/components/mode-change/mode-link';
 import { ResumeLink } from '@/components/resume/resume-link';
 import type { Mode } from '@/lib/routes';
@@ -21,13 +21,15 @@ type Props = {
   resume: string;
   /** The other version of the site. */
   other: { label: string; mode: Mode };
+  /** The switch for sound, on a page that has sound. */
+  children?: ReactNode;
 };
 
 /** Milliseconds. The menu folds away before the page behind it changes. */
 const FOLDS = 280;
 
 /** Every part of the page, from one button. */
-export function Menu({ labels, sections, resume, other }: Props) {
+export function Menu({ labels, sections, resume, other, children }: Props) {
   const { open, toggle, close, closeToButton, button, list, around } = useDisclosure();
   const [current, setCurrent] = useState<string>();
 
@@ -89,6 +91,7 @@ export function Menu({ labels, sections, resume, other }: Props) {
             </li>
           ))}
         </ul>
+        {children}
         <div className={styles.end}>
           <ResumeLink pdf={resume} beforeOpen={closeToButton}>
             {labels.resume}

@@ -1,3 +1,4 @@
+import { SoundRow } from '@/components/sound/sound-row';
 import { getProjects, resume, ui } from '@/lib/content';
 import type { Mode } from '@/lib/routes';
 import { Menu } from './menu';
@@ -28,6 +29,8 @@ export async function SiteMenu({ mode }: { mode: Mode }) {
           ? { label: ui.modes.toExplore, mode: 'explore' }
           : { label: ui.modes.toSkim, mode: 'skim' }
       }
-    />
+    >
+      {mode === 'explore' && <SoundRow label={ui.sound.label} />}
+    </Menu>
   );
 }
