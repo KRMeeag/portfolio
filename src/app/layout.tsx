@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { TabNap } from '@/components/tab-nap';
 import { site } from '@/lib/content';
 import '@/styles/globals.css';
 import { bricolage } from './fonts';
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={bricolage.variable} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {children}
+        <TabNap icon="/images/tab-icon/nap.svg" />
+      </body>
     </html>
   );
 }
