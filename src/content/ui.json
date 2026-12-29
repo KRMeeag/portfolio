@@ -23,6 +23,12 @@
         "target": "about",
         "label": "About me",
         "color": "#E6E1D6"
+      },
+      {
+        "target": "work",
+        "label": "Projects",
+        "color": "#2D2560",
+        "listsProjects": true
       }
     ],
     "skim": [

@@ -1,0 +1,54 @@
+/* Takes the height that the words leave. */
+.shelf {
+  position: relative;
+  flex: 1 0 200px;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.canvas[data-touched='box'] {
+  cursor: pointer;
+}
+
+.canvas[data-touched='shelf'] {
+  cursor: grabbing;
+}
+
+.flat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  padding-bottom: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flat img {
+  flex: none;
+  width: auto;
+  height: 42%;
+}
+
+.flat [data-size='front'] {
+  height: 62%;
+}
+
+/* Its picture has the building site around it, so the box in it is smaller. */
+.flat [data-size='unfinished'] {
+  height: 84%;
+}
+
+@media (width >= 56.25rem) {
+  .shelf {
+    margin-top: -5vh;
+  }
+}
