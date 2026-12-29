@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import { ZoomablePicture } from '@/components/picture-viewer/zoomable-picture';
 import { caseStudies, ui, type Project } from '@/lib/content';
 import { getPicture } from '@/lib/pictures';
 import type { Stop } from './blocks';
+import { BoxPicture } from './box-picture';
 import { CodeLinks } from './code-links';
 import styles from './cover.module.css';
 import { SectionLinks } from './section-links';
@@ -56,7 +56,7 @@ export function Cover({ project, stops }: Props) {
               labels={ui.pictures}
               className={styles.frame}
             />
-            <Image {...getPicture(box.picture)} alt="" sizes="200px" className={styles.box} />
+            <BoxPicture picture={box.picture} sizes="200px" className={styles.box} />
           </div>
         </div>
         <div className={styles.sections}>
