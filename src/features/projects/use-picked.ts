@@ -16,7 +16,7 @@ export function usePicked(ids: string[]) {
   const [lastHash, setLastHash] = useState('');
 
   const pick = (next: number) => {
-    setIndex((next + ids.length) % ids.length);
+    setIndex(next);
     setHasMoved(true);
   };
 

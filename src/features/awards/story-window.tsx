@@ -13,6 +13,7 @@ import { Icon } from '@/components/icon/icon';
 import type { ExploreLabels } from '@/lib/content/labels';
 import { showDialog } from '@/lib/dialogs';
 import { fill } from '@/lib/fill';
+import { playSound } from '@/lib/sound/sound';
 import { Story, storyHeadingId } from './story';
 import { StoryModel } from './story-model';
 import styles from './story-window.module.css';
@@ -39,8 +40,13 @@ export function StoryWindow({ ref, awards, labels, pictureLabels }: Props) {
   const { theme, model } = awards[index]!;
 
   const show = (next: number) => {
-    setIndex((next + awards.length) % awards.length);
+    setIndex(next);
     page.current?.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const stepTo = (place: number) => {
+    const next = (place + awards.length) % awards.length;
+    playSound('step', { step: next });
+    show(next);
   };
 
   useImperativeHandle(ref, () => ({
@@ -52,7 +58,7 @@ export function StoryWindow({ ref, awards, labels, pictureLabels }: Props) {
 
   const onKeyDown = (event: KeyboardEvent) => {
     const step = STEPS[event.key];
-    if (step) show(index + step);
+    if (step) stepTo(index + step);
   };
   const closeBeside = (event: MouseEvent) => {
     if (event.target === event.currentTarget) dialog.current?.close();
@@ -101,7 +107,7 @@ export function StoryWindow({ ref, awards, labels, pictureLabels }: Props) {
               type="button"
               aria-label={labels.previousStory}
               className={barButton}
-              onClick={() => show(index - 1)}
+              onClick={() => stepTo(index - 1)}
             >
               <Icon name="arrow" size={16} className="rotate-180" />
               {labels.previous}
@@ -113,7 +119,7 @@ export function StoryWindow({ ref, awards, labels, pictureLabels }: Props) {
               type="button"
               aria-label={labels.nextStory}
               className={barButton}
-              onClick={() => show(index + 1)}
+              onClick={() => stepTo(index + 1)}
             >
               {labels.next}
               <Icon name="arrow" size={16} />

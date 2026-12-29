@@ -4,6 +4,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNod
 import { SkillLogo } from '@/components/skill-logo';
 import type { ExploreLabels } from '@/lib/content/labels';
 import type { SkillIcon } from '@/lib/skill-logos';
+import { playSound } from '@/lib/sound/sound';
 import type { PropName } from '@/three/models';
 import type { ScreenWords } from '@/three/props/motion';
 import { SkillCoin } from './skill-coin';
@@ -34,7 +35,9 @@ export function SkillGroups({ groups, labels, screens, children }: Props) {
   const { background, ink, soft } = groups[group]!.theme;
 
   const show = (index: number) => {
-    if (index !== group) setShown({ group: index, skill: 0 });
+    if (index === group) return;
+    playSound('tab');
+    setShown({ group: index, skill: 0 });
   };
   const moveWithKeys = (event: KeyboardEvent) => {
     const last = groups.length - 1;

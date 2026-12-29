@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { buttonStyles } from '@/components/button/button-styles';
 import { Icon } from '@/components/icon/icon';
 import { copyText } from '@/lib/copy-text';
+import { playSound } from '@/lib/sound/sound';
 import { useWays } from './ways';
 
 const STAYS = 2200;
@@ -30,6 +31,7 @@ export function CopyEmail({ email, labels }: Props) {
 
   const copy = async () => {
     const isCopied = await copyText(email);
+    playSound(isCopied ? 'done' : 'tap');
     setResult(isCopied ? 'copied' : 'failed');
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setResult(null), STAYS);
@@ -42,6 +44,7 @@ export function CopyEmail({ email, labels }: Props) {
     <>
       <button
         type="button"
+        data-own-sound
         onClick={copy}
         className={`${buttonStyles('tinted', 'small')} [@media(scripting:none)]:hidden`}
       >
