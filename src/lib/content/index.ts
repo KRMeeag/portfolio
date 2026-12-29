@@ -35,4 +35,5 @@ export const skills = parseContent('skills.json', schemas.skills, skillsJson);
 export const skim = parseContent('skim.json', schemas.skim, skimJson);
 export const ui = parseContent('ui.json', schemas.ui, uiJson);
 
-export { getProject, getProjects, type Project } from './projects';
+export { getProject, getProjects, type CaseStudy, type Project } from './projects';
+export type { Evidence } from './schemas/case-study';

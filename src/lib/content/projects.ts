@@ -6,7 +6,7 @@ import { parseContent } from './parse';
 import { schemas } from './schemas';
 
 type Details = z.output<(typeof schemas)['project-details']>;
-type CaseStudy = z.output<(typeof schemas)['case-study']>;
+export type CaseStudy = z.output<(typeof schemas)['case-study']>;
 
 export type Project = Details & { slug: string; caseStudy: CaseStudy };
 
