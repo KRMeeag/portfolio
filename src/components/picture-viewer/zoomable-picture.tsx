@@ -12,6 +12,7 @@ import {
 import { Icon } from '@/components/icon/icon';
 import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
+import { showInFront } from '@/lib/dialogs';
 import { playSound } from '@/lib/sound/sound';
 import { fit, overThumbnail, type Box } from './geometry';
 import styles from './zoomable-picture.module.css';
@@ -64,7 +65,7 @@ export function ZoomablePicture({
     const viewer = dialog.current;
     const [from, to, view] = [thumbnail.current, large.current, scroller.current];
     if (!size || !viewer || !from || !to || !view || viewer.open) return;
-    viewer.showModal();
+    showInFront(viewer);
     view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
     if (!isStill())
       to.animate(
@@ -151,7 +152,13 @@ export function ZoomablePicture({
           onClick={closeBeside}
           onKeyDown={onKeyDown}
         >
-          <button type="button" className={styles.close} aria-label={labels.close} onClick={close}>
+          <button
+            type="button"
+            data-close
+            className={styles.close}
+            aria-label={labels.close}
+            onClick={close}
+          >
             <Icon name="close" size={18} />
           </button>
           <div ref={scroller} className={styles.scroller}>
