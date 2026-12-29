@@ -27,7 +27,7 @@ A portfolio for a software engineer who also likes making things and IoT. It is 
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript 6.0 (`eslint-config-next` does not support 7 yet), Tailwind CSS 4, three.js (plain, no React Three Fiber), motion, zod, Vitest, Playwright, GitHub Actions, Vercel.
+Next.js 16 (App Router), React 19, TypeScript 6.0 (`eslint-config-next` does not support 7 yet), Tailwind CSS 4, three.js (plain, no React Three Fiber), zod, sharp (pictures, also for the link previews), Vitest, Playwright, GitHub Actions, Vercel.
 
 The Next.js docs for the installed version ship in `node_modules/next/dist/docs`. Read the matching page there before using an API: it is newer than memory.
 
@@ -37,7 +37,7 @@ The Next.js docs for the installed version ship in `node_modules/next/dist/docs`
 src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
   content/       every word, link, colour choice and list, as JSON. The owner edits this
-  features/      one folder per section: hero, loader, about, projects, skills, career, awards, contact, skim, case-study, errors
+  features/      one folder per section: hero, loader, about, projects, skills, career, awards, contact, skim, case-study, link-preview, errors
   components/    shared parts: icon, logo, button, header, menu, switch, tip, picture and résumé viewers, footer, scrollbar
   three/         everything 3D. Loaded with a dynamic import only
     models/      finished models: the mini-me, one file per outfit, one file per prop
@@ -129,10 +129,19 @@ tests/           unit tests for content, browser tests for the main paths
 - Only a page with `<PageSounds />` can be heard: Explore, and a case study that was opened from it. The switch between the versions is the exception, and passes `always`.
 - `PageSounds` gives every link and button a small sound. Something with its own sound calls `playSound` in its click handler, and then the small one stays silent. If its own sound comes later, it needs `data-own-sound`.
 - Windows open with `showDialog(dialog, sound)`, which also plays the closing sound.
+- A sound that comes too late is dropped. The answer to the speaker is not (`waits`): starting the browser's audio can take a while.
 - Things that move by themselves (coins, blocks, trophies, box lids) are heard only when they move, so never with reduced motion. The mini-me is heard whenever it pops in.
 - No sounds for the parcel, for typing, for the acts in Say hello back, or for the boxes while show and tell is open.
 - **The change**: `components/mode-change` animates it with the browser's view transitions. Skim grows out of the switch, or out of the button of the loading screen, and is pulled back into it. The menu folds away first, and the speaker comes back last. Links between the versions use `ModeLink`.
 - 3D in the hero waits for `whenStill()`, so it does not disturb the movement.
+
+## Browsers
+
+- Try every change in Safari and Firefox too. Safari is the one that surprises.
+- No `drop-shadow` filter on something that can be outside the screen: Safari leaves a hole in the top corner of the page. Paint the shadow, as `BoxPicture` does.
+- Windows open with `showDialog` or `showInFront`. They put the focus on the close button, and only show the ring to people who use the keyboard.
+- Show and tell hands its picture to the cover of the case study with a CSS view transition between the two pages (`styles/case-study-opens.css`). A browser without it opens the page at once.
+- The first picture of a page loads before the rest (`isFirst`). All others load late.
 
 ## Error pages
 
@@ -144,6 +153,7 @@ tests/           unit tests for content, browser tests for the main paths
 ## SEO
 
 - Each page has its own title, description, canonical address and link preview, all from JSON.
+- **Link previews** are pictures drawn while the site is built, from the same JSON as the page. The design is in `features/link-preview`, and an `opengraph-image.tsx` sits beside each page.
 - `ProfilePage` structured data on `/`, plus a sitemap and robots file. Escape `<` in structured data.
 - All text is in the first HTML. Headings are in order, pictures have useful alt text, and unknown addresses return a real 404.
 
@@ -172,4 +182,4 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 8. Explore, part 1: About me, Pick a box, show and tell
 - [x] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [x] 10. Sound, and the animation between Skim and Explore
-- [ ] 11. Final pass: link previews, speed, accessibility, Safari and real phones
+- [x] 11. Final pass: link previews, speed, accessibility, Safari and Firefox. The owner still tries it on real phones
