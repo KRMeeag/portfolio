@@ -29,3 +29,9 @@ test('the visitor can go back to the start', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1, name: site.name })).toBeVisible();
 });
+
+test('the 3D preview for developers is not on the live site', async ({ page }) => {
+  const response = await page.goto('/dev');
+
+  expect(response?.status()).toBe(404);
+});
