@@ -109,7 +109,7 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 2. Content: all JSON files, schemas and tests
 - [x] 3. Shared parts: tokens, font, icons, name, tab icon, header, menu, résumé viewer, footer, scrollbar
 - [x] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
-- [ ] 5. Case studies, and the button in Skim that opens them
+- [x] 5. Case studies, and the button in Skim that opens them
 - [ ] 6. 3D base: mini-me, outfits and props as separate files
 - [ ] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [ ] 8. Explore, part 1: About me, Pick a box, show and tell
