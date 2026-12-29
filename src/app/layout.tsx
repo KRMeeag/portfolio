@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { site } from '@/lib/content';
 import '@/styles/globals.css';
+import { bricolage } from './fonts';
 
 export const metadata: Metadata = {
   title: site.name,
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={bricolage.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
