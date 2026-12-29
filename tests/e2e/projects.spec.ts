@@ -147,6 +147,26 @@ test('the case study leads back to the same project on the shelf', async ({ page
   await expect(inFront(page)).toBeInViewport();
 });
 
+test('the picture in the window grows into the cover of the case study', async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', ({ viewTransition }) => {
+      void viewTransition?.ready.then(() => {
+        const names = document.getAnimations().map(({ effect }) => {
+          return effect instanceof KeyframeEffect ? effect.pseudoElement : null;
+        });
+        Object.assign(window, { moved: names });
+      });
+    });
+  });
+  await page.goto('/#work');
+  const dialog = await openWindow(page);
+  await dialog.getByRole('link', { name: showAndTell.caseStudy }).click();
+  await expect(page).toHaveURL(new RegExp(`/work/${projects.order[0]}$`));
+
+  const moved = () => page.evaluate(() => (window as { moved?: string[] }).moved);
+  await expect.poll(moved).toContain('::view-transition-group(project-picture)');
+});
+
 test('a browser without 3D shows pictures of the boxes and the mini-me', async ({ page }) => {
   await page.goto('/#work');
 

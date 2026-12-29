@@ -10,6 +10,7 @@ import { TopLinks } from './top-links';
 
 type Props = { project: Project; stops: Stop[] };
 
+const id = 'cover';
 const longTitle = 8;
 
 /** The cover of a booklet, in the colour of the project's box. */
@@ -23,7 +24,9 @@ export function Cover({ project, stops }: Props) {
   ];
 
   return (
-    <header className={styles.cover}>
+    <header id={id} className={styles.cover}>
+      {/* Nothing shows before the cover is here, so the picture can grow into it. */}
+      <link rel="expect" href={`#${id}`} blocking="render" />
       <div className={styles.booklet}>
         <div className={styles.spine} aria-hidden="true">
           <i />
@@ -54,9 +57,13 @@ export function Cover({ project, stops }: Props) {
               sizes="(min-width: 56.25rem) 52vw, 86vw"
               isFirst
               labels={ui.pictures}
-              className={styles.frame}
+              className={`${styles.frame} [view-transition-name:project-picture]`}
             />
-            <BoxPicture picture={box.picture} sizes="200px" className={styles.box} />
+            <BoxPicture
+              picture={box.picture}
+              sizes="200px"
+              className={`${styles.box} [view-transition-name:project-box]`}
+            />
           </div>
         </div>
         <div className={styles.sections}>
