@@ -8,13 +8,13 @@ import styles from './cover.module.css';
 import { SectionLinks } from './section-links';
 import { TopLinks } from './top-links';
 
-type Props = { project: Project; back: string; stops: Stop[] };
+type Props = { project: Project; stops: Stop[] };
 
 const longTitle = 8;
 
 /** The cover of a booklet, in the colour of the project's box. */
-export function Cover({ project, back, stops }: Props) {
-  const { title, box, caseStudy, pictures, skim } = project;
+export function Cover({ project, stops }: Props) {
+  const { slug, title, box, caseStudy, pictures, skim } = project;
   const { src, alt } = pictures[caseStudy.cover]!;
   const facts = [
     [caseStudies.facts.role, caseStudy.role],
@@ -29,7 +29,7 @@ export function Cover({ project, back, stops }: Props) {
           <i />
           <i />
         </div>
-        <TopLinks back={back} className={styles.top} />
+        <TopLinks project={slug} className={styles.top} />
         <div className={styles.words}>
           <h1 className={styles.title} data-long={title.length > longTitle}>
             {title}

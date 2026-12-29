@@ -27,7 +27,6 @@ const showInPanel = (evidence?: Content) => {
 export function CaseStudy({ project, next }: Props) {
   const { slug, theme, caseStudy, pictures, skim } = project;
   const { sections, sectionsLabel } = caseStudies;
-  const back = `${routes.skim}#${slug}`;
   const stops = getStops(caseStudy);
   const blocks = caseStudySections.flatMap((section) => getBlocks(caseStudy, section));
   const used = new Set(
@@ -44,9 +43,9 @@ export function CaseStudy({ project, next }: Props) {
   return (
     <div style={colors}>
       <main id="content">
-        <Cover project={project} back={back} stops={stops} />
+        <Cover project={project} stops={stops} />
         <ProgressBar
-          back={{ label: caseStudies.back, href: back }}
+          back={{ label: caseStudies.back, part: slug }}
           label={sectionsLabel}
           progress={caseStudies.progress}
           sections={sections}
@@ -96,7 +95,7 @@ export function CaseStudy({ project, next }: Props) {
             }}
             sections={sections}
           >
-            <TopLinks back={back} />
+            <TopLinks project={slug} />
           </Panel>
         </div>
       </main>
