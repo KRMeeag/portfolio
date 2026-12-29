@@ -38,7 +38,7 @@ src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
   content/       every word, link, colour choice and list, as JSON. The owner edits this
   features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study
-  components/    shared parts: button, header, menu, dialog, picture viewer, shipping label, speech bubble
+  components/    shared parts: icon, logo, header, menu, résumé viewer, footer, scrollbar
   three/         scene code: figure, outfits, one file per prop, stage. Loaded with a dynamic import only
   lib/           content loading and validation, seo, sound, hooks
   styles/        design tokens
@@ -51,7 +51,7 @@ tests/           unit tests for content, browser tests for the main paths
 - **Nothing is hardcoded.** Text, links, dates, lists, colours and picture names live in `src/content/*.json`. Components receive them as props. If a word on the page is not in a JSON file, that is a bug.
 - One fact lives in one place. Skim, Explore, case studies, metadata and structured data all read the same files.
 - Every file has a zod schema. A mistake must stop the build and name the file and the entry. JSON Schema files are generated from zod with `npm run content:schemas`, so editors suggest valid values.
-- Files: `site`, `hero`, `about`, `projects` (the order), `projects/<slug>/details`, `projects/<slug>/case-study`, `skills`, `career`, `awards`, `contact`. Words that belong to one part of the page: `ui`, `skim`, `loader`, `case-studies`, `errors`.
+- Files: `site`, `hero`, `about`, `projects` (the order), `projects/<slug>/details`, `projects/<slug>/case-study`, `skills`, `career`, `awards`, `contact`, `resume`. Words that belong to one part of the page: `ui`, `skim`, `loader`, `case-studies`, `errors`.
 - Read content with `@/lib/content`. Names with a drawing or a 3D model (outfits, props, icons, awards) are listed in `lib/content/options.ts`.
 - Schemas and zod stay on the server. Pass only the needed fields to client components.
 - Tuning numbers for 3D and animation are named constants next to the code that uses them.
@@ -63,7 +63,8 @@ tests/           unit tests for content, browser tests for the main paths
 - One component per file, named exports, no `any`, no unused code, no commented-out code. Comments say why, not what.
 - Every page is static. Anything that depends on the visitor goes in a small route handler that the page calls later.
 - Pictures use `next/image` with real sizes, fonts use `next/font`. Below-the-fold and 3D code loads late.
-- Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`.
+- Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`. Set a property in one of the two, never in both: a module always wins over a utility class.
+- Windows over the page are native `<dialog>` elements: they keep the focus inside, close with Escape and give the focus back.
 - Add a dependency only when it saves real work, and say why in the pull request.
 
 ## Design rules
@@ -106,11 +107,11 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 
 - [x] 1. Setup: Next.js, linting, tests, commit message check, GitHub Actions, README
 - [x] 2. Content: all JSON files, schemas and tests
-- [ ] 3. Shared parts: tokens, fonts, buttons, header, menu, dialog, picture viewer
-- [ ] 4. Skim, résumé, contact details, basic SEO, error pages. The site can go live here
+- [x] 3. Shared parts: tokens, font, icons, name, tab icon, header, menu, résumé viewer, footer, scrollbar
+- [ ] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
 - [ ] 5. Case studies
 - [ ] 6. 3D base: mini-me, outfits and props as separate files
-- [ ] 7. Loading screen and hero
+- [ ] 7. Loading screen, hero, the switch between Skim and Explore, and its tips
 - [ ] 8. Explore, part 1: About me, Pick a box, show and tell
 - [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [ ] 10. Sound, and the animation between Skim and Explore
