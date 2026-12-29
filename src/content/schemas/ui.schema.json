@@ -22,12 +22,6 @@
         },
         "toExplore": {
           "$ref": "#/$defs/__schema0"
-        },
-        "nowSkim": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "nowExplore": {
-          "$ref": "#/$defs/__schema0"
         }
       },
       "required": [
@@ -35,9 +29,7 @@
         "skim",
         "explore",
         "toSkim",
-        "toExplore",
-        "nowSkim",
-        "nowExplore"
+        "toExplore"
       ],
       "additionalProperties": false
     },

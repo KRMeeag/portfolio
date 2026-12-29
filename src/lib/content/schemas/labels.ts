@@ -160,8 +160,6 @@ export const uiSchema = contentFile({
     explore: text,
     toSkim: text,
     toExplore: text,
-    nowSkim: text,
-    nowExplore: text,
   }),
   menu: z.strictObject({
     label: text,
