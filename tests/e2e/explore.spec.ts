@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import hero from '../../src/content/hero.json' with { type: 'json' };
 import loader from '../../src/content/loader.json' with { type: 'json' };
 import ui from '../../src/content/ui.json' with { type: 'json' };
-import { watchErrors } from './helpers';
+import { skipLoader, watchErrors } from './helpers';
 
 const models = /\.glb$/;
 const [first, second] = hero.traits;
@@ -13,7 +13,7 @@ const skimFromLoader = (page: Page) => page.getByRole('link', { name: loader.ski
 
 /** Marks the browser as one that has been here before. */
 const returnTo = async (page: Page) => {
-  await page.addInitScript(() => localStorage.setItem('returning', 'true'));
+  await skipLoader(page);
   await page.goto('/');
 };
 

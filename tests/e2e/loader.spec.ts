@@ -2,10 +2,8 @@ import { expect as baseExpect, test, type Page } from '@playwright/test';
 import hero from '../../src/content/hero.json' with { type: 'json' };
 import loader from '../../src/content/loader.json' with { type: 'json' };
 import site from '../../src/content/site.json' with { type: 'json' };
-import { watchErrors } from './helpers';
+import { PATIENCE, watchErrors } from './helpers';
 
-/** Without a graphics card, preparing the 3D scene keeps the page busy for many seconds. */
-const PATIENCE = 25_000;
 const expect = baseExpect.configure({ timeout: PATIENCE });
 
 test.slow();
