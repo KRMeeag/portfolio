@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react';
+import { buttonStyles } from '@/components/button/button-styles';
 import { ExternalLink } from '@/components/external-link';
 import { Icon } from '@/components/icon/icon';
 import { ZoomablePicture } from '@/components/picture-viewer/zoomable-picture';
 import { skim, ui, type Project as ProjectContent } from '@/lib/content';
 import { contrast } from '@/lib/content/contrast';
 import { getPicture } from '@/lib/pictures';
+import { routes } from '@/lib/routes';
 import { ExpandableRow } from './expandable-row';
 import styles from './project.module.css';
 
@@ -13,6 +15,7 @@ const labels = skim.projects;
 export function Project({ project }: { project: ProjectContent }) {
   const { slug, title, links, theme } = project;
   const { line, picture, pictureBackground, role, result, tools, did, steps } = project.skim;
+  const { teaser } = project.showAndTell;
   const { src, alt } = project.pictures[picture]!;
 
   return (
@@ -61,20 +64,30 @@ export function Project({ project }: { project: ProjectContent }) {
                 ))}
               </ul>
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1">
-              {links.map(({ label, url }) => (
-                <li key={url}>
-                  <ExternalLink
-                    href={url}
-                    className="flex min-h-11 items-center gap-2 font-bold text-link"
-                  >
-                    <Icon name="github" />
-                    {label}
-                    <span className="sr-only">, {title}</span>
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={routes.caseStudy(slug)} className={buttonStyles('solid')}>
+                <span className="leading-tight">
+                  {labels.caseStudy}
+                  <span className="sr-only">, {title}</span>
+                  <span className="mt-0.5 block text-[0.9375rem] font-medium">{teaser}</span>
+                </span>
+                <Icon name="arrow" />
+              </a>
+              <ul className="flex flex-wrap gap-x-5">
+                {links.map(({ label, url }) => (
+                  <li key={url}>
+                    <ExternalLink
+                      href={url}
+                      className="flex min-h-11 items-center gap-2 font-bold text-link"
+                    >
+                      <Icon name="github" />
+                      {label}
+                      <span className="sr-only">, {title}</span>
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div>
             <h4 className={styles.heading}>{labels.steps}</h4>
