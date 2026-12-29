@@ -19,7 +19,11 @@
 }
 
 .heading {
-  font-size: min(20vw, 10.5svh, 108px);
+  --column: calc(100vw - 40px);
+  /* So the longest line always fits: a letter is about 0.47 of the size. */
+  --fits: calc(var(--column) / (var(--longest) * 0.47));
+
+  font-size: min(20vw, 10.5svh, 108px, var(--fits));
   font-weight: 800;
   font-variation-settings:
     'wdth' 78,
@@ -76,7 +80,9 @@
   }
 
   .heading {
-    font-size: min(9.6vw, 17.5svh, 150px);
+    --column: min(44vw, 640px);
+
+    font-size: min(9.6vw, 17.5svh, 150px, var(--fits));
   }
 
   .text {

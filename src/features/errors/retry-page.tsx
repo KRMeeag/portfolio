@@ -14,7 +14,6 @@ import { ClosedParcel } from './closed-parcel';
 type Props = { hint: string; action: string; onAction: () => void; children: ReactNode };
 
 const words = errors.notOpened;
-const [first = '', second = ''] = words.heading;
 
 /**
  * One design for a page that did not open and for a whole site that did not.
@@ -33,7 +32,7 @@ export function RetryPage({ hint, action, onAction, children }: Props) {
     <ErrorLayout
       name={site.name}
       background="bg-cream"
-      heading={[first, second]}
+      heading={words.heading}
       text={
         <>
           <span>{words.text}</span> <span>{hint}</span>

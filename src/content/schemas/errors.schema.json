@@ -142,18 +142,12 @@
       "minLength": 1
     },
     "__schema1": {
+      "minItems": 1,
+      "maxItems": 3,
       "type": "array",
-      "prefixItems": [
-        {
-          "$ref": "#/$defs/__schema0"
-        },
-        {
-          "$ref": "#/$defs/__schema0"
-        }
-      ],
-      "items": false,
-      "minItems": 2,
-      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      },
       "description": "The heading, one entry for each line"
     }
   }

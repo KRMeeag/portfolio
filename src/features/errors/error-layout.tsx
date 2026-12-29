@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Header } from '@/components/header/header';
 import { routes } from '@/lib/routes';
 import styles from './error-layout.module.css';
@@ -6,7 +6,8 @@ import styles from './error-layout.module.css';
 type Props = {
   name: string;
   background: string;
-  heading: [string, string];
+  /** One entry for each line. */
+  heading: string[];
   headerLink?: ReactNode;
   text: ReactNode;
   children: ReactNode;
@@ -23,13 +24,15 @@ export function ErrorLayout({
   children,
   scene,
 }: Props) {
+  const longest = Math.max(...heading.map((line) => line.length));
+
   return (
     <div className={`${styles.page} ${background}`}>
       <Header name={name} home={routes.explore} className={styles.header}>
         {headerLink}
       </Header>
       <main id="content" className={styles.main}>
-        <h1 className={styles.heading}>
+        <h1 className={styles.heading} style={{ '--longest': longest } as CSSProperties}>
           {heading.map((line) => (
             <span key={line}>{line} </span>
           ))}
