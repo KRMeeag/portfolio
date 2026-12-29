@@ -1,0 +1,92 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  padding: 0 14px 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table td {
+  padding: 13px 14px 13px 0;
+  border-top: 1.5px solid color-mix(in srgb, currentcolor 34%, transparent);
+  font-weight: 700;
+}
+
+.table td:nth-child(2) {
+  font-weight: 600;
+}
+
+.gap {
+  display: inline-block;
+  width: 30px;
+  height: 20px;
+  border: 2px dashed currentcolor;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.mark {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--color);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mark[data-tone='new'] {
+  background: var(--color-marigold);
+  color: var(--color-outline);
+}
+
+.mark[data-tone='bad'] {
+  background: #f6d5cc;
+  color: #7a1f0e;
+}
+
+@container (width >= 640px) {
+  .table {
+    font-size: 1.25rem;
+  }
+
+  .table th {
+    font-size: 1.0625rem;
+  }
+
+  .table td {
+    padding-block: 19px;
+  }
+
+  .mark {
+    padding: 5px 16px;
+    font-size: 1.125rem;
+  }
+}
+
+@container (width <= 470px) {
+  .table th {
+    padding: 0 8px 7px 0;
+    font-size: 0.9375rem;
+  }
+
+  .table td {
+    padding: 11px 8px 11px 0;
+    font-size: 1rem;
+  }
+
+  .mark {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,32 @@
+/* The drawings follow the width they get, not the screen: the same ones stand in the text on a phone. */
+.evidence {
+  container-type: inline-size;
+  width: 100%;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.caption {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.key {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border-radius: 5px;
+  background: var(--color);
+}
+
+@container (width <= 470px) {
+  .caption {
+    margin-top: 11px;
+    font-size: 0.9375rem;
+  }
+}

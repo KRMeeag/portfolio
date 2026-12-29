@@ -1,0 +1,46 @@
+.facts > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 17px 0;
+  border-top: 1.5px solid color-mix(in srgb, currentcolor 34%, transparent);
+}
+
+.facts > div:first-child {
+  border-top: 0;
+}
+
+.facts dt {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+@container (width >= 640px) {
+  .facts {
+    font-size: 1.25rem;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(150px, auto) minmax(0, 1fr);
+    padding: 24px 0;
+  }
+
+  .facts dt {
+    font-size: 1.5rem;
+  }
+}
+
+@container (width <= 470px) {
+  .facts {
+    font-size: 1rem;
+  }
+
+  .facts > div {
+    grid-template-columns: 98px minmax(0, 1fr);
+    padding: 14px 0;
+  }
+
+  .facts dt {
+    font-size: 1.0625rem;
+  }
+}
