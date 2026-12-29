@@ -24,18 +24,20 @@ Then open http://localhost:3000.
 
 Every word, link, colour and picture name is in [`src/content`](src/content). No other file needs a change.
 
-| To change                              | Open                                              |
-| -------------------------------------- | ------------------------------------------------- |
-| Name, headline, location               | `site.json`                                       |
-| The sentences and outfits in the hero  | `hero.json`                                       |
-| About me                               | `about.json`                                      |
-| Skills, roles, awards                  | `skills.json`, `career.json`, `awards.json`       |
-| Email, LinkedIn, GitHub                | `contact.json`                                    |
-| A project                              | `projects/<name>/details.json`                    |
-| Its case study                         | `projects/<name>/case-study.json`                 |
-| The order of the projects              | `projects.json`                                   |
-| The résumé                             | `resume.json`, and the files it names             |
-| Buttons, menus, labels, error messages | `ui.json`, `skim.json`, `loader.json`, and others |
+| To change                             | Open                                              |
+| ------------------------------------- | ------------------------------------------------- |
+| Name, headline, location              | `site.json`                                       |
+| The sentences and outfits in the hero | `hero.json`                                       |
+| About me                              | `about.json`                                      |
+| Skills, roles, awards                 | `skills.json`, `career.json`, `awards.json`       |
+| Email, LinkedIn, GitHub               | `contact.json`                                    |
+| A project                             | `projects/<name>/details.json`                    |
+| Its case study                        | `projects/<name>/case-study.json`                 |
+| The order of the projects             | `projects.json`                                   |
+| The résumé                            | `resume.json`, and the files it names             |
+| The 404 and “Be right back” pages     | `errors.json`                                     |
+| What search results say               | `seo` in `skim.json`                              |
+| Buttons, menus, labels                | `ui.json`, `skim.json`, `loader.json`, and others |
 
 - **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
 - **To change a picture**, replace the file in `public/images`. Its size is read for you.
@@ -48,6 +50,10 @@ There is a mistake in src/content/hero.json
 ```
 
 If you change a schema in `src/lib/content/schemas`, run `npm run content:schemas`.
+
+## Put it online
+
+On Vercel, import the repository and deploy: there is nothing to set up. To use your own address, or another host, set `SITE_URL`, for example `https://example.com`. The sitemap and the links for search engines are made from it.
 
 ## Check it
 

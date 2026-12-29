@@ -37,8 +37,8 @@ The Next.js docs for the installed version ship in `node_modules/next/dist/docs`
 src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
   content/       every word, link, colour choice and list, as JSON. The owner edits this
-  features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study
-  components/    shared parts: icon, logo, header, menu, résumé viewer, footer, scrollbar
+  features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study, errors
+  components/    shared parts: icon, logo, button, header, menu, picture and résumé viewers, footer, scrollbar
   three/         scene code: figure, outfits, one file per prop, stage. Loaded with a dynamic import only
   lib/           content loading and validation, seo, sound, hooks
   styles/        design tokens
@@ -82,7 +82,7 @@ tests/           unit tests for content, browser tests for the main paths
 ## Error pages
 
 - `not-found`: "Wrong address." The label shows the address the visitor typed, shortened if long.
-- `error` and `global-error`: "It did say fragile." One design for both: a box wrapped in FRAGILE tape, drawn inline. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
+- `error` and `global-error`: "Be right back." One design for both: a closed parcel with BACK SOON tape, drawn inline. The words and the picture never say that the site is faulty. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
 - None of them uses live 3D or needs a download to make sense: they must work when that is what failed.
 
 ## SEO
@@ -108,10 +108,10 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 1. Setup: Next.js, linting, tests, commit message check, GitHub Actions, README
 - [x] 2. Content: all JSON files, schemas and tests
 - [x] 3. Shared parts: tokens, font, icons, name, tab icon, header, menu, résumé viewer, footer, scrollbar
-- [ ] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
-- [ ] 5. Case studies
+- [x] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
+- [ ] 5. Case studies, and the button in Skim that opens them
 - [ ] 6. 3D base: mini-me, outfits and props as separate files
-- [ ] 7. Loading screen, hero, the switch between Skim and Explore, and its tips
+- [ ] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [ ] 8. Explore, part 1: About me, Pick a box, show and tell
 - [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [ ] 10. Sound, and the animation between Skim and Explore
