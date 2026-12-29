@@ -14,7 +14,7 @@ export default function PageError({ error, retry }: Props) {
 
   return (
     <RetryPage hint={errors.notOpened.retryHint} action={errors.notOpened.retry} onAction={retry}>
-      <a href={routes.start} className={buttonStyles('outline', 'large')}>
+      <a href={routes.explore} className={buttonStyles('outline', 'large')}>
         {errors.notOpened.home}
       </a>
     </RetryPage>

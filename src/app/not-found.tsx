@@ -27,7 +27,7 @@ export default function NotFound() {
       scene={<NotFoundScene />}
     >
       <div className={styles.buttons}>
-        <a href={routes.start} className={buttonStyles('solid', 'large')}>
+        <a href={routes.explore} className={buttonStyles('solid', 'large')}>
           {home}
           <Icon name="arrow" />
         </a>

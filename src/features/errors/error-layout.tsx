@@ -25,7 +25,7 @@ export function ErrorLayout({
 }: Props) {
   return (
     <div className={`${styles.page} ${background}`}>
-      <Header name={name} home={routes.start} className={styles.header}>
+      <Header name={name} home={routes.explore} className={styles.header}>
         {headerLink}
       </Header>
       <main id="content" className={styles.main}>
