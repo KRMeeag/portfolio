@@ -38,7 +38,9 @@ export function About() {
           <p className="mt-4.5 max-w-[46ch] leading-[1.55] text-pretty text-prose md:text-lg">
             {text}
           </p>
-          <dl className="mt-6.5 grid gap-x-8 gap-y-4.5 border-t-2 border-ink pt-5.5 sm:grid-cols-2 md:mt-8.5">
+          <dl
+            className={`mt-6.5 grid gap-y-4.5 border-t-2 border-ink pt-5.5 md:mt-8.5 ${styles.facts}`}
+          >
             {facts.map(({ label, value }) => (
               <div key={label}>
                 <dt className="text-sm font-bold text-soft">{label}</dt>
