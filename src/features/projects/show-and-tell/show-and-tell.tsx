@@ -52,6 +52,8 @@ const frames = {
   wide: { top: 0.08, bottom: -0.93, x: 0.42 },
   phone: { top: 0.8, bottom: -0.62, x: 0.3 },
 };
+/** The same place on the page, for the tail of the speech bubble. */
+const speaker = `${50 * (1 + frames.phone.x)}cqw`;
 const idle = { every: 9 };
 const STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
@@ -105,7 +107,7 @@ export function ShowAndTell({ ref, projects, words, pictureLabels, index, onChan
       ref={dialog}
       aria-label={title}
       className={styles.window}
-      style={{ '--page-paper': background } as CSSProperties}
+      style={{ '--page-paper': background, '--speaker': speaker } as CSSProperties}
       onClose={close}
       onKeyDown={onKeyDown}
     >

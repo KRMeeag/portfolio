@@ -67,11 +67,15 @@
 }
 
 .speech {
+  --side: 14px;
+  /* Where the tail ends, from the left of the bubble: over the mini-me. */
+  --tail: calc(var(--speaker) - var(--side));
+
   position: relative;
   z-index: 1;
   flex: none;
-  margin: 26px 14px 0;
-  transform-origin: 70% 100%;
+  margin: 26px var(--side) 0;
+  transform-origin: var(--tail) 100%;
   animation: pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.1s both;
 }
 
@@ -90,11 +94,12 @@
 }
 
 .flat {
-  right: 10px;
   bottom: 0;
+  left: var(--speaker);
   width: auto;
   max-width: none;
   height: calc(100% - 10px);
+  transform: translateX(-50%);
 }
 
 .actions {
@@ -191,6 +196,8 @@
   }
 
   .speech {
+    --tail: 142px;
+
     position: absolute;
     right: var(--speech-right);
     bottom: 56.5cqh;
@@ -211,7 +218,9 @@
   .flat {
     right: 4%;
     bottom: -11cqh;
+    left: auto;
     height: 63cqh;
+    transform: none;
   }
 
   .actions {

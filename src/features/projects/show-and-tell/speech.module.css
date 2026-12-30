@@ -203,10 +203,11 @@
   }
 }
 
+/* Its tip is at its right end. Whoever uses the bubble says where that goes, with `--tail`. */
 .tail {
   position: absolute;
-  right: 96px;
   bottom: -31px;
+  left: calc(var(--tail) - 46px);
   width: 46px;
   height: 34px;
   fill: var(--color-paper);
@@ -233,11 +234,6 @@
 
   .beat h4 {
     font-size: 1.875rem;
-  }
-
-  .tail {
-    right: auto;
-    left: 96px;
   }
 }
 
