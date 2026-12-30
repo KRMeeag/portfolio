@@ -109,6 +109,21 @@ test('the window tells four things, then goes on to the next project', async ({ 
   expect(errors).toEqual([]);
 });
 
+test('the speech bubble points at the mini-me when it stands under it', async ({ page }) => {
+  await page.goto('/#work');
+  const window = await openWindow(page);
+  const picture = window.locator('img[src*="zip-up"]');
+  await expect(picture).toBeVisible({ timeout: PATIENCE });
+
+  for (const width of [320, 390, 730, 960]) {
+    await page.setViewportSize({ width, height: 900 });
+    const tail = (await window.locator('[class*="tail"]').boundingBox())!;
+    const miniMe = (await picture.boundingBox())!;
+    const middle = miniMe.x + miniMe.width / 2;
+    expect(Math.abs(tail.x + tail.width - middle), `at ${width}`).toBeLessThan(6);
+  }
+});
+
 test('the window works with a keyboard, and Escape closes one thing at a time', async ({
   page,
 }) => {
