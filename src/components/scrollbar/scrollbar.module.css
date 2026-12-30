@@ -1,0 +1,40 @@
+:global(html[data-scrollbar='ours']) {
+  scrollbar-width: none;
+}
+
+.bar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 40;
+  width: 16px;
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 0.3s ease 0.5s;
+}
+
+.bar[data-moving='true'],
+.bar:hover,
+.bar:active {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.bar[data-off='true'] {
+  display: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 7px;
+  border-radius: 7px;
+  background: var(--color-thumb);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+  transition: width 0.18s ease;
+}
+
+.bar:hover .thumb,
+.bar:active .thumb {
+  width: 9px;
+}

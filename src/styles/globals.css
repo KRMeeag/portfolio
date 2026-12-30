@@ -1,1 +1,57 @@
 @import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* The page behind an open window stays where it is. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    font-size: 1.0625rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-ink));
+    outline-offset: 3px;
+  }
+}
+
+/* Headings: narrow, heavy, and never tightly spaced. */
+@utility display {
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 80,
+    'opsz' 48;
+  letter-spacing: 0.004em;
+  line-height: 1;
+}
+
+/* A link in running text. */
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}

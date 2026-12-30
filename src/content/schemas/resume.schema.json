@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pdf": {
+      "type": "string",
+      "pattern": "^\\/resume\\/[a-z0-9-]+\\.pdf$",
+      "description": "The file people download, in the public folder"
+    },
+    "picture": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "alt": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "description": "The same page as a picture, shown on the site"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema3"
+      },
+      "description": "The links on the page, so they also work on the picture"
+    }
+  },
+  "required": [
+    "pdf",
+    "picture",
+    "links"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+      "description": "A picture in the public folder. For example /images/awards/codex.webp"
+    },
+    "__schema1": {
+      "description": "What the picture shows, for people who can’t see it",
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "area": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "top": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "width": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "height": {
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "required": [
+            "left",
+            "top",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false,
+          "description": "Where the link is on the page, in percent of its width and height"
+        }
+      },
+      "required": [
+        "label",
+        "url",
+        "area"
+      ],
+      "additionalProperties": false
+    },
+    "__schema4": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

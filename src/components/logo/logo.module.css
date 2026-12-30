@@ -1,0 +1,73 @@
+.space {
+  container: logo / inline-size;
+  flex: 1;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.logo svg {
+  display: block;
+  flex: none;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.mark {
+  width: 2.625em;
+  height: 2.49em;
+}
+
+.oneLine {
+  width: 13.4148em;
+  height: 1.669em;
+}
+
+.logo .twoLines {
+  display: none;
+  width: 5.4831em;
+  height: 2.2071em;
+}
+
+@container logo (max-width: 270px) {
+  .logo {
+    gap: 0.5em;
+  }
+
+  .mark {
+    width: 2.375em;
+    height: 2.26em;
+  }
+
+  .logo .oneLine {
+    display: none;
+  }
+
+  .logo .twoLines {
+    display: block;
+  }
+}
+
+@container logo (max-width: 134px) {
+  .logo {
+    font-size: 0.8125rem;
+  }
+}
+
+@container logo (max-width: 108px) {
+  .logo {
+    font-size: 1rem;
+  }
+
+  .logo .twoLines {
+    display: none;
+  }
+}
