@@ -1,0 +1,120 @@
+.parcel {
+  display: block;
+  flex: none;
+  width: min(80vw, 40svh);
+  margin: auto auto 28px;
+  overflow: visible;
+}
+
+.tape {
+  font-size: 64px;
+  font-weight: 800;
+  font-variation-settings:
+    'wdth' 78,
+    'opsz' 48;
+}
+
+.box {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: land 0.8s linear 0.1s both;
+}
+
+.clock {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: stick 0.34s cubic-bezier(0.3, 0.7, 0.3, 1) 0.95s both;
+}
+
+/* The minute hand moves a quarter of an hour, then rests. */
+.minuteHand {
+  transform-box: view-box;
+  transform-origin: 384px 382px;
+  animation: tick 12s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite;
+}
+
+@keyframes tick {
+  12%,
+  25% {
+    transform: rotate(90deg);
+  }
+
+  37%,
+  50% {
+    transform: rotate(180deg);
+  }
+
+  62%,
+  75% {
+    transform: rotate(270deg);
+  }
+
+  87%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translateY(-34%) rotate(-7deg);
+  }
+
+  14% {
+    opacity: 1;
+  }
+
+  36% {
+    transform: translateY(0) rotate(0) scale(1.05, 0.9);
+  }
+
+  54% {
+    transform: translateY(-4%) rotate(1.6deg) scale(0.985, 1.02);
+  }
+
+  72% {
+    transform: scale(1.015, 0.98);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes stick {
+  0% {
+    opacity: 0;
+    transform: rotate(24deg) scale(1.9);
+  }
+
+  70% {
+    opacity: 1;
+    transform: rotate(-3deg) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .parcel {
+    --size: min(46vw, 76svh);
+
+    position: absolute;
+    top: 50%;
+    right: 5vw;
+    width: var(--size);
+    margin: calc(var(--size) * -0.42) 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .clock,
+  .minuteHand {
+    animation: none;
+  }
+}

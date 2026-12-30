@@ -5,6 +5,24 @@
     "$schema": {
       "type": "string"
     },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "maxLength": 60,
+          "$ref": "#/$defs/__schema0"
+        },
+        "description": {
+          "maxLength": 160,
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
     "projects": {
       "type": "object",
       "properties": {
@@ -87,6 +105,7 @@
     }
   },
   "required": [
+    "seo",
     "projects",
     "career",
     "skills",

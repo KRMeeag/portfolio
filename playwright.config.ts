@@ -11,6 +11,7 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: 'on-first-retry',
+    actionTimeout: 5_000,
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

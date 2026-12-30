@@ -1,0 +1,174 @@
+.scene {
+  container: scene / inline-size;
+  position: relative;
+  left: 50%;
+  flex: none;
+  width: min(146vw, 84svh);
+  aspect-ratio: 1700 / 1150;
+  margin-top: auto;
+  translate: -49.3% 0;
+}
+
+.scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene > .miniMe {
+  animation: come-up 0.85s cubic-bezier(0.3, 0.2, 0.3, 1) 0.25s both;
+}
+
+.label {
+  position: absolute;
+  top: 64%;
+  left: 23.6%;
+  width: 51%;
+  padding: 12px 14px;
+  border: max(2px, 0.26cqw) solid var(--color-outline);
+  border-radius: 1.2cqw;
+  background: var(--color-white);
+  box-shadow: 0 0.5cqw 0 rgb(35 26 11 / 0.16);
+  rotate: 1deg;
+}
+
+.label dt {
+  color: var(--color-soft);
+  font-size: max(12px, 1.35cqw);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.label dd {
+  overflow: hidden;
+  font-size: max(16px, 2.15cqw);
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 18px;
+}
+
+.barcode {
+  display: none;
+}
+
+.result {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: max(1.5px, 0.2cqw) solid var(--color-outline);
+}
+
+.stamp {
+  position: absolute;
+  right: -12px;
+  bottom: -6px;
+  padding: 0.7cqw 1.9cqw;
+  border: max(2.5px, 0.42cqw) solid var(--color-red);
+  border-radius: 1cqw;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--color-red);
+  font-size: max(17px, 2.8cqw);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  rotate: -9deg;
+  animation: thump 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) 1.05s both;
+}
+
+@keyframes come-up {
+  0% {
+    transform: translateY(66%);
+  }
+
+  38% {
+    transform: translateY(-5.5%);
+  }
+
+  58% {
+    transform: translateY(2%);
+  }
+
+  78% {
+    transform: translateY(-0.7%);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes thump {
+  0%,
+  12% {
+    opacity: 0;
+    transform: rotate(-11deg) scale(2.1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: rotate(1deg) scale(0.94);
+  }
+}
+
+@media (width >= 56.25rem) {
+  .scene {
+    position: absolute;
+    right: -52px;
+    bottom: 0;
+    left: auto;
+    width: min(68vw, 112svh);
+    translate: none;
+  }
+
+  .label {
+    top: 67%;
+    left: 24.6%;
+    width: 49%;
+    padding: 2.1cqw 2.7cqw;
+  }
+
+  .label dd {
+    font-size: max(15px, 2.15cqw);
+  }
+
+  .address {
+    gap: 0 3.4cqw;
+    padding-right: 13cqw;
+  }
+
+  .barcode {
+    position: absolute;
+    top: 2.5cqw;
+    right: 2.7cqw;
+    display: block;
+    width: 9.6cqw;
+    height: 3.8cqw;
+  }
+
+  .result {
+    margin-top: 1.5cqw;
+    padding-top: 1.3cqw;
+  }
+
+  .stamp {
+    top: 9.4cqw;
+    right: -3cqw;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene > .miniMe,
+  .stamp {
+    animation: none;
+  }
+}

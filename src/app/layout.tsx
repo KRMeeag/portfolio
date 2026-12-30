@@ -4,13 +4,13 @@ import { ResumeViewer } from '@/components/resume/resume-viewer';
 import { Scrollbar } from '@/components/scrollbar/scrollbar';
 import { TabNap } from '@/components/tab-nap';
 import { site, ui } from '@/lib/content';
+import { getSiteUrl } from '@/lib/seo/site-url';
 import '@/styles/globals.css';
 import { bricolage } from './fonts';
 
 export const metadata: Metadata = {
-  title: site.name,
-  // The site isn't ready to be found yet: this goes away with the first real page.
-  robots: { index: false },
+  metadataBase: getSiteUrl(),
+  title: { default: site.name, template: `%s | ${site.name}` },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#content"
-          className="fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-ink px-5 py-3 font-bold text-cream focus:translate-y-0"
+          className="fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-ink px-5 py-3 font-bold text-cream not-focus:opacity-0 focus:translate-y-0"
         >
           {ui.skipToContent}
         </a>

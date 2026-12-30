@@ -1,0 +1,42 @@
+import type { ReactNode } from 'react';
+import { Header } from '@/components/header/header';
+import styles from './error-layout.module.css';
+
+type Props = {
+  name: string;
+  background: string;
+  heading: [string, string];
+  headerLink?: ReactNode;
+  text: ReactNode;
+  children: ReactNode;
+  scene: ReactNode;
+};
+
+/** The frame of every error page: what happened and what to do on one side, a picture on the other. */
+export function ErrorLayout({
+  name,
+  background,
+  heading,
+  headerLink,
+  text,
+  children,
+  scene,
+}: Props) {
+  return (
+    <div className={`${styles.page} ${background}`}>
+      <Header name={name} home="/" className={styles.header}>
+        {headerLink}
+      </Header>
+      <main id="content" className={styles.main}>
+        <h1 className={styles.heading}>
+          {heading.map((line) => (
+            <span key={line}>{line} </span>
+          ))}
+        </h1>
+        <p className={styles.text}>{text}</p>
+        {children}
+      </main>
+      {scene}
+    </div>
+  );
+}

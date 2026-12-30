@@ -32,7 +32,8 @@ test('a click beside the menu closes it', async ({ page }) => {
 test('the résumé opens over the page and offers the PDF', async ({ page }) => {
   const errors = watchErrors(page);
   await page.getByRole('button', { name: ui.menu.label }).click();
-  await page.getByRole('link', { name: ui.menu.resume }).click();
+  const menu = page.getByRole('navigation', { name: ui.menu.navigation });
+  await menu.getByRole('link', { name: ui.menu.resume }).click();
 
   const window = page.getByRole('dialog', { name: ui.resume.heading });
   await expect(window.getByRole('img', { name: resume.picture.alt })).toBeVisible();
