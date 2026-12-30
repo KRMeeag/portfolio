@@ -1,0 +1,48 @@
+.drawing,
+.picture {
+  --behind: var(--color-cream);
+
+  margin: 10px 0 6px;
+}
+
+.picture {
+  --shape: 1.3333;
+  --hint-place: 10px 10px auto auto;
+}
+
+@media (width >= 37.5rem) {
+  .picture {
+    --shape: 1.6;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .drawing {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .picture {
+    display: none;
+  }
+}
+
+/* Without JavaScript nothing can follow the reader, so every figure stays in the text. */
+@media (width >= 56.25rem) and (scripting: none) {
+  .drawing {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 10px 0 6px;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .picture {
+    display: block;
+  }
+}

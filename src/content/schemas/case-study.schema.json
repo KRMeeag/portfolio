@@ -83,7 +83,7 @@
         }
       ],
       "items": {
-        "$ref": "#/$defs/__schema19"
+        "$ref": "#/$defs/__schema24"
       },
       "minItems": 1,
       "description": "The first part opens the section"
@@ -102,7 +102,7 @@
         },
         "notes": {
           "description": "Short explanations, usually a why",
-          "$ref": "#/$defs/__schema17"
+          "$ref": "#/$defs/__schema22"
         }
       },
       "required": [
@@ -130,45 +130,24 @@
               "$ref": "#/$defs/__schema0"
             },
             "focus": {
-              "type": "object",
-              "properties": {
-                "x": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1,
-                  "description": "0 is the left edge, 1 is the right edge"
-                },
-                "y": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1,
-                  "description": "0 is the top, 1 is the bottom"
-                },
-                "zoom": {
-                  "type": "number",
-                  "minimum": 1,
-                  "maximum": 4,
-                  "description": "1 shows the whole picture"
-                }
-              },
-              "required": [
-                "x",
-                "y",
-                "zoom"
-              ],
-              "additionalProperties": false
-            },
-            "caption": {
               "$ref": "#/$defs/__schema6"
             },
+            "phoneFocus": {
+              "description": "A closer part, because a phone has less room",
+              "$ref": "#/$defs/__schema6"
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema10"
+            },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
             "type",
             "picture",
-            "focus"
+            "focus",
+            "phoneFocus"
           ],
           "additionalProperties": false
         },
@@ -176,19 +155,19 @@
           "type": "object",
           "properties": {
             "type": {
-              "$ref": "#/$defs/__schema9"
+              "$ref": "#/$defs/__schema13"
             },
             "columns": {
-              "$ref": "#/$defs/__schema10"
+              "$ref": "#/$defs/__schema14"
             },
             "rows": {
-              "$ref": "#/$defs/__schema11"
+              "$ref": "#/$defs/__schema15"
             },
             "caption": {
-              "$ref": "#/$defs/__schema6"
+              "$ref": "#/$defs/__schema10"
             },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
@@ -213,14 +192,18 @@
               "minItems": 2,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema13"
+                "$ref": "#/$defs/__schema17"
               }
             },
+            "bothWays": {
+              "description": "The arrows point both ways",
+              "$ref": "#/$defs/__schema18"
+            },
             "caption": {
-              "$ref": "#/$defs/__schema6"
+              "$ref": "#/$defs/__schema10"
             },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
@@ -241,14 +224,14 @@
               "minItems": 1,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema14"
+                "$ref": "#/$defs/__schema19"
               }
             },
             "caption": {
-              "$ref": "#/$defs/__schema6"
+              "$ref": "#/$defs/__schema10"
             },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
@@ -268,14 +251,14 @@
               "minItems": 1,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema15"
+                "$ref": "#/$defs/__schema20"
               }
             },
             "caption": {
-              "$ref": "#/$defs/__schema6"
+              "$ref": "#/$defs/__schema10"
             },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
@@ -298,7 +281,7 @@
               "minItems": 1,
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema16"
+                "$ref": "#/$defs/__schema21"
               },
               "description": "opensAt is in seconds"
             },
@@ -310,10 +293,10 @@
               }
             },
             "caption": {
-              "$ref": "#/$defs/__schema6"
+              "$ref": "#/$defs/__schema10"
             },
             "captionShowsKey": {
-              "$ref": "#/$defs/__schema7"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "required": [
@@ -327,34 +310,72 @@
       ]
     },
     "__schema6": {
-      "$ref": "#/$defs/__schema1"
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "zoom": {
+          "$ref": "#/$defs/__schema9"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "zoom"
+      ],
+      "additionalProperties": false
     },
     "__schema7": {
-      "description": "Explains the colour of the marked parts",
-      "$ref": "#/$defs/__schema8"
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0 is the left edge, 1 is the right edge"
     },
     "__schema8": {
-      "type": "boolean"
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0 is the top, 1 is the bottom"
     },
     "__schema9": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "1 shows the whole picture"
+    },
+    "__schema10": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema11": {
+      "description": "Explains the colour of the marked parts",
+      "$ref": "#/$defs/__schema12"
+    },
+    "__schema12": {
+      "type": "boolean"
+    },
+    "__schema13": {
       "type": "string",
       "const": "table"
     },
-    "__schema10": {
+    "__schema14": {
       "minItems": 2,
       "type": "array",
       "items": {
         "$ref": "#/$defs/__schema1"
       }
     },
-    "__schema11": {
+    "__schema15": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema12"
+        "$ref": "#/$defs/__schema16"
       }
     },
-    "__schema12": {
+    "__schema16": {
       "type": "array",
       "items": {
         "anyOf": [
@@ -389,7 +410,7 @@
         ]
       }
     },
-    "__schema13": {
+    "__schema17": {
       "type": "object",
       "properties": {
         "name": {
@@ -423,7 +444,10 @@
       ],
       "additionalProperties": false
     },
-    "__schema14": {
+    "__schema18": {
+      "type": "boolean"
+    },
+    "__schema19": {
       "type": "object",
       "properties": {
         "part": {
@@ -442,7 +466,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema15": {
+    "__schema20": {
       "type": "object",
       "properties": {
         "label": {
@@ -458,7 +482,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema16": {
+    "__schema21": {
       "type": "object",
       "properties": {
         "label": {
@@ -476,13 +500,13 @@
       ],
       "additionalProperties": false
     },
-    "__schema17": {
+    "__schema22": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema18"
+        "$ref": "#/$defs/__schema23"
       }
     },
-    "__schema18": {
+    "__schema23": {
       "type": "object",
       "properties": {
         "heading": {
@@ -499,7 +523,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema19": {
+    "__schema24": {
       "type": "object",
       "properties": {
         "heading": {
@@ -514,7 +538,7 @@
         "notes": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/__schema18"
+            "$ref": "#/$defs/__schema23"
           }
         }
       },

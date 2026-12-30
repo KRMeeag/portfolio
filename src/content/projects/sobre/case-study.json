@@ -19,6 +19,11 @@
             "x": 0.5,
             "y": 0.5,
             "zoom": 1
+          },
+          "phoneFocus": {
+            "x": 0.815,
+            "y": 0.775,
+            "zoom": 2.7
           }
         }
       }
@@ -110,7 +115,8 @@
             }
           ],
           "caption": "The part I built",
-          "captionShowsKey": true
+          "captionShowsKey": true,
+          "bothWays": true
         },
         "notes": [
           {
@@ -141,6 +147,11 @@
             "x": 0.87,
             "y": 0.17,
             "zoom": 2.3
+          },
+          "phoneFocus": {
+            "x": 0.808,
+            "y": 0.234,
+            "zoom": 2.6
           }
         },
         "notes": [
@@ -164,6 +175,11 @@
             "x": 0.16,
             "y": 0.45,
             "zoom": 1.75
+          },
+          "phoneFocus": {
+            "x": 0.172,
+            "y": 0.33,
+            "zoom": 2.9
           }
         }
       }
@@ -234,6 +250,11 @@
             "x": 0.5,
             "y": 0.5,
             "zoom": 1
+          },
+          "phoneFocus": {
+            "x": 0.3,
+            "y": 0.4,
+            "zoom": 1.9
           }
         }
       }

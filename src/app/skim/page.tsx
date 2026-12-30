@@ -9,17 +9,22 @@ import { Section } from '@/features/skim/section';
 import { SkillList } from '@/features/skim/skill-list';
 import { SkimHeader } from '@/features/skim/skim-header';
 import { awards, career, getProjects, resume, skim } from '@/lib/content';
+import { routes } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { getProfile } from '@/lib/seo/profile';
 
-export const metadata: Metadata = pageMetadata({ ...skim.seo, path: '/skim' });
+export const metadata: Metadata = pageMetadata({
+  ...skim.seo,
+  type: 'profile',
+  path: routes.skim,
+});
 
 export default async function Page() {
   const projects = await getProjects();
 
   return (
     <>
-      <JsonLd data={getProfile('/skim')} />
+      <JsonLd data={getProfile(routes.skim)} />
       <SkimHeader />
       <main
         id="content"

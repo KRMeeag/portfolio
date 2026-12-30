@@ -1,0 +1,126 @@
+.diagram {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 18px 18px 20px;
+  border: 2px solid currentcolor;
+  border-radius: 18px;
+}
+
+.step:has(ul) {
+  flex-grow: 1.4;
+}
+
+.step b {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.step ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.step li {
+  padding: 3px 10px;
+  border: 1.5px solid currentcolor;
+  border-radius: 999px;
+}
+
+.step li[data-mine='true'] {
+  border-color: var(--color);
+  background: var(--color);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.arrow {
+  flex: none;
+  width: 44px;
+  height: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@container (width >= 640px) {
+  .step {
+    padding: 24px 20px 26px;
+    border-radius: 22px;
+    font-size: 1.125rem;
+  }
+
+  .step b {
+    font-size: 1.625rem;
+  }
+
+  .step ul {
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+}
+
+@container (470px < width <= 560px) {
+  .diagram {
+    gap: 6px;
+  }
+
+  .step {
+    padding: 18px 13px 20px;
+  }
+
+  .step b {
+    font-size: 1.3125rem;
+  }
+
+  .step li {
+    padding: 2px 9px;
+  }
+
+  .arrow {
+    width: 26px;
+  }
+}
+
+@container (width <= 470px) {
+  .diagram {
+    flex-direction: column;
+    gap: 4px;
+    align-items: stretch;
+  }
+
+  .step {
+    flex: none;
+    padding: 14px 16px 15px;
+    border-radius: 16px;
+    font-size: 1rem;
+  }
+
+  .step b {
+    font-size: 1.25rem;
+  }
+
+  .step ul {
+    margin-top: 10px;
+  }
+
+  .arrow {
+    align-self: center;
+    width: 34px;
+    height: 34px;
+    rotate: 90deg;
+  }
+}

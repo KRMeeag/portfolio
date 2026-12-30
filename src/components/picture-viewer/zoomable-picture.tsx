@@ -1,8 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { Icon } from '@/components/icon/icon';
+import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
 import { fit, overThumbnail, type Box } from './geometry';
 import styles from './zoomable-picture.module.css';
@@ -12,8 +20,10 @@ type Props = {
   alt: string;
   background: string;
   /** Draws a thin edge, for a picture as light as the page. */
-  edge: boolean;
+  edge?: boolean;
   sizes: string;
+  /** The part to show, when the frame is smaller than the picture. */
+  focus?: Focus;
   labels: { open: string; close: string };
   className?: string;
 };
@@ -35,6 +45,7 @@ export function ZoomablePicture({
   background,
   edge,
   sizes,
+  focus,
   labels,
   className = '',
 }: Props) {
@@ -93,8 +104,17 @@ export function ZoomablePicture({
         type="button"
         aria-haspopup="dialog"
         className={`${styles.thumbnail} ${className}`}
-        style={{ background, aspectRatio: `${picture.width} / ${picture.height}` }}
+        style={
+          {
+            background,
+            '--ratio': picture.width / picture.height,
+            '--x': focus?.x,
+            '--y': focus?.y,
+            '--zoom': focus?.zoom,
+          } as CSSProperties
+        }
         data-edge={edge}
+        data-framed={Boolean(focus)}
         data-open={Boolean(size)}
         onClick={open}
       >

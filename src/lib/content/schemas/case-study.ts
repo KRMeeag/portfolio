@@ -44,6 +44,7 @@ const diagram = z.strictObject({
       }),
     )
     .min(2),
+  bothWays: z.boolean().optional().describe('The arrows point both ways'),
   ...caption,
 });
 
@@ -75,6 +76,7 @@ const shownPicture = z.strictObject({
   type: z.literal('picture'),
   picture: pictureName,
   focus,
+  phoneFocus: focus.describe('A closer part, because a phone has less room'),
   ...caption,
 });
 
@@ -86,6 +88,8 @@ export const evidence = z.discriminatedUnion('type', [
   facts,
   clock,
 ]);
+
+export type Evidence = z.output<typeof evidence>;
 
 const paragraphs = z.array(text);
 const note = z.strictObject({ heading: text, text: paragraphs.min(1) });

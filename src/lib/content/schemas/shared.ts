@@ -39,6 +39,8 @@ export const focus = z.strictObject({
   zoom: z.number().min(1).max(4).describe('1 shows the whole picture'),
 });
 
+export type Focus = z.output<typeof focus>;
+
 /** Stops text that is too close to its background to read. */
 export const readableOn =
   <Key extends string>(inks: Key[], background: string) =>

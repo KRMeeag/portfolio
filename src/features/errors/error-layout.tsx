@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Header } from '@/components/header/header';
+import { routes } from '@/lib/routes';
 import styles from './error-layout.module.css';
 
 type Props = {
@@ -24,7 +25,7 @@ export function ErrorLayout({
 }: Props) {
   return (
     <div className={`${styles.page} ${background}`}>
-      <Header name={name} home="/" className={styles.header}>
+      <Header name={name} home={routes.start} className={styles.header}>
         {headerLink}
       </Header>
       <main id="content" className={styles.main}>

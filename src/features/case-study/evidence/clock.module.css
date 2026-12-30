@@ -1,0 +1,60 @@
+.clock {
+  display: grid;
+  gap: 22px;
+}
+
+.clock b {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.track {
+  position: relative;
+  height: 26px;
+  margin: 0 13px;
+}
+
+.track::before {
+  position: absolute;
+  inset: 12px 0 auto;
+  height: 2px;
+  background: currentcolor;
+  opacity: 0.55;
+  content: '';
+}
+
+.track i {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border: 3px solid currentcolor;
+  border-radius: 50%;
+  background: var(--behind);
+}
+
+.track i[data-together] {
+  border-radius: 8px;
+  background: var(--color);
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (width <= 470px) {
+  .clock {
+    gap: 16px;
+  }
+
+  .clock b {
+    margin-bottom: 8px;
+    font-size: 1.0625rem;
+  }
+}
