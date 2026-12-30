@@ -1,0 +1,52 @@
+import type { Metadata } from 'next';
+import { InlineScript } from '@/components/inline-script';
+import { JsonLd } from '@/components/json-ld';
+import { Hero } from '@/features/hero/hero';
+import { HeroHeader } from '@/features/hero/hero-header';
+import { returningVisitScript } from '@/features/loader/returning-visit-script';
+import { explore, hero, loader, resume, site, ui } from '@/lib/content';
+import { getModelBytes } from '@/lib/model-sizes';
+import { getPicture } from '@/lib/pictures';
+import { routes } from '@/lib/routes';
+import { pageMetadata } from '@/lib/seo/page-metadata';
+import { getProfile } from '@/lib/seo/profile';
+
+export const metadata: Metadata = pageMetadata({
+  ...explore.seo,
+  type: 'profile',
+  path: routes.explore,
+});
+
+const { city, region, country } = site.location;
+const { picture, links, ...words } = hero;
+const bytes = getModelBytes(hero.traits[0]!);
+
+export default function Page() {
+  return (
+    <>
+      <InlineScript code={returningVisitScript} />
+      <JsonLd data={getProfile(routes.explore)} />
+      <main id="content">
+        <Hero
+          words={words}
+          picture={getPicture(picture)}
+          // Until Explore has these sections, Skim shows them.
+          links={{
+            contact: { label: links.contact, href: `${routes.skim}#contact` },
+            work: { label: links.work, href: `${routes.skim}#projects` },
+            resume: { label: ui.resume.label, href: resume.pdf },
+          }}
+          loader={{
+            words: loader,
+            picture: getPicture(loader.picture),
+            sender: { name: site.name, place: `${city}, ${region}, ${country}` },
+            megabytes: bytes / 1_000_000,
+          }}
+          bytes={bytes}
+        >
+          <HeroHeader />
+        </Hero>
+      </main>
+    </>
+  );
+}

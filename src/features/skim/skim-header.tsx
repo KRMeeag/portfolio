@@ -1,7 +1,11 @@
 import { Header } from '@/components/header/header';
-import { SiteMenu } from '@/components/menu/site-menu';
 import { ResumeLink } from '@/components/resume/resume-link';
+import { SiteControls } from '@/components/site-controls';
+import { Tip } from '@/components/tip/tip';
+import { getTip } from '@/components/tip/tip-content';
 import { resume, site, ui } from '@/lib/content';
+
+const TIP_DELAY = 1400;
 
 export function SkimHeader() {
   return (
@@ -16,7 +20,9 @@ export function SkimHeader() {
       >
         {ui.resume.label}
       </ResumeLink>
-      <SiteMenu mode="skim" />
+      <SiteControls mode="skim">
+        <Tip {...getTip('skim')} delay={TIP_DELAY} />
+      </SiteControls>
     </Header>
   );
 }

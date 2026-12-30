@@ -1,6 +1,8 @@
 /** Every address on the site, in one place. */
 export const routes = {
-  start: '/',
+  explore: '/',
   skim: '/skim',
   caseStudy: (slug: string) => `/work/${slug}`,
+  /** Says which country the visitor is in. */
+  country: '/api/country',
 };

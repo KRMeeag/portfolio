@@ -4,7 +4,14 @@ import { careerSchema } from './career';
 import { caseStudySchema } from './case-study';
 import { contactSchema } from './contact';
 import { heroSchema } from './hero';
-import { caseStudiesSchema, errorsSchema, loaderSchema, skimSchema, uiSchema } from './labels';
+import {
+  caseStudiesSchema,
+  errorsSchema,
+  exploreSchema,
+  loaderSchema,
+  skimSchema,
+  uiSchema,
+} from './labels';
 import { projectDetailsSchema } from './project-details';
 import { projectsSchema } from './projects';
 import { resumeSchema } from './resume';
@@ -20,6 +27,7 @@ export const schemas = {
   'case-study': caseStudySchema,
   contact: contactSchema,
   errors: errorsSchema,
+  explore: exploreSchema,
   hero: heroSchema,
   loader: loaderSchema,
   'project-details': projectDetailsSchema,

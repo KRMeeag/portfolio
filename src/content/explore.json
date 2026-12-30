@@ -1,0 +1,7 @@
+{
+  "$schema": "schemas/explore.schema.json",
+  "seo": {
+    "title": "Software engineer, maker, tinkerer",
+    "description": "The full portfolio of Kenth Magbanua: a full-stack software engineer heading toward DevOps and cloud, who also makes things and tinkers with IoT."
+  }
+}

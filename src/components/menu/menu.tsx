@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { ResumeLink } from '@/components/resume/resume-link';
 import { useDisclosure } from '@/lib/use-disclosure';
@@ -17,10 +18,12 @@ type Props = {
   labels: { button: string; navigation: string; resume: string };
   sections: Section[];
   resume: string;
+  /** The other version of the site. */
+  other: { label: string; href: string };
 };
 
 /** Every part of the page, from one button. */
-export function Menu({ labels, sections, resume }: Props) {
+export function Menu({ labels, sections, resume, other }: Props) {
   const { open, toggle, close, closeToButton, button, list, around } = useDisclosure();
   const [current, setCurrent] = useState<string>();
 
@@ -75,6 +78,9 @@ export function Menu({ labels, sections, resume }: Props) {
           <ResumeLink pdf={resume} beforeOpen={closeToButton}>
             {labels.resume}
           </ResumeLink>
+          <Link href={other.href} onClick={close}>
+            {other.label}
+          </Link>
         </div>
       </nav>
     </div>

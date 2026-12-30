@@ -4,6 +4,7 @@
   "hurry": "In a hurry?",
   "slow": "Slow connection?",
   "skim": "Look at my simplified portfolio",
+  "picture": "/images/mini-me/sweater.webp",
   "label": {
     "from": "From",
     "to": "To",
@@ -20,5 +21,6 @@
     "stamp": "Return to sender",
     "retry": "Try again"
   },
+  "amount": "{percent}% · {received} of {total} MB",
   "progress": "Loading the 3D figure"
 }

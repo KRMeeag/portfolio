@@ -38,7 +38,7 @@ src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
   content/       every word, link, colour choice and list, as JSON. The owner edits this
   features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study, errors
-  components/    shared parts: icon, logo, button, header, menu, picture and résumé viewers, footer, scrollbar
+  components/    shared parts: icon, logo, button, header, menu, switch, tip, picture and résumé viewers, footer, scrollbar
   three/         everything 3D. Loaded with a dynamic import only
     models/      finished models: the mini-me, one file per outfit, one file per prop
     figure/      the mini-me: skeleton, clothes, and one file per behaviour (blink, wave, press)
@@ -92,10 +92,20 @@ tests/           unit tests for content, browser tests for the main paths
 - The mini-me pops in wherever it appears. Use only poses that already exist.
 - Sound: off until the visitor turns it on, and remembered. Skim is silent except for the mode switch. The loader and the error pages are silent. Only our own sounds.
 
+## Loading screen and hero
+
+- The parcel only covers the first visit. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- The numbers on the label are real: they count the bytes of the first trait's models. The other outfits load after the mini-me has arrived.
+- There is always a way out: "Look at my simplified portfolio" works from the first moment, and a failed download offers it next to "Try again".
+- A browser without 3D gets a picture of the mini-me. A browser without JavaScript gets the words right away.
+- The bar under the lines is the clock: when it is full, the next line comes. It stops for the pause button and for any open window. With reduced motion it only runs when the visitor presses play.
+- The menu only lists sections that exist. Until Explore has its own projects and contact details, the hero's links go to Skim.
+
 ## Error pages
 
 - `not-found`: "Wrong address." The label shows the address the visitor typed, shortened if long.
 - `error` and `global-error`: "Be right back." One design for both: a closed parcel with BACK SOON tape, drawn inline. The words and the picture never say that the site is faulty. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
+- `not-found` offers both versions: the start, and Skim.
 - None of them uses live 3D or needs a download to make sense: they must work when that is what failed.
 
 ## SEO
@@ -113,18 +123,19 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 1. `lint`, `typecheck`, `test` and `build` pass.
 2. Look at the page at 390, 768 and 1440 wide, and compare it with the design.
 3. Check keyboard use, reduced motion, and that Skim still loads no 3D code.
-4. Search the diff for hardcoded text and for anything under "Never commit".
-5. Tick the part below in the same pull request.
+4. Browser tests run without 3D, because drawing it without a graphics card is slow. A test that needs it turns it on, as `loader.spec.ts` does.
+5. Search the diff for hardcoded text and for anything under "Never commit".
+6. Tick the part below in the same pull request.
 
 ## Plan
 
 - [x] 1. Setup: Next.js, linting, tests, commit message check, GitHub Actions, README
 - [x] 2. Content: all JSON files, schemas and tests
 - [x] 3. Shared parts: tokens, font, icons, name, tab icon, header, menu, résumé viewer, footer, scrollbar
-- [x] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
+- [x] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here
 - [x] 5. Case studies, and the button in Skim that opens them
 - [x] 6. 3D base: mini-me, outfits and props as separate files, and a preview at `/dev`
-- [ ] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
+- [x] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [ ] 8. Explore, part 1: About me, Pick a box, show and tell
 - [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [ ] 10. Sound, and the animation between Skim and Explore

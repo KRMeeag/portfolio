@@ -12,6 +12,8 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${port}`,
     trace: 'on-first-retry',
     actionTimeout: 5_000,
+    // Drawing 3D without a graphics card is slow. The tests that need it turn it on.
+    launchOptions: { args: ['--disable-3d-apis'] },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

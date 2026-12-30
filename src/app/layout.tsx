@@ -15,7 +15,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={bricolage.variable} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={bricolage.variable}
+      data-scroll-behavior="smooth"
+      // Explore marks returning visitors here before React starts.
+      suppressHydrationWarning
+    >
       <body>
         <a
           href="#content"

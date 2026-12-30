@@ -23,10 +23,13 @@ test('a very long address stays inside its label', async ({ page }) => {
   expect(extra).toBe(0);
 });
 
-test('the visitor can go back to the start', async ({ page }) => {
+test('the visitor can go back to the start, or to Skim', async ({ page }) => {
   await page.goto('/no-such-page');
-  await page.getByRole('link', { name: words.home }).click();
+  await expect(page.getByRole('link', { name: words.home })).toHaveAttribute('href', '/');
 
+  await page.getByRole('link', { name: words.skim }).click();
+
+  await expect(page).toHaveURL(/\/skim$/);
   await expect(page.getByRole('heading', { level: 1, name: site.name })).toBeVisible();
 });
 

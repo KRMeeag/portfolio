@@ -114,8 +114,14 @@
     ],
     "laptop": { "timer": "Time left", "status": "git push, then sleep" }
   },
+  "controls": {
+    "show": "Show: {label}",
+    "pause": "Pause the intro",
+    "play": "Play the intro"
+  },
   "links": {
     "contact": "Get my contact details",
     "work": "See the work"
-  }
+  },
+  "picture": "/images/mini-me/jacket.webp"
 }

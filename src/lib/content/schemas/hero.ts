@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { eyewear, outfits, props } from '../options';
-import { contentFile, hexColor, readableOn, text } from './shared';
+import { contentFile, hexColor, picturePath, readableOn, text } from './shared';
 
 const trait = z.strictObject({
   line: text.describe('The sentence on the page'),
@@ -35,5 +35,11 @@ export const heroSchema = contentFile({
   heading: text.describe('The whole introduction in one sentence, for search and screen readers'),
   traits: z.array(trait).min(1),
   screens: screens.describe('Words on the screens of the toys around the mini-me'),
+  controls: z.strictObject({
+    show: text.includes('{label}').describe('Read out for the buttons that jump to a line'),
+    pause: text,
+    play: text,
+  }),
   links: z.strictObject({ contact: text, work: text }),
+  picture: picturePath.describe('The mini-me, for browsers that can’t draw 3D'),
 });
