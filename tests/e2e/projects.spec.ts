@@ -54,6 +54,19 @@ test('the buttons turn the shelf, all the way round', async ({ page }) => {
   await expect(inFront(page)).toHaveText(sobre.title);
 });
 
+test('a button that the mini-me stands in front of still works', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'On a phone the mini-me has its own place');
+  await page.setViewportSize({ width: 940, height: 900 });
+  await page.goto('/#work');
+  const button = section(page).getByRole('button', { name: shelf.previous });
+  await expect(button).toBeInViewport();
+  const { x, y, width, height } = (await button.boundingBox())!;
+
+  await page.mouse.click(x + width / 2, y + height / 2);
+
+  await expect(inFront(page)).toHaveText(projects.upcoming.title);
+});
+
 test('the menu puts a project in front, each time it is asked', async ({ page }) => {
   await page.goto('/');
   const choose = async () => {

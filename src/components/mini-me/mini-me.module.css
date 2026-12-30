@@ -5,6 +5,6 @@
   height: 100%;
 }
 
-.canvas[data-pointed-at='true'] {
+.miniMe[data-pointed-at='true'] {
   cursor: pointer;
 }

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState, type MouseEvent } from 'react';
+import { controlBehind } from '@/lib/control-behind';
 import { isCovered } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
 import { useStageView } from '@/lib/use-stage-view';
@@ -68,18 +69,29 @@ export function MiniMe(props: Props) {
     return () => window.removeEventListener('pointermove', follow);
   }, [canvas, view, status, follows]);
 
-  const point = (event: MouseEvent) =>
-    setIsPointedAt(view.current?.isOnFigure(...viewPoint(event.currentTarget, event)) ?? false);
+  const point = (event: MouseEvent) => {
+    const { currentTarget } = event;
+    const isOnFigure = view.current?.isOnFigure(...viewPoint(currentTarget, event));
+    setIsPointedAt(Boolean(isOnFigure || controlBehind(currentTarget, event)));
+  };
+  /** A button that the mini-me stands in front of still works. */
+  const press = (event: MouseEvent) => {
+    const { currentTarget } = event;
+    const control = controlBehind(currentTarget, event);
+    if (control) control.click();
+    else view.current?.press(...viewPoint(currentTarget, event));
+  };
 
   return (
-    <div role="img" aria-label={label} className="absolute inset-0">
-      <canvas
-        ref={canvas}
-        className={styles.canvas}
-        data-pointed-at={isPointedAt}
-        onPointerMove={point}
-        onClick={(event) => view.current?.press(...viewPoint(event.currentTarget, event))}
-      />
+    <div
+      role="img"
+      aria-label={label}
+      className={`absolute inset-0 ${styles.miniMe}`}
+      data-pointed-at={isPointedAt}
+      onPointerMove={point}
+      onClick={press}
+    >
+      <canvas ref={canvas} className={styles.canvas} />
       {status === 'flat' && (
         <Image {...picture} alt="" sizes={sizes} className={`absolute ${pictureClassName}`} />
       )}
