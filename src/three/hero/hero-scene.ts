@@ -108,6 +108,9 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     contact.position.set(head.x, ground + 0.004, 0.05);
   };
 
+  /** Where the props lean: to the pointer, or slowly around. With `still`, to where the pointer was. */
+  let leaning = { x: 0, y: 0 };
+
   const update = (dt: number) => {
     studio.update(dt);
     figure.update(dt, camera);
@@ -116,12 +119,14 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     contact.scale.setScalar(layout.figureScale * (1 - Math.min(0.45, lift * 0.7)));
     contact.material.opacity = CONTACT.opacity * (1 - Math.min(0.6, lift * 0.9));
     contact.material.color.copy(studio.paper.color);
+    if (pointer) leaning = pointer;
+    else if (!still) leaning = { x: Math.sin(now * 0.3) * 0.3, y: Math.cos(now * 0.21) * 0.2 };
     props.update(now, {
       camera,
       layout,
       still,
       bubble: figure.bubble.size,
-      pointer: pointer ?? { x: Math.sin(now * 0.3) * 0.3, y: Math.cos(now * 0.21) * 0.2 },
+      pointer: leaning,
     });
   };
 
