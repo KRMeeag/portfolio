@@ -95,6 +95,19 @@
   color: var(--page-paper);
 }
 
+/* The smallest phones: "TypeScript" has to fit in half the width. */
+@media (width < 22.5rem) {
+  .skills {
+    gap: 8px;
+  }
+
+  .skill {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 0.9375rem;
+  }
+}
+
 @media (width >= 56.25rem) {
   .section {
     padding: 112px 48px;
@@ -103,8 +116,9 @@
   .grid {
     grid-template-areas: 'head art' 'tabs art' 'panels art';
     grid-template-rows: auto auto 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    column-gap: 56px;
+    /* The words and the coin share the width, so neither squeezes the other. */
+    grid-template-columns: minmax(0, 13fr) minmax(0, 10fr);
+    column-gap: clamp(24px, 4vw, 56px);
   }
 
   .art {

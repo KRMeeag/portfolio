@@ -113,8 +113,9 @@
   .grid {
     grid-template-areas: 'head art' 'list art';
     grid-template-rows: auto 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
-    column-gap: 64px;
+    /* The words and the tower share the width, so neither squeezes the other. */
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 4.5vw, 64px);
     padding: 104px 48px 120px;
   }
 
