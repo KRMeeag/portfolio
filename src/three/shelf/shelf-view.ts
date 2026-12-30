@@ -2,12 +2,13 @@ import type { PerspectiveCamera } from 'three';
 import { Group, Scene } from 'three';
 import { playSound } from '@/lib/sound/sound';
 import { loadDisplayFont } from '../lib/fonts';
-import { approach, clamp, easeOutBack, popIn, progress, smooth, TAU } from '../lib/math';
+import { approach, clamp, popIn, progress, smooth, TAU } from '../lib/math';
 import { pick } from '../lib/pick';
 import { createFloorShadow, createLights } from '../lib/studio';
 import { createCamera, HALF_VIEW } from '../lib/view';
 import type { Stage, View } from '../stage/stage';
 import { loadBuildingSite } from './building-site';
+import { lidAngle, objectPose, RISES_AT } from './opening';
 import { loadQuestionMarks } from './question-marks';
 import { createRing } from './ring';
 import { loadShelfBox, type BoxLook, type ShelfBox } from './shelf-box';
@@ -27,14 +28,12 @@ const LOOK_AT = [0, 0.56, -0.9] as const;
 const OPENS_AFTER = 0.75;
 const OPENING = 1.15;
 const CLOSING = 0.55;
-const LID_ANGLE = -1.92;
 const ENTRANCE_GAP = 0.13;
-/** Where the object waits in the box, and where it floats above it. */
-const OBJECT = { inside: -0.32, above: 0.93, from: 0.3 };
 /** How far a box is open when its lid is heard. */
 const LID_SOUNDS_AT = 0.05;
 
 type Item = ShelfBox & {
+  object: BoxLook['object'];
   phase: number;
   open: number;
   hover: number;
@@ -59,7 +58,7 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
   const items = await Promise.all(
     boxes.map(async (look, place): Promise<Item> => {
       const box = await loadShelfBox(look);
-      const item: Item = { ...box, phase: place * 1.7, open: 0, hover: 0 };
+      const item: Item = { ...box, object: look.object, phase: place * 1.7, open: 0, hover: 0 };
       if (look.object) return item;
       const [marks, site] = await Promise.all([loadQuestionMarks(), loadBuildingSite()]);
       item.content.add(marks.group);
@@ -89,27 +88,20 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
       item.open = clamp(item.open + (isWanted ? dt / OPENING : -dt / CLOSING), 0, 1);
       const passes = (share: number) => hasTurned && before < share && item.open >= share;
       if (passes(LID_SOUNDS_AT)) playSound('lid');
-      if (passes(OBJECT.from)) playSound('out', { special: Boolean(item.extras) });
+      if (passes(RISES_AT)) playSound('out', { special: Boolean(item.extras) });
     }
-    const swing = clamp(easeOutBack(progress(item.open, 0, 0.42)), 0, 1.08);
-    if (item.lid) item.lid.rotation.x = LID_ANGLE * swing;
+    if (item.lid) item.lid.rotation.x = lidAngle(item.open);
   };
 
-  /** The object leaves the box, grows and turns to the visitor. */
-  const raise = ({ content, open: share, phase }: Item) => {
-    const rise = easeOutBack(progress(share, OBJECT.from, 1));
-    const out = smooth(progress(rise, 0.38, 0.95));
-    const past = Math.max(0, rise - 1);
-    const bob = still ? 0 : Math.sin(now * 1.6 + phase) * 0.045 * rise;
-    const turn = still ? 0 : Math.sin(now * 0.7 + phase) * 0.45 * rise * out;
-    content.visible = share > OBJECT.from;
-    content.position.set(
-      0,
-      OBJECT.inside + (OBJECT.above - OBJECT.inside) * (Math.min(rise, 1) + past * 0.4) + bob,
-      0.02,
-    );
-    content.scale.setScalar(0.2 + 0.58 * out + 0.28 * past);
-    content.rotation.set(0, turn + 0.38 * rise, 0);
+  const raise = ({ content, object, open: share, phase }: Item) => {
+    const sway = still
+      ? { lift: 0, turn: 0 }
+      : { lift: Math.sin(now * 1.6 + phase), turn: Math.sin(now * 0.7 + phase) };
+    const { y, z, scale, turn } = objectPose(share, sway, object);
+    content.visible = share > RISES_AT;
+    content.position.set(0, y, z);
+    content.scale.setScalar(scale);
+    content.rotation.set(0, turn, 0);
   };
 
   const update = (dt: number) => {
