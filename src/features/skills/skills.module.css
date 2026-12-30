@@ -103,8 +103,9 @@
   .grid {
     grid-template-areas: 'head art' 'tabs art' 'panels art';
     grid-template-rows: auto auto 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    column-gap: 56px;
+    /* The words and the coin share the width, so neither squeezes the other. */
+    grid-template-columns: minmax(0, 13fr) minmax(0, 10fr);
+    column-gap: clamp(24px, 4vw, 56px);
   }
 
   .art {
