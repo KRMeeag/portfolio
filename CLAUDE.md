@@ -1,0 +1,116 @@
+# Portfolio: rules and plan
+
+This file is the source of truth for how this project is built. Read it before any work. If a request conflicts with it, ask, then update this file in the same pull request.
+
+If `CLAUDE.local.md` exists, read it too. It holds private rules, it is git-ignored, and nothing from it may appear in this repository, in commits, or in pull requests.
+
+## What this is
+
+A portfolio for a software engineer who also likes making things and IoT. It is playful, but a recruiter who skims must find the qualifications fast.
+
+- **Explore** (`/`): the full experience with the parcel loader, the 3D mini-me and all sections.
+- **Skim** (`/skim`): short and quiet. No 3D code may load here.
+- **Case studies** (`/work/<slug>`): always six sections, in this order: Context, Ownership, Approach, Execution, Challenges, Outcomes.
+- The approved design is version 8 on the owner's design canvas. The app must match it. Do not redesign while building.
+
+## Git and pull requests
+
+- **Conventional Commits, always**: `type(scope): summary`, in the imperative, lower case, no full stop, 72 characters or fewer.
+  - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+  - Scopes: `content`, `hero`, `loader`, `skim`, `projects`, `skills`, `career`, `awards`, `contact`, `three`, `sound`, `seo`, `ui`, `errors`, `deps`.
+  - Examples: `feat(hero): cycle traits from hero.json`, `fix(loader): keep the tear strip inside small screens`.
+- **Atomic**: one commit does one thing, and lint, types and build pass at every commit. Never mix a refactor with a behaviour change.
+- **Author**: every commit is authored and committed by the owner, `KRMeeag <98804574+KRMeeag@users.noreply.github.com>`. Set this in the repository's own git config and check it with `git log --format='%an <%ae> | %cn <%ce>'` before pushing.
+- **No attribution of any kind**: no co-author lines, no session links and no "Generated with" lines, in commits or in pull requests.
+- **One pull request per part of the plan**, from a branch such as `feat/skim`. The title follows Conventional Commits too. Never push to `main`.
+- The owner reviews and merges. Merge in order with "Create a merge commit", never "Squash", so the atomic commits stay in the history. "Rebase and merge" can cause conflicts in the pull requests that build on this one.
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript 6.0 (`eslint-config-next` does not support 7 yet), Tailwind CSS 4, three.js (plain, no React Three Fiber), motion, zod, Vitest, Playwright, GitHub Actions, Vercel.
+
+The Next.js docs for the installed version ship in `node_modules/next/dist/docs`. Read the matching page there before using an API: it is newer than memory.
+
+## Structure
+
+```
+src/
+  app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
+  content/       every word, link, colour choice and list, as JSON. The owner edits this
+  features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study
+  components/    shared parts: button, header, menu, dialog, picture viewer, shipping label, speech bubble
+  three/         scene code: figure, outfits, one file per prop, stage. Loaded with a dynamic import only
+  lib/           content loading and validation, seo, sound, hooks
+  styles/        design tokens
+public/          pictures, 3D models, résumé PDF
+tests/           unit tests for content, browser tests for the main paths
+```
+
+## Content rules
+
+- **Nothing is hardcoded.** Text, links, dates, lists, colours and picture names live in `src/content/*.json`. Components receive them as props. If a word on the page is not in a JSON file, that is a bug.
+- One fact lives in one place. Skim, Explore, case studies, metadata and structured data all read the same files.
+- Every file has a zod schema. A mistake must stop the build and name the file and the entry. JSON Schema files are generated from zod, so editors suggest valid values.
+- Files: `site`, `hero`, `about`, `projects/<slug>`, `skills`, `career`, `awards`, `contact`, `ui`, `errors`.
+- Schemas and zod stay on the server. Pass only the needed fields to client components.
+- Tuning numbers for 3D and animation are named constants next to the code that uses them.
+
+## Code rules
+
+- Server Components by default. `'use client'` goes on the smallest part that needs it.
+- Reuse before writing: look in `components/` first. If something appears twice, extract it.
+- One component per file, named exports, no `any`, no unused code, no commented-out code. Comments say why, not what.
+- Every page is static. Anything that depends on the visitor goes in a small route handler that the page calls later.
+- Pictures use `next/image` with real sizes, fonts use `next/font`. Below-the-fold and 3D code loads late.
+- Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`.
+- Add a dependency only when it saves real work, and say why in the pull request.
+
+## Design rules
+
+- Headings: Bricolage Grotesque, width 78 to 80, weight 800, `opsz` 48, letter spacing `0.004em`. Never negative spacing.
+- The name in the header is the soft serif lettering with the hair-and-glasses icon, in one colour that follows the page.
+- The tab icon is mint, brown and cream. Never yellow and black, never orange and black.
+- No small label above headings, no unicode characters as icons, no bar down one side of a box, no cards inside cards.
+- Touch targets are at least 44px, text contrast at least 4.5:1, focus is always visible, everything works with a keyboard.
+- Respect reduced motion: every animation has a still version.
+- Copy: simple, clear English for non-native readers. Say what, then why. No em dashes. Every section makes sense on its own.
+- The mini-me pops in wherever it appears. Use only poses that already exist.
+- Sound: off until the visitor turns it on, and remembered. Skim is silent except for the mode switch. The loader and the error pages are silent. Only our own sounds.
+
+## Error pages
+
+- `not-found`: "Wrong address." The label shows the address the visitor typed, shortened if long.
+- `error` and `global-error`: "It did say fragile." One design for both: a box wrapped in FRAGILE tape, drawn inline. `error` offers "Try again" (it calls `retry`) and "Back to the start". `global-error` offers "Reload the page" and the résumé, and brings its own styles.
+- None of them uses live 3D or needs a download to make sense: they must work when that is what failed.
+
+## SEO
+
+- Each page has its own title, description, canonical address and link preview, all from JSON.
+- `ProfilePage` structured data on `/`, plus a sitemap and robots file. Escape `<` in structured data.
+- All text is in the first HTML. Headings are in order, pictures have useful alt text, and unknown addresses return a real 404.
+
+## Never commit
+
+Phone numbers, home addresses, original documents, photos of other people, screenshots that show real figures or names, keys or `.env` files, sounds or art we did not make.
+
+## Before each pull request
+
+1. `lint`, `typecheck`, `test` and `build` pass.
+2. Look at the page at 390, 768 and 1440 wide, and compare it with the design.
+3. Check keyboard use, reduced motion, and that Skim still loads no 3D code.
+4. Search the diff for hardcoded text and for anything under "Never commit".
+5. Tick the part below in the same pull request.
+
+## Plan
+
+- [x] 1. Setup: Next.js, linting, tests, commit message check, GitHub Actions, README
+- [ ] 2. Content: all JSON files, schemas and tests
+- [ ] 3. Shared parts: tokens, fonts, buttons, header, menu, dialog, picture viewer
+- [ ] 4. Skim, résumé, contact details, basic SEO, error pages. The site can go live here
+- [ ] 5. Case studies
+- [ ] 6. 3D base: mini-me, outfits and props as separate files
+- [ ] 7. Loading screen and hero
+- [ ] 8. Explore, part 1: About me, Pick a box, show and tell
+- [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
+- [ ] 10. Sound, and the animation between Skim and Explore
+- [ ] 11. Final pass: link previews, speed, accessibility, Safari and real phones
