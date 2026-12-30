@@ -46,6 +46,8 @@ describe('copy', () => {
   });
 
   it('has no spaces at the ends', () => {
-    expect(all.filter(({ text }) => text !== text.trim())).toEqual([]);
+    // A program needs its indents.
+    const prose = all.filter(({ where }) => !where.includes('/screens/terminal/'));
+    expect(prose.filter(({ text }) => text !== text.trim())).toEqual([]);
   });
 });

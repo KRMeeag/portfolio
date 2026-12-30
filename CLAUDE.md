@@ -39,10 +39,15 @@ src/
   content/       every word, link, colour choice and list, as JSON. The owner edits this
   features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study, errors
   components/    shared parts: icon, logo, button, header, menu, picture and résumé viewers, footer, scrollbar
-  three/         scene code: figure, outfits, one file per prop, stage. Loaded with a dynamic import only
+  three/         everything 3D. Loaded with a dynamic import only
+    models/      finished models: the mini-me, one file per outfit, one file per prop
+    figure/      the mini-me: skeleton, clothes, and one file per behaviour (blink, wave, press)
+    props/       how each prop rests and moves
+    hero/        the hero's scene
+    lib/         what every scene shares: light, camera, shadows, loading
   lib/           content loading and validation, seo, sound, hooks
   styles/        design tokens
-public/          pictures, 3D models, résumé PDF
+public/          pictures, résumé PDF
 tests/           unit tests for content, browser tests for the main paths
 ```
 
@@ -66,6 +71,14 @@ tests/           unit tests for content, browser tests for the main paths
 - Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`. Set a property in one of the two, never in both: a module always wins over a utility class.
 - Windows over the page are native `<dialog>` elements: they keep the focus inside, close with Escape and give the focus back.
 - Add a dependency only when it saves real work, and say why in the pull request.
+
+## 3D rules
+
+- The site only loads, lights and moves finished models. It never builds shapes in the browser, except flat ones such as lines and screens.
+- The models are made in a separate project that is not in this repository. Code finds a moving part by its name, for example `trigger` in `gluegun.glb`. A unit test checks that every name exists.
+- A scene decides nothing about the page: it gets its words, colours and options from the component that starts it, and offers simple actions such as `arrive`, `show` and `press`.
+- Every scene has a still version, pauses when it is off the screen, and lets go of everything in `dispose`.
+- To look at every outfit and prop, run `npm run dev` and open `/dev`. The page does not exist on the live site.
 
 ## Design rules
 
@@ -110,7 +123,7 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 3. Shared parts: tokens, font, icons, name, tab icon, header, menu, résumé viewer, footer, scrollbar
 - [x] 4. Skim, picture viewer, contact details, basic SEO, error pages. The site can go live here. Until Explore exists, `/` sends people to `/skim`
 - [x] 5. Case studies, and the button in Skim that opens them
-- [ ] 6. 3D base: mini-me, outfits and props as separate files
+- [x] 6. 3D base: mini-me, outfits and props as separate files, and a preview at `/dev`
 - [ ] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [ ] 8. Explore, part 1: About me, Pick a box, show and tell
 - [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back

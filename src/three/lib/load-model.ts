@@ -1,0 +1,33 @@
+import { Mesh, type Group, type Material } from 'three';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const loaded = new Map<string, Promise<Group>>();
+
+/** Notes saved in the model files that glTF has no setting for. */
+function applyNotes(model: Group) {
+  model.traverse((part) => {
+    if (!(part instanceof Mesh)) return;
+    part.castShadow = part.userData.shadow !== false;
+    const material = part.material as Material;
+    if (material.userData.toneMapped === false) material.toneMapped = false;
+  });
+  return model;
+}
+
+/**
+ * Loads a model once and returns a new copy each time. Copies share their shapes and materials,
+ * so clone a material before changing it.
+ */
+export async function loadModel(address: string) {
+  let model = loaded.get(address);
+  if (!model) {
+    model = loader.loadAsync(address).then((file) => applyNotes(file.scene));
+    loaded.set(address, model);
+    // A failed download may work the next time.
+    model.catch(() => loaded.delete(address));
+  }
+  return clone(await model) as Group;
+}

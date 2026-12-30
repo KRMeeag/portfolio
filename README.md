@@ -41,6 +41,7 @@ Every word, link, colour and picture name is in [`src/content`](src/content). No
 
 - **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
 - **To change a picture**, replace the file in `public/images`. Its size is read for you.
+- **To change what the mini-me wears or what floats around it**, change `outfit`, `eyewear` and `props` in `hero.json`. To see all of them, run the site and open [/dev](http://localhost:3000/dev), a page that only exists on your computer.
 - Editors such as VS Code suggest the allowed values while you type.
 - A mistake stops the build and says where it is:
 

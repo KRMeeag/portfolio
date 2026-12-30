@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { approach, easeInBack, easeOutBack, progress } from '@/three/lib/math';
+import { createSpring } from '@/three/lib/spring';
+
+describe('progress', () => {
+  it('goes from 0 to 1 between two moments and stays there', () => {
+    expect([0, 1, 1.5, 2, 9].map((now) => progress(now, 1, 2))).toEqual([0, 0, 0.5, 1, 1]);
+  });
+});
+
+describe('eases', () => {
+  it.each([easeOutBack, easeInBack])('%o starts at 0 and ends at 1', (ease) => {
+    expect(ease(0)).toBeCloseTo(0);
+    expect(ease(1)).toBeCloseTo(1);
+  });
+});
+
+describe('approach', () => {
+  it('covers the same way in one long step as in two short ones', () => {
+    const left = (1 - approach(7, 0.01)) ** 2;
+    expect(1 - approach(7, 0.02)).toBeCloseTo(left);
+  });
+});
+
+describe('createSpring', () => {
+  it('swings after a push, never past its limit, and comes to rest', () => {
+    const spring = createSpring({ stiffness: 220, damping: 9, limit: 0.25 });
+    spring.push(20);
+    const values = Array.from({ length: 240 }, () => {
+      spring.update(1 / 60);
+      return spring.value;
+    });
+    expect(Math.max(...values)).toBeGreaterThan(0.1);
+    expect(Math.max(...values.map(Math.abs))).toBeLessThanOrEqual(0.25);
+    expect(spring.value).toBeCloseTo(0, 3);
+  });
+});

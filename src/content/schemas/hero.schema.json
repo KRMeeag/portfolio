@@ -19,6 +19,23 @@
         "$ref": "#/$defs/__schema1"
       }
     },
+    "screens": {
+      "type": "object",
+      "properties": {
+        "terminal": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "laptop": {
+          "$ref": "#/$defs/__schema7"
+        }
+      },
+      "required": [
+        "terminal",
+        "laptop"
+      ],
+      "additionalProperties": false,
+      "description": "Words on the screens of the toys around the mini-me"
+    },
     "links": {
       "type": "object",
       "properties": {
@@ -40,6 +57,7 @@
     "greeting",
     "heading",
     "traits",
+    "screens",
     "links"
   ],
   "additionalProperties": false,
@@ -89,6 +107,10 @@
           ],
           "additionalProperties": false
         },
+        "says": {
+          "description": "What the mini-me says while it waves. Leave out for no wave",
+          "$ref": "#/$defs/__schema3"
+        },
         "outfit": {
           "type": "string",
           "enum": [
@@ -114,7 +136,7 @@
           "maxItems": 4,
           "type": "array",
           "items": {
-            "$ref": "#/$defs/__schema3"
+            "$ref": "#/$defs/__schema4"
           },
           "description": "Up to four things that float around the mini-me"
         }
@@ -136,6 +158,10 @@
       "description": "A colour, written as # and six digits. For example #F2B33D"
     },
     "__schema3": {
+      "maxLength": 12,
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema4": {
       "type": "string",
       "enum": [
         "code",
@@ -163,6 +189,43 @@
         "lomi",
         "fish"
       ]
+    },
+    "__schema5": {
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema6"
+      },
+      "description": "The small program the old terminal types, line by line"
+    },
+    "__schema6": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "timer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 14,
+          "description": "Above the countdown",
+          "$ref": "#/$defs/__schema0"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28,
+          "description": "At the bottom of the screen",
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "timer",
+        "status"
+      ],
+      "additionalProperties": false
     }
   }
 }
