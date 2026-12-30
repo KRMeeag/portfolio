@@ -89,7 +89,7 @@ tests/           unit tests for content, browser tests for the main paths
 - The tab icon is mint, brown and cream. Never yellow and black, never orange and black.
 - No small label above headings, no unicode characters as icons, no bar down one side of a box, no cards inside cards.
 - Touch targets are at least 44px, text contrast at least 4.5:1, focus is always visible, everything works with a keyboard.
-- Respect reduced motion: every animation has a still version.
+- Respect reduced motion: every animation has a still version, and nothing moves by itself. The mini-me may still follow the pointer.
 - Copy: simple, clear English for non-native readers. Say what, then why. No em dashes. Every section makes sense on its own.
 - The mini-me pops in wherever it appears. Use only poses that already exist.
 - Sound: off until the visitor turns it on, and remembered. Skim is silent except for the mode switch. The loader and the error pages are silent. Only our own sounds.
