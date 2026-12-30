@@ -72,3 +72,27 @@ test.describe('without JavaScript', () => {
       await expect(section(page).getByText(group.skills[0]!.name, { exact: true })).toBeVisible();
   });
 });
+
+for (const { heading, id } of [
+  { heading: skills.heading, id: 'skills' },
+  { heading: career.heading, id: 'experience' },
+]) {
+  test(`every word of "${heading}" fits, on any width`, async ({ page }) => {
+    await page.goto(`/#${id}`);
+    const section = page.getByRole('region', { name: heading });
+    const words = section.getByRole('heading', { name: heading, level: 2 }).locator('xpath=..');
+
+    for (const width of [320, 390, 600, 768, 900, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tooWide = await section.locator('h3, p, button, a, li').evaluateAll((elements) =>
+        elements
+          .filter((element) => element.scrollWidth > element.clientWidth + 1)
+          .filter((element) => getComputedStyle(element).display !== 'inline')
+          .map((element) => element.textContent),
+      );
+      expect(tooWide, `at ${width}`).toEqual([]);
+      const { width: share } = (await words.boundingBox())!;
+      expect(share, `the words at ${width}`).toBeGreaterThan(width * 0.42);
+    }
+  });
+}
