@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/project-details.schema.json",
+  "title": "Second Vision",
+  "brief": "An AI navigation wearable for the visually impaired. My thesis; I led a team of four.",
+  "theme": {
+    "color": "#B8A5F0",
+    "ink": "#1C1537",
+    "background": "#2D2560",
+    "tint": "#E9E2FF"
+  },
+  "box": {
+    "picture": "/images/projects/second-vision/box.webp",
+    "badge": "innovision",
+    "object": "glasses",
+    "color": "#B8A5F0",
+    "ink": "#1C1537"
+  },
+  "miniMe": {
+    "outfit": "zip-up",
+    "picture": "/images/mini-me/zip-up.webp",
+    "says": "My most impressive project so far."
+  },
+  "links": [
+    {
+      "label": "Device code",
+      "url": "https://github.com/KRMeeag/second-vision"
+    },
+    {
+      "label": "Model code",
+      "url": "https://github.com/KRMeeag/second-vision-ai"
+    }
+  ],
+  "pictures": {
+    "glasses": {
+      "src": "/images/projects/second-vision/glasses.webp",
+      "alt": "A model of the glasses, with a camera on the frame and a cable to the pocket computer"
+    }
+  },
+  "skim": {
+    "line": "An AI navigation wearable for the visually impaired.",
+    "picture": "glasses",
+    "pictureBackground": "#A48FE8",
+    "role": "Team lead of 4, detector and core pipeline",
+    "result": "Region IV-A Champion, DICT Philippine Startup Challenge XI",
+    "tools": ["Python", "YOLOv8", "Hailo-8", "Raspberry Pi 5"],
+    "did": [
+      "Trained the detector alone, on 43,170 pictures, to know 13 kinds of obstacle",
+      "Built the core pipeline, from the camera to what gets said",
+      "Soldered the electronics"
+    ],
+    "steps": [
+      {
+        "name": "See",
+        "text": "A camera takes in the way ahead"
+      },
+      {
+        "name": "Find",
+        "text": "YOLOv8s names obstacles, on a Hailo-8"
+      },
+      {
+        "name": "Judge",
+        "text": "SC-DepthV3 works out which side is closest"
+      },
+      {
+        "name": "Warn",
+        "text": "The most urgent one is spoken, and a motor buzzes on the side that’s close"
+      }
+    ]
+  },
+  "showAndTell": {
+    "what": {
+      "text": "Smart glasses that say what’s ahead, and buzz on the side that’s closest.",
+      "picture": "glasses",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "contribution": {
+      "text": "I led a team of four, trained the model that names obstacles and built the pipeline it runs in.",
+      "picture": "glasses",
+      "focus": {
+        "x": 0.4,
+        "y": 0.74,
+        "zoom": 1.8
+      }
+    },
+    "how": {
+      "steps": [
+        {
+          "name": "See",
+          "text": "the way"
+        },
+        {
+          "name": "Find",
+          "text": "obstacles"
+        },
+        {
+          "name": "Judge",
+          "text": "distance"
+        },
+        {
+          "name": "Warn",
+          "text": "the wearer"
+        }
+      ],
+      "picture": "glasses",
+      "focus": {
+        "x": 0.54,
+        "y": 0.4,
+        "zoom": 1.6
+      }
+    },
+    "result": {
+      "text": "It’s the Region IV-A Champion of the DICT Philippine Startup Challenge XI.",
+      "picture": "glasses",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "teaser": "How the model got past its target"
+  }
+}

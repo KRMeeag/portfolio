@@ -1,0 +1,203 @@
+{
+  "$schema": "schemas/skills.schema.json",
+  "heading": "Skills.",
+  "intro": "Grouped by where they sit in the stack. Point at one to see it up close.",
+  "groups": [
+    {
+      "name": "Frontend",
+      "theme": {
+        "background": "#3C4FD4",
+        "ink": "#FFFFFF",
+        "soft": "#DCE1FF"
+      },
+      "props": ["code", "crt", "keycap"],
+      "skills": [
+        {
+          "name": "React",
+          "icon": "react"
+        },
+        {
+          "name": "Next.js",
+          "icon": "nextdotjs"
+        },
+        {
+          "name": "Angular",
+          "icon": "angular"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "typescript"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript"
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "tailwindcss"
+        },
+        {
+          "name": "SCSS",
+          "icon": "sass"
+        },
+        {
+          "name": "HTML & CSS",
+          "icon": "html5"
+        },
+        {
+          "name": "Framer Motion",
+          "icon": "framer"
+        }
+      ]
+    },
+    {
+      "name": "Backend & data",
+      "theme": {
+        "background": "#86D3B0",
+        "ink": "#0F2A1E",
+        "soft": "#23503B"
+      },
+      "props": ["rack", "duck", "laptop"],
+      "skills": [
+        {
+          "name": "Node.js",
+          "icon": "nodedotjs"
+        },
+        {
+          "name": "Express",
+          "icon": "express"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi"
+        },
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "Java",
+          "icon": "java"
+        },
+        {
+          "name": "Spring Boot",
+          "icon": "springboot"
+        },
+        {
+          "name": "REST APIs",
+          "icon": "api"
+        },
+        {
+          "name": "SQL",
+          "icon": "sql"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "Supabase",
+          "icon": "supabase"
+        },
+        {
+          "name": "MongoDB",
+          "icon": "mongodb"
+        }
+      ]
+    },
+    {
+      "name": "DevOps & tools",
+      "theme": {
+        "background": "#2B323C",
+        "ink": "#F4F6F9",
+        "soft": "#BAC3CF"
+      },
+      "props": ["loop", "cloud", "container"],
+      "skills": [
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "GitHub Actions",
+          "icon": "githubactions"
+        },
+        {
+          "name": "Jenkins",
+          "icon": "jenkins"
+        },
+        {
+          "name": "Git & GitHub",
+          "icon": "git"
+        },
+        {
+          "name": "Linux & Bash",
+          "icon": "linux"
+        },
+        {
+          "name": "Vercel",
+          "icon": "vercel"
+        },
+        {
+          "name": "Railway",
+          "icon": "railway"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Claude Code",
+          "icon": "claude"
+        }
+      ]
+    },
+    {
+      "name": "AI & hardware",
+      "theme": {
+        "background": "#B8A5F0",
+        "ink": "#1C1537",
+        "soft": "#3B2F6E"
+      },
+      "props": ["board", "breadboard", "iron"],
+      "skills": [
+        {
+          "name": "YOLOv8",
+          "icon": "yolo"
+        },
+        {
+          "name": "Hailo-8",
+          "icon": "hailo"
+        },
+        {
+          "name": "Computer vision",
+          "icon": "vision"
+        },
+        {
+          "name": "FiftyOne",
+          "icon": "fiftyone"
+        },
+        {
+          "name": "Scikit-learn",
+          "icon": "scikitlearn"
+        },
+        {
+          "name": "Jupyter",
+          "icon": "jupyter"
+        },
+        {
+          "name": "Anaconda",
+          "icon": "anaconda"
+        },
+        {
+          "name": "Raspberry Pi 5",
+          "icon": "raspberrypi"
+        },
+        {
+          "name": "Soldering",
+          "icon": "solder"
+        }
+      ]
+    }
+  ]
+}

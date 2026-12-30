@@ -1,0 +1,30 @@
+{
+  "$schema": "schemas/errors.schema.json",
+  "notFound": {
+    "heading": ["Wrong", "address."],
+    "text": "This page doesn’t exist. The link may be old, or there’s a typo in it.",
+    "home": "Back to the start",
+    "skim": "See the simplified portfolio",
+    "picture": "Kenth’s mini-me peeking out of an open parcel",
+    "label": {
+      "to": "To",
+      "you": "You",
+      "destination": "Destination",
+      "code": "Error 404",
+      "status": "Not delivered",
+      "stamp": "Return to sender"
+    }
+  },
+  "broken": {
+    "heading": ["It did say", "fragile."],
+    "text": "The site broke. It’s my mistake, not yours.",
+    "retryHint": "Try again in a moment.",
+    "reloadHint": "Reload the page to try again.",
+    "retry": "Try again",
+    "reload": "Reload the page",
+    "busy": "Reloading",
+    "home": "Back to the start",
+    "resume": "Open my résumé",
+    "picture": "A parcel wrapped in fragile tape, dented and patched with a plaster"
+  }
+}

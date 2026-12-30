@@ -1,0 +1,128 @@
+import { z } from 'zod';
+import { caseStudySections } from '../options';
+import { contentFile, hexColor, picturePath, text } from './shared';
+
+const heading = z.strictObject({ heading: text });
+
+export const skimSchema = contentFile({
+  projects: z.strictObject({
+    heading: text,
+    role: text,
+    result: text,
+    tools: text,
+    open: text,
+    close: text,
+    did: text,
+    steps: text,
+    caseStudy: text,
+  }),
+  career: heading,
+  skills: heading,
+  awards: z.strictObject({
+    heading: text,
+    shown: z.int().min(1).describe('How many awards Skim lists'),
+    more: text,
+    resume: text,
+  }),
+  download: text,
+});
+
+export const caseStudiesSchema = contentFile({
+  back: text,
+  facts: z.strictObject({ role: text, when: text, builtWith: text }),
+  sectionsLabel: text,
+  sections: z.record(z.enum(caseStudySections), text),
+  progress: text.includes('{current}').includes('{total}'),
+  links: text,
+  next: text,
+  contact: text,
+});
+
+export const loaderSchema = contentFile({
+  loading: text,
+  hurry: text,
+  slow: text,
+  skim: text,
+  label: z.strictObject({ from: text, to: text, you: text, destination: text, unknownPlace: text }),
+  steps: z.array(text).length(4),
+  marks: z.array(text).length(3),
+  failed: z.strictObject({ heading: text, text, status: text, stamp: text, retry: text }),
+  progress: text,
+});
+
+const twoLines = z.tuple([text, text]).describe('The heading, one entry for each line');
+
+export const errorsSchema = contentFile({
+  notFound: z.strictObject({
+    heading: twoLines,
+    text,
+    home: text,
+    skim: text,
+    picture: text,
+    label: z.strictObject({
+      to: text,
+      you: text,
+      destination: text,
+      code: text,
+      status: text,
+      stamp: text,
+    }),
+  }),
+  broken: z.strictObject({
+    heading: twoLines,
+    text,
+    retryHint: text,
+    reloadHint: text,
+    retry: text,
+    reload: text,
+    busy: text,
+    home: text,
+    resume: text,
+    picture: text,
+  }),
+});
+
+const menuItem = z.strictObject({
+  target: text.describe('The id of the section'),
+  label: text,
+  color: hexColor,
+  listsProjects: z.boolean().optional(),
+});
+const tip = z.strictObject({ text, picture: picturePath });
+
+export const uiSchema = contentFile({
+  modes: z.strictObject({
+    label: text,
+    skim: text,
+    explore: text,
+    toSkim: text,
+    toExplore: text,
+    nowSkim: text,
+    nowExplore: text,
+  }),
+  menu: z.strictObject({
+    label: text,
+    navigation: text,
+    resume: text,
+    explore: z.array(menuItem).min(1),
+    skim: z.array(menuItem).min(1),
+  }),
+  tips: z.strictObject({ label: text, dismiss: text, skim: tip, explore: tip }),
+  resume: z.strictObject({
+    label: text,
+    heading: text,
+    download: text,
+    downloadShort: text,
+    close: text,
+    page: text,
+    zoomIn: text,
+    zoomOut: text,
+  }),
+  pictures: z.strictObject({ open: text, openWhole: text, close: text }),
+  sound: z.strictObject({ label: text, on: text, off: text }),
+  footer: z.strictObject({ top: text }),
+  newTab: text,
+  copy: text,
+  copied: text,
+  copyFailed: text,
+});

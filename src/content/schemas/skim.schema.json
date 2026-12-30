@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "result": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "tools": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "open": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "close": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "did": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "steps": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "caseStudy": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "heading",
+        "role",
+        "result",
+        "tools",
+        "open",
+        "close",
+        "did",
+        "steps",
+        "caseStudy"
+      ],
+      "additionalProperties": false
+    },
+    "career": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "skills": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "awards": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "shown": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "How many awards Skim lists"
+        },
+        "more": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "resume": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "heading",
+        "shown",
+        "more",
+        "resume"
+      ],
+      "additionalProperties": false
+    },
+    "download": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "projects",
+    "career",
+    "skills",
+    "awards",
+    "download"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "heading"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

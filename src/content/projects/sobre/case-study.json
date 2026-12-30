@@ -1,0 +1,275 @@
+{
+  "$schema": "../../schemas/case-study.schema.json",
+  "cover": "checkout",
+  "lead": "A point-of-sale system for sari-sari stores, the small neighbourhood shops of the Philippines. It records sales, tracks stock, and can add a whole product list from one file.",
+  "role": "Project manager, and developer of the inventory side",
+  "when": "Jan to May 2026",
+  "builtWith": ["React", "TypeScript", "Tailwind", "Node", "Express", "Supabase"],
+  "sections": {
+    "context": [
+      {
+        "lead": "Sari-sari stores often track stock on paper, so food can expire on the shelf.",
+        "text": [
+          "Paper shows what came in, but not what will expire soon. We built Sobre to solve that, as our final project in Software Engineering. The name is short for Sell, Observe, Restock: a shop can record sales, see how the day went, and count its stock in one place."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "checkout",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      }
+    ],
+    "ownership": [
+      {
+        "lead": "I was the project manager, and I built the inventory side.",
+        "text": [
+          "As project manager, I decided what to build. I focused most on the design of the screens, because other point-of-sale systems looked outdated. As a developer, I made the whole inventory part, both the screens and the server. Three of us wrote the code."
+        ],
+        "evidence": {
+          "type": "ownership",
+          "parts": [
+            {
+              "part": "Inventory",
+              "who": "Built by me",
+              "mine": true
+            },
+            {
+              "part": "Checkout",
+              "who": "A teammate"
+            },
+            {
+              "part": "History",
+              "who": "A teammate"
+            },
+            {
+              "part": "Sales",
+              "who": "A teammate"
+            },
+            {
+              "part": "Settings",
+              "who": "A teammate"
+            }
+          ],
+          "caption": "What to build, across all five: decided by me, as project manager."
+        }
+      }
+    ],
+    "approach": [
+      {
+        "lead": "Stock is saved per delivery, because each delivery has its own expiry date.",
+        "text": [
+          "Each delivery is saved with its own amount, expiry date and supplier. A product’s total stock is what is left from all its deliveries."
+        ],
+        "evidence": {
+          "type": "diagram",
+          "description": "Architecture: the screens are React and TypeScript, the server is Node and Express, and the data is in Supabase",
+          "steps": [
+            {
+              "name": "Screens",
+              "tool": "React, TypeScript",
+              "items": [
+                {
+                  "text": "Checkout"
+                },
+                {
+                  "text": "Inventory",
+                  "mine": true
+                },
+                {
+                  "text": "History"
+                },
+                {
+                  "text": "Sales"
+                },
+                {
+                  "text": "Settings"
+                }
+              ]
+            },
+            {
+              "name": "Server",
+              "tool": "Node, Express",
+              "items": [
+                {
+                  "text": "Stock",
+                  "mine": true
+                },
+                {
+                  "text": "Reports",
+                  "mine": true
+                }
+              ]
+            },
+            {
+              "name": "Data",
+              "tool": "Supabase"
+            }
+          ],
+          "caption": "The part I built",
+          "captionShowsKey": true
+        },
+        "notes": [
+          {
+            "heading": "Why not one number per product",
+            "text": [
+              "One number can’t show that some cans expire this Friday and others next month. With separate deliveries, a shop can see what to sell first."
+            ]
+          },
+          {
+            "heading": "Why each delivery has a supplier",
+            "text": [
+              "At first, each product had only one supplier. But a shop can buy the same product from two places."
+            ]
+          }
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "lead": "A shop can add all its products with one file.",
+        "text": [
+          "The file (CSV) needs four columns: goods, price, expiry date and quantity. Sobre sorts the rows into three groups: products the shop already has, new products, and rows with a problem. The shop can fix those problems on the same screen."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "inventory",
+          "focus": {
+            "x": 0.87,
+            "y": 0.17,
+            "zoom": 2.3
+          }
+        },
+        "notes": [
+          {
+            "heading": "Why a file",
+            "text": [
+              "A shop can’t use the system until its products are in it, and typing them one by one takes too long."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Finding a product",
+        "text": [
+          "A shop can sort its stock by price, name, amount or expiry date. It can also filter by category, status, supplier, or what needs a restock. The same information can be saved as two PDF reports: one on the state of the stock, and one on its value."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "inventory",
+          "focus": {
+            "x": 0.16,
+            "y": 0.45,
+            "zoom": 1.75
+          }
+        }
+      }
+    ],
+    "challenges": [
+      {
+        "lead": "Lists typed by hand have missing prices and repeated products.",
+        "text": [
+          "The import checks every row before it saves anything. It compares names without capital letters, spaces or symbols, so the same product isn’t added twice. A row is saved only if its name, price, quantity and expiry date are valid."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["Typed by hand", "Price", "What the import does"],
+          "rows": [
+            [
+              "C2 Green Medium",
+              "80",
+              {
+                "text": "Known, adds a delivery",
+                "tone": "good"
+              }
+            ],
+            [
+              "c2 green  medium",
+              "80",
+              {
+                "text": "The same product",
+                "tone": "good"
+              }
+            ],
+            [
+              "Pringles Original",
+              "100",
+              {
+                "text": "New, asks for a category",
+                "tone": "new"
+              }
+            ],
+            [
+              "Sky Flakes",
+              null,
+              {
+                "text": "No price, sent back",
+                "tone": "bad"
+              }
+            ]
+          ],
+          "caption": "Example rows, to show the idea."
+        },
+        "notes": [
+          {
+            "heading": "What I had to fix",
+            "text": [
+              "I was still a beginner at authentication (checking who is asking for data), so one shop could have seen another shop’s products. Now the server double-checks the shop with the database before it shows any records."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How we tested it",
+        "text": [
+          "First, we tested each part ourselves. Then another student group tried it, because people who didn’t build it notice problems that we miss."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "checkout",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      }
+    ],
+    "outcomes": [
+      {
+        "lead": "Sobre started as a class project. Now I’m building a version for one business.",
+        "text": [
+          "Our teacher and business owners gave us the same advice: make it work well for one business before trying to fit every business."
+        ],
+        "evidence": {
+          "type": "facts",
+          "facts": [
+            {
+              "label": "Made for",
+              "value": "Our Software Engineering class"
+            },
+            {
+              "label": "Tested by",
+              "value": "Our team, and another student group"
+            },
+            {
+              "label": "Next",
+              "value": "A version for one business, in progress"
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "What I’d do differently",
+            "text": [
+              "Work in sprints, which are short cycles: decide what users need, build it, test it, then repeat. This was the first product we made for other people, and we were still learning the process."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

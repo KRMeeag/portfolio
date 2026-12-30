@@ -1,0 +1,401 @@
+{
+  "$schema": "../../schemas/case-study.schema.json",
+  "cover": "glasses",
+  "lead": "Smart glasses for visually impaired people. A small computer says what is ahead, and the glasses vibrate on the side of the closest obstacle.",
+  "role": "Team lead of four, detector and core pipeline",
+  "when": "Nine months, to Oct 2026, as our thesis",
+  "builtWith": ["Python", "YOLOv8s", "SC-DepthV3", "Hailo-8", "Raspberry Pi 5", "FiftyOne"],
+  "sections": {
+    "context": [
+      {
+        "lead": "A white cane finds what’s on the ground. It misses what’s at head height.",
+        "text": [
+          "A cane can’t warn you about a sign or a branch at face height. We surveyed 25 visually impaired people first, and 23 said they often bump into things or trip in unfamiliar places. Smart glasses from other countries cost up to ₱100,000, so we built a cheaper pair to use together with a cane."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "glasses",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        }
+      }
+    ],
+    "ownership": [
+      {
+        "lead": "I led a team of four. I trained the AI model and built the core software.",
+        "text": [
+          "The AI model finds obstacles in pictures from the camera. The core software, called the pipeline, connects everything: it takes each picture, runs the AI on it, and decides what to say. I built it on hailo-apps, a framework made for the AI chip we use. I also did the soldering."
+        ],
+        "evidence": {
+          "type": "ownership",
+          "parts": [
+            {
+              "part": "Detector and core pipeline",
+              "who": "Made by me",
+              "mine": true
+            },
+            {
+              "part": "Depth, control board",
+              "who": "A teammate"
+            },
+            {
+              "part": "Vibration, first PCB",
+              "who": "A teammate"
+            },
+            {
+              "part": "Glasses and their fit",
+              "who": "A teammate"
+            },
+            {
+              "part": "Spoken warnings",
+              "who": "Shared"
+            }
+          ],
+          "caption": "For the spoken warnings, I sent what the detector found, and a teammate worked on the earphones."
+        }
+      }
+    ],
+    "approach": [
+      {
+        "lead": "Everything runs on the device. It doesn’t need the internet.",
+        "text": [
+          "A Raspberry Pi 5 (a small computer) and a Hailo-8 (an AI chip) run two AI models on every picture. YOLOv8s names the obstacle, and the device says it out loud. SC-DepthV3 finds which side has the closest object, even one without a name, and the glasses vibrate on that side."
+        ],
+        "evidence": {
+          "type": "diagram",
+          "description": "Architecture: a camera sends 30 pictures a second to a Raspberry Pi 5 with a Hailo-8, which names obstacles and works out which side is closest, then warns with a few words and three motors",
+          "steps": [
+            {
+              "name": "Camera",
+              "tool": "30 pictures a second"
+            },
+            {
+              "name": "Computer",
+              "tool": "Raspberry Pi 5, Hailo-8",
+              "items": [
+                {
+                  "text": "Name it: YOLOv8s"
+                },
+                {
+                  "text": "Place it: SC-DepthV3"
+                }
+              ]
+            },
+            {
+              "name": "Warning",
+              "tool": "Sound and touch",
+              "items": [
+                {
+                  "text": "A few words"
+                },
+                {
+                  "text": "Three motors"
+                }
+              ]
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "Why no internet",
+            "text": [
+              "The warnings are latency-critical: they only help if they arrive in time. The device can’t depend on a constant internet connection, which can be slow or drop. It also protects privacy, because no picture leaves the device."
+            ]
+          },
+          {
+            "heading": "Why not a bigger model",
+            "text": [
+              "Heat. A bigger model was also fast enough, but the chip reached 76 °C instead of 65 °C, and people wear this outdoors for one to two hours."
+            ]
+          }
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "lead": "The AI model learned from 12 public datasets.",
+        "text": [
+          "The model finds 13 kinds of obstacle, chosen from what people in our survey find hard to notice. The datasets have 43,170 pictures in total."
+        ],
+        "evidence": {
+          "type": "diagram",
+          "description": "Pictures from 12 public datasets are checked in FiftyOne, and the result trains the YOLOv8s detector to find 13 kinds of obstacle",
+          "steps": [
+            {
+              "name": "Pictures",
+              "tool": "12 public datasets",
+              "items": [
+                {
+                  "text": "Open Images"
+                },
+                {
+                  "text": "ExDark, for low light"
+                },
+                {
+                  "text": "10 more"
+                }
+              ]
+            },
+            {
+              "name": "Checked",
+              "tool": "FiftyOne"
+            },
+            {
+              "name": "Detector",
+              "tool": "YOLOv8s",
+              "items": [
+                {
+                  "text": "13 kinds"
+                }
+              ]
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "Why 12 datasets",
+            "text": [
+              "No single dataset had all 13 kinds, so I combined 12. They used different names for the same object, so I changed them to one shared list. Then I used FiftyOne, a tool for checking picture datasets, to find labels that looked wrong."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How it decides what to say",
+        "text": [
+          "The device says one warning at a time. Urgent warnings, like a vehicle straight ahead or a person very close, are spoken immediately, even if the device has to stop another warning. Warnings that aren’t urgent wait for their turn, and the most important one goes first."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["While it’s speaking", "What it does"],
+          "rows": [
+            ["A vehicle appears straight ahead", "Stops talking, and warns about the vehicle"],
+            [
+              "Two things that aren’t urgent appear",
+              "Finishes first, then says the more important one"
+            ],
+            ["The same thing is still there", "Waits ten seconds before saying it again"]
+          ]
+        },
+        "notes": [
+          {
+            "heading": "Why one at a time",
+            "text": [
+              "The camera can see many things at once. Hearing about all of them would overwhelm the person, and hide the warning that matters most."
+            ]
+          },
+          {
+            "heading": "What I fixed",
+            "text": [
+              "My first version kept the older warning, even when a newer one was more important. Now the more important one stays."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How it’s worn",
+        "text": [
+          "The glasses have three small motors that vibrate: one on each side of the head, and one at the forehead. A cable connects them to the computer, which is carried in a small bag. Its switches and knobs are in one column, so people can tell them apart by touch."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "glasses",
+          "focus": {
+            "x": 0.4,
+            "y": 0.74,
+            "zoom": 1.8
+          }
+        },
+        "notes": [
+          {
+            "heading": "Why we made our own frame",
+            "text": [
+              "Our first version used ready-made glasses. People who tried them said one side was too heavy, and they slipped."
+            ]
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "lead": "The first training run missed its target. The problem was the data, not the model.",
+        "text": [
+          "I set a target score of 0.70, and the first run got 0.67. The score is mAP@0.5, a common way to measure how well a model finds objects, and 1 is perfect. When I checked the mistakes, many pictures had people and vehicles that nobody had labelled, so the model was marked wrong for finding them."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["Run", "What I changed", "mAP@0.5"],
+          "rows": [
+            [
+              "First",
+              "Nothing yet",
+              {
+                "text": "0.67",
+                "tone": "bad"
+              }
+            ],
+            [
+              "Second",
+              "Restored lost labels, removed the “shelf” type",
+              {
+                "text": "0.71",
+                "tone": "good"
+              }
+            ],
+            [
+              "Third",
+              "Added missing labels, removed the “pole” type",
+              {
+                "text": "0.77",
+                "tone": "good"
+              }
+            ]
+          ],
+          "caption": "The test labels were corrected between runs too. With the third run’s labels, the second run scores 0.766."
+        },
+        "notes": [
+          {
+            "heading": "How I fixed it",
+            "text": [
+              "I kept the same model and pictures, and corrected the labels. The second run got 0.71, but finding people was still just below its own target. For the third run, I added about 17,000 missing labels, only where two different AI models agreed. That run got 0.77, and finding people passed its target too."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How we tested it",
+        "text": [
+          "We tested the real device, with its obstacle model and distance model running together. Many of the tests check what happens when something breaks. For example, if the motors disconnect, the device says so through the earphones.",
+          "The obstacle model was also tested on 6,403 pictures it had never seen. It scored 0.77, and 0.76 after it was compressed to run on the AI chip."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["What we measured", "Needed", "Got"],
+          "rows": [
+            [
+              "Function tests",
+              "All of them",
+              {
+                "text": "108 of 108",
+                "tone": "good"
+              }
+            ],
+            [
+              "Pictures a second",
+              "25",
+              {
+                "text": "29.6",
+                "tone": "good"
+              }
+            ],
+            [
+              "Camera to motor signal",
+              "Under 320 ms",
+              {
+                "text": "108 ms",
+                "tone": "good"
+              }
+            ],
+            [
+              "Time on battery",
+              "1 to 2 hours",
+              {
+                "text": "3.6 hours",
+                "tone": "good"
+              }
+            ]
+          ],
+          "caption": "The battery run was one test, without the motors."
+        }
+      },
+      {
+        "heading": "25 people walked with it",
+        "text": [
+          "All 25 are visually impaired. They used it in malls and other public places in October 2026, after about five minutes of practice."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["What they said", "Out of 25"],
+          "rows": [
+            [
+              "Its parts worked well together",
+              {
+                "text": "23",
+                "tone": "good"
+              }
+            ],
+            [
+              "I felt confident using it",
+              {
+                "text": "21",
+                "tone": "good"
+              }
+            ],
+            [
+              "It was easy to use",
+              {
+                "text": "20",
+                "tone": "good"
+              }
+            ],
+            [
+              "I’d like to use it often",
+              {
+                "text": "18",
+                "tone": "good"
+              }
+            ]
+          ]
+        },
+        "notes": [
+          {
+            "heading": "Why it now speaks Filipino",
+            "text": [
+              "The voice was in English during the trial, and three of the six people we interviewed asked for Filipino. An AI voice could slow down the obstacle and distance models, because all of them would share one small computer. So the device plays 34 clips recorded in advance, and joins them into 208 phrases."
+            ]
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "lead": "Second Vision is the Region IV-A Champion of the DICT Philippine Startup Challenge XI.",
+        "text": [
+          "It was also 1st Runner-up at the BAYANI Lab Startup Competition. After the trial, all six people we interviewed said they would recommend it to a friend. Preparing for the judges taught us to ask what people would find useful, not only what is new."
+        ],
+        "evidence": {
+          "type": "facts",
+          "facts": [
+            {
+              "label": "Detector",
+              "value": "0.77 mAP@0.5, against a target of 0.70"
+            },
+            {
+              "label": "Speed",
+              "value": "108 milliseconds from the camera to the motors’ signal"
+            },
+            {
+              "label": "Cost",
+              "value": "₱27,223 in parts. Smart glasses from abroad cost up to ₱100,000"
+            },
+            {
+              "label": "Works with",
+              "value": "A white cane. The cane finds the ground, and the glasses watch head and body height"
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "What I’d do differently",
+            "text": [
+              "Start with one problem. We worked on naming, distance, sound and touch at the same time, and learned that solving one problem well is better. I would also add the Filipino voice before the trial, give people more practice time, and count how often they bump into things."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

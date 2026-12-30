@@ -20,6 +20,34 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Change the content
+
+Every word, link, colour and picture name is in [`src/content`](src/content). No other file needs a change.
+
+| To change                              | Open                                              |
+| -------------------------------------- | ------------------------------------------------- |
+| Name, headline, location               | `site.json`                                       |
+| The sentences and outfits in the hero  | `hero.json`                                       |
+| About me                               | `about.json`                                      |
+| Skills, roles, awards                  | `skills.json`, `career.json`, `awards.json`       |
+| Email, LinkedIn, GitHub                | `contact.json`                                    |
+| A project                              | `projects/<name>/details.json`                    |
+| Its case study                         | `projects/<name>/case-study.json`                 |
+| The order of the projects              | `projects.json`                                   |
+| Buttons, menus, labels, error messages | `ui.json`, `skim.json`, `loader.json`, and others |
+
+- **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
+- **To change a picture**, replace the file in `public/images`. Its size is read for you.
+- Editors such as VS Code suggest the allowed values while you type.
+- A mistake stops the build and says where it is:
+
+```
+There is a mistake in src/content/hero.json
+  traits[1].theme.ink: must be a colour such as #F2B33D
+```
+
+If you change a schema in `src/lib/content/schemas`, run `npm run content:schemas`.
+
 ## Check it
 
 | Command             | What it does                      |

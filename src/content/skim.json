@@ -1,0 +1,27 @@
+{
+  "$schema": "schemas/skim.schema.json",
+  "projects": {
+    "heading": "Projects",
+    "role": "Role",
+    "result": "Result",
+    "tools": "Tools",
+    "open": "How I built it",
+    "close": "Show less",
+    "did": "What I did",
+    "steps": "How it works",
+    "caseStudy": "Full case study"
+  },
+  "career": {
+    "heading": "Experience"
+  },
+  "skills": {
+    "heading": "Skills"
+  },
+  "awards": {
+    "heading": "Wins",
+    "shown": 4,
+    "more": "Four more are in the",
+    "resume": "résumé"
+  },
+  "download": "Download résumé (PDF)"
+}

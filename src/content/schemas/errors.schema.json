@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "notFound": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "text": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "home": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "skim": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "picture": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "label": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "you": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "destination": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "code": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "status": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "stamp": {
+              "$ref": "#/$defs/__schema1"
+            }
+          },
+          "required": [
+            "to",
+            "you",
+            "destination",
+            "code",
+            "status",
+            "stamp"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "heading",
+        "text",
+        "home",
+        "skim",
+        "picture",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "broken": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "text": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "retryHint": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "reloadHint": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "retry": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "reload": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "busy": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "home": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "resume": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "picture": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "heading",
+        "text",
+        "retryHint",
+        "reloadHint",
+        "retry",
+        "reload",
+        "busy",
+        "home",
+        "resume",
+        "picture"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "notFound",
+    "broken"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema1"
+        },
+        {
+          "$ref": "#/$defs/__schema1"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "The heading, one entry for each line"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "schemas/ui.schema.json",
+  "modes": {
+    "label": "View mode",
+    "skim": "Skim",
+    "explore": "Explore",
+    "toSkim": "Simplified version",
+    "toExplore": "Explore version",
+    "nowSkim": "Skim mode",
+    "nowExplore": "Explore mode"
+  },
+  "menu": {
+    "label": "Menu",
+    "navigation": "Sections",
+    "resume": "Résumé (PDF)",
+    "explore": [
+      {
+        "target": "top",
+        "label": "Hello",
+        "color": "#F2B33D"
+      },
+      {
+        "target": "about",
+        "label": "About me",
+        "color": "#E6E1D6"
+      },
+      {
+        "target": "work",
+        "label": "Projects",
+        "color": "#2D2560",
+        "listsProjects": true
+      },
+      {
+        "target": "skills",
+        "label": "Skills",
+        "color": "#86D3B0"
+      },
+      {
+        "target": "experience",
+        "label": "Experience",
+        "color": "#EC6E58"
+      },
+      {
+        "target": "wins",
+        "label": "Wins",
+        "color": "#E5533A"
+      },
+      {
+        "target": "contact",
+        "label": "Contact",
+        "color": "#F2B33D"
+      }
+    ],
+    "skim": [
+      {
+        "target": "projects",
+        "label": "Projects",
+        "color": "#B8A5F0",
+        "listsProjects": true
+      },
+      {
+        "target": "experience",
+        "label": "Experience",
+        "color": "#3C4FD4"
+      },
+      {
+        "target": "skills",
+        "label": "Skills",
+        "color": "#86D3B0"
+      },
+      {
+        "target": "wins",
+        "label": "Wins",
+        "color": "#E5533A"
+      },
+      {
+        "target": "contact",
+        "label": "Contact",
+        "color": "#F2B33D"
+      }
+    ]
+  },
+  "tips": {
+    "label": "Tip",
+    "dismiss": "Dismiss tip",
+    "skim": {
+      "text": "If you got the time as well, try checking out the explore mode at the top right corner!",
+      "picture": "/images/mini-me/hoodie.webp"
+    },
+    "explore": {
+      "text": "If you’re someone who quickly wants to get to know me, check out the skim mode at the top right corner!",
+      "picture": "/images/mini-me/sweater-right.webp"
+    }
+  },
+  "resume": {
+    "label": "Résumé",
+    "heading": "Résumé",
+    "download": "Download PDF",
+    "downloadShort": "PDF",
+    "close": "Close résumé",
+    "page": "The page",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Whole page"
+  },
+  "pictures": {
+    "open": "See it larger",
+    "openWhole": "See the whole picture",
+    "close": "Close the picture"
+  },
+  "sound": {
+    "label": "Sound",
+    "on": "Turn sound on",
+    "off": "Turn sound off"
+  },
+  "footer": {
+    "top": "Back to top"
+  },
+  "newTab": "opens in a new tab",
+  "copy": "Copy",
+  "copied": "Copied",
+  "copyFailed": "Couldn’t copy here. Select the text instead."
+}

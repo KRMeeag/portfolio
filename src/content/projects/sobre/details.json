@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/project-details.schema.json",
+  "title": "Sobre",
+  "brief": "A point of sale for sari-sari stores, our Software Engineering final. I led it, and built inventory.",
+  "theme": {
+    "color": "#86D3B0",
+    "ink": "#0F2A1E",
+    "background": "#0E3A2A",
+    "tint": "#DDF4E8"
+  },
+  "box": {
+    "picture": "/images/projects/sobre/box.webp",
+    "badge": "sobre",
+    "object": "receipt",
+    "color": "#86D3B0",
+    "ink": "#0F3D2A",
+    "badgeColor": "#0F3D2A"
+  },
+  "miniMe": {
+    "outfit": "apron",
+    "picture": "/images/mini-me/apron.webp",
+    "says": "Small shops deserve good software too."
+  },
+  "links": [
+    {
+      "label": "App code",
+      "url": "https://github.com/KRMeeag/sobre-project-frontend"
+    },
+    {
+      "label": "Server code",
+      "url": "https://github.com/KRMeeag/sobre-project-backend"
+    }
+  ],
+  "pictures": {
+    "checkout": {
+      "src": "/images/projects/sobre/checkout.webp",
+      "alt": "Sobre’s checkout: items by category on the left, the cart and the amount to pay on the right"
+    },
+    "inventory": {
+      "src": "/images/projects/sobre/inventory.webp",
+      "alt": "Sobre’s inventory: a filter panel, then every product with its price, expiry date, status and stock"
+    }
+  },
+  "skim": {
+    "line": "A point of sale for sari-sari stores, the small neighbourhood shops: checkout, stock and sales in one place.",
+    "picture": "inventory",
+    "pictureBackground": "#F3F4F6",
+    "role": "Project manager, and developer of the inventory side",
+    "result": "Our Software Engineering final. A version for one business is in progress",
+    "tools": ["React", "TypeScript", "Node", "Supabase"],
+    "did": [
+      "Defined what needed to be done",
+      "Built inventory, from the screen to the server",
+      "Built the product list import and the PDF reports"
+    ],
+    "steps": [
+      {
+        "name": "Import",
+        "text": "A shop’s product list goes in as one file"
+      },
+      {
+        "name": "Check",
+        "text": "Name, price, quantity and expiry, on every row"
+      },
+      {
+        "name": "Report",
+        "text": "A row that can’t be used comes back with the reason"
+      },
+      {
+        "name": "Track",
+        "text": "Stock is kept per delivery, each with its own expiry"
+      }
+    ]
+  },
+  "showAndTell": {
+    "what": {
+      "text": "One place for a sari-sari store to sell, count stock and see the day’s sales.",
+      "picture": "checkout",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "contribution": {
+      "text": "I was the project manager, and I built the inventory side.",
+      "picture": "inventory",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "how": {
+      "steps": [
+        {
+          "name": "Import",
+          "text": "the list"
+        },
+        {
+          "name": "Check",
+          "text": "every row"
+        },
+        {
+          "name": "Report",
+          "text": "errors"
+        },
+        {
+          "name": "Track",
+          "text": "the stock"
+        }
+      ],
+      "picture": "inventory",
+      "focus": {
+        "x": 0.86,
+        "y": 0.2,
+        "zoom": 2.1
+      }
+    },
+    "result": {
+      "text": "It was our Software Engineering final. A version for one business is in progress.",
+      "picture": "checkout",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "teaser": "How I handled messy product lists"
+  }
+}
