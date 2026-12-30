@@ -74,6 +74,17 @@
   font-size: 3.5rem;
 }
 
+/* Two columns, or one where a word would not fit in half the width. */
+.facts {
+  --gap: 32px;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(11rem, (100% - var(--gap)) / 2)), 1fr)
+  );
+  column-gap: var(--gap);
+}
+
 /* The window and the words share the width, so neither squeezes the other. */
 @media (width >= 37.5rem) {
   .card {
