@@ -121,6 +121,7 @@ export const uiSchema = contentFile({
   pictures: z.strictObject({ open: text, openWhole: text, close: text }),
   sound: z.strictObject({ label: text, on: text, off: text }),
   footer: z.strictObject({ top: text }),
+  skipToContent: text,
   newTab: text,
   copy: text,
   copied: text,

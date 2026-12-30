@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // CLAUDE.md already points at the bundled docs, so `next dev` needn't write its own file.
   agentRules: false,
+  // Skim is the whole site until Explore is built.
+  redirects: async () => [{ source: '/', destination: '/skim', permanent: false }],
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 };
 

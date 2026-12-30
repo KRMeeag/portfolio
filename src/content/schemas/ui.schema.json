@@ -193,6 +193,9 @@
       ],
       "additionalProperties": false
     },
+    "skipToContent": {
+      "$ref": "#/$defs/__schema0"
+    },
     "newTab": {
       "$ref": "#/$defs/__schema0"
     },
@@ -214,6 +217,7 @@
     "pictures",
     "sound",
     "footer",
+    "skipToContent",
     "newTab",
     "copy",
     "copied",

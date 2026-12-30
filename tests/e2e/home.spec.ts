@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { watchErrors } from './helpers';
 
 test('the first page opens without errors', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  const errors = watchErrors(page);
 
   const response = await page.goto('/');
 

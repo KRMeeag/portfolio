@@ -1,0 +1,27 @@
+/* Every colour, font and curve the site uses. Change one here and it changes everywhere. */
+@theme static {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 37.5rem;
+  --breakpoint-md: 56.25rem;
+  --breakpoint-lg: 75rem;
+
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-cream: #fff8ec;
+  --color-ink: #1b1a17;
+  --color-outline: #231a0b;
+  --color-soft: #5f594e;
+  --color-prose: #3e3a33;
+  --color-line: rgb(27 26 23 / 0.14);
+  --color-hover: rgb(27 26 23 / 0.07);
+  --color-shade: rgb(27 26 23 / 0.28);
+  --color-marigold: #f2b33d;
+  --color-red: #c23a22;
+  --color-slate: #2b323c;
+  --color-thumb: rgb(120 112 104 / 0.62);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+}

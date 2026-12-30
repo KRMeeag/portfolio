@@ -1,0 +1,25 @@
+{
+  "$schema": "schemas/resume.schema.json",
+  "pdf": "/resume/kenth-magbanua-resume.pdf",
+  "picture": {
+    "src": "/images/resume.webp",
+    "alt": "Kenth Razen M. Magbanua’s résumé, one page: education, experience, projects and technical skills."
+  },
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:kenthrazen+apply@gmail.com",
+      "area": { "left": 15.85, "top": 5.18, "width": 21.41, "height": 1.89 }
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/kenthrazenmagbanua/",
+      "area": { "left": 39.87, "top": 5.18, "width": 26.96, "height": 1.89 }
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/KRMeeag",
+      "area": { "left": 69.44, "top": 5.18, "width": 14.71, "height": 1.89 }
+    }
+  ]
+}

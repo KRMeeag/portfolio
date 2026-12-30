@@ -34,6 +34,7 @@ Every word, link, colour and picture name is in [`src/content`](src/content). No
 | A project                              | `projects/<name>/details.json`                    |
 | Its case study                         | `projects/<name>/case-study.json`                 |
 | The order of the projects              | `projects.json`                                   |
+| The résumé                             | `resume.json`, and the files it names             |
 | Buttons, menus, labels, error messages | `ui.json`, `skim.json`, `loader.json`, and others |
 
 - **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
