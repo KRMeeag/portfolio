@@ -17,7 +17,6 @@ export const getProfile = (path: string) => ({
     sameAs: contact.links.map(({ url }) => url),
     address: {
       '@type': 'PostalAddress',
-      addressLocality: site.location.city,
       addressRegion: site.location.region,
       addressCountry: site.location.country,
     },
