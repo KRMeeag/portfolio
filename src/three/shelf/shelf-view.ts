@@ -29,6 +29,7 @@ const CLOSING = 0.55;
 const ENTRANCE_GAP = 0.13;
 
 type Item = ShelfBox & {
+  object: BoxLook['object'];
   phase: number;
   open: number;
   hover: number;
@@ -58,7 +59,7 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
   const items = await Promise.all(
     boxes.map(async (look, place): Promise<Item> => {
       const box = await loadShelfBox(look);
-      const item: Item = { ...box, phase: place * 1.7, open: 0, hover: 0 };
+      const item: Item = { ...box, object: look.object, phase: place * 1.7, open: 0, hover: 0 };
       if (look.object) return item;
       const [marks, site] = await Promise.all([loadQuestionMarks(), loadBuildingSite()]);
       item.content.add(marks.group);
@@ -86,11 +87,11 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
     if (item.lid) item.lid.rotation.x = lidAngle(item.open);
   };
 
-  const raise = ({ content, open: share, phase }: Item) => {
+  const raise = ({ content, object, open: share, phase }: Item) => {
     const sway = still
       ? { lift: 0, turn: 0 }
       : { lift: Math.sin(now * 1.6 + phase), turn: Math.sin(now * 0.7 + phase) };
-    const { y, z, scale, turn } = objectPose(share, sway);
+    const { y, z, scale, turn } = objectPose(share, sway, object);
     content.visible = share > RISES_AT;
     content.position.set(0, y, z);
     content.scale.setScalar(scale);
