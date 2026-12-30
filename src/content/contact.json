@@ -1,0 +1,22 @@
+{
+  "$schema": "schemas/contact.schema.json",
+  "heading": "Say hello back.",
+  "text": "Whether it’s a role, a project, or a hard problem you’d like made simple, I’d like to hear about it.",
+  "email": "kenthrazen+portfolio@gmail.com",
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/kenthrazenmagbanua/",
+      "handle": "linkedin.com/in/kenthrazenmagbanua"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/KRMeeag",
+      "handle": "github.com/KRMeeag"
+    }
+  ],
+  "figure": "The figure in a navy quarter-zip, with an envelope and the LinkedIn and GitHub marks floating around it. It takes out a phone or a laptop for whichever one you point at.",
+  "picture": "/images/mini-me/quarter-zip.webp"
+}

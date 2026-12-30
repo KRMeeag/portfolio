@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/project-details.schema.json",
+  "title": "SG Elections Live",
+  "brief": "Real-time election turnout for the whole student body. Built solo; turnout went up 7.8 points on the year before.",
+  "theme": {
+    "color": "#3C4FD4",
+    "ink": "#FFFFFF",
+    "background": "#17206B",
+    "tint": "#E3E7FF"
+  },
+  "box": {
+    "picture": "/images/projects/sg-elections-live/box.webp",
+    "badge": "ballot",
+    "object": "ballot-box",
+    "color": "#F4F1E8",
+    "ink": "#005B2D",
+    "badgeColor": "#005B2D"
+  },
+  "miniMe": {
+    "outfit": "hoodie",
+    "picture": "/images/mini-me/hoodie.webp",
+    "says": "Built this one solo, for our student election."
+  },
+  "links": [
+    {
+      "label": "Page code",
+      "url": "https://github.com/KRMeeag/live-vote-count-frontend-2526"
+    },
+    {
+      "label": "Server code",
+      "url": "https://github.com/KRMeeag/live-vote-count-backend-2526"
+    }
+  ],
+  "pictures": {
+    "turnout": {
+      "src": "/images/projects/sg-elections-live/turnout.webp",
+      "alt": "The turnout page: total turnout as a ring chart and a percentage, the colleges ranked by participation, and a code to scan to vote"
+    },
+    "turnoutClose": {
+      "src": "/images/projects/sg-elections-live/turnout-close.webp",
+      "alt": "The turnout page: total turnout as a ring chart and a percentage, the colleges ranked by participation, and a code to scan to vote"
+    }
+  },
+  "skim": {
+    "line": "Real-time election turnout for the whole student body.",
+    "picture": "turnout",
+    "pictureBackground": "#F1F1F2",
+    "role": "All of it, alone",
+    "result": "Turnout up 7.8 points on the year before",
+    "tools": ["React", "TypeScript", "Node", "Express"],
+    "did": [
+      "Built the page and the server in two days",
+      "Ranked colleges by share, so a small one can win",
+      "Added a switch that takes a college out while its count is checked"
+    ],
+    "steps": [
+      {
+        "name": "Vote",
+        "text": "Students vote on a form that fills a sheet"
+      },
+      {
+        "name": "Count",
+        "text": "The sheet adds up each college; no names leave it"
+      },
+      {
+        "name": "Ask",
+        "text": "Every open page asks the server on the minute"
+      },
+      {
+        "name": "Move",
+        "text": "The leaderboard slides to its new order"
+      }
+    ]
+  },
+  "showAndTell": {
+    "what": {
+      "text": "A live turnout page for our student election.",
+      "picture": "turnoutClose",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "contribution": {
+      "text": "I built all of it, alone, in two days.",
+      "picture": "turnoutClose",
+      "focus": {
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    },
+    "how": {
+      "steps": [
+        {
+          "name": "Vote",
+          "text": "on a form"
+        },
+        {
+          "name": "Count",
+          "text": "per college"
+        },
+        {
+          "name": "Ask",
+          "text": "every minute"
+        },
+        {
+          "name": "Move",
+          "text": "the board"
+        }
+      ],
+      "picture": "turnoutClose",
+      "focus": {
+        "x": 0.351,
+        "y": 0.67,
+        "zoom": 1.45
+      }
+    },
+    "result": {
+      "text": "Turnout went up 7.8 points on the year before.",
+      "picture": "turnoutClose",
+      "focus": {
+        "x": 0.351,
+        "y": 0.21,
+        "zoom": 1.45
+      }
+    },
+    "teaser": "What it does when the numbers stop"
+  }
+}

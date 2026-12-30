@@ -1,0 +1,22 @@
+{
+  "$schema": "schemas/case-studies.schema.json",
+  "back": "Back to work",
+  "facts": {
+    "role": "Role",
+    "when": "When",
+    "builtWith": "Built with"
+  },
+  "sectionsLabel": "Sections",
+  "sections": {
+    "context": "Context",
+    "ownership": "Ownership",
+    "approach": "Approach",
+    "execution": "Execution",
+    "challenges": "Challenges",
+    "outcomes": "Outcomes"
+  },
+  "progress": "{current} of {total}",
+  "links": "See it for yourself",
+  "next": "Next project",
+  "contact": "Say hello"
+}

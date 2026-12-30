@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "cover": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "lead": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "role": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "when": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "builtWith": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "ownership": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "approach": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "execution": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "challenges": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "outcomes": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "context",
+        "ownership",
+        "approach",
+        "execution",
+        "challenges",
+        "outcomes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "cover",
+    "lead",
+    "role",
+    "when",
+    "builtWith",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "description": "A name from \"pictures\" in details.json",
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/__schema3"
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/__schema19"
+      },
+      "minItems": 1,
+      "description": "The first part opens the section"
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "lead": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "text": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "notes": {
+          "description": "Short explanations, usually a why",
+          "$ref": "#/$defs/__schema17"
+        }
+      },
+      "required": [
+        "lead",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema4": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "__schema5": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "picture"
+            },
+            "picture": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "focus": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "0 is the left edge, 1 is the right edge"
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "0 is the top, 1 is the bottom"
+                },
+                "zoom": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 4,
+                  "description": "1 shows the whole picture"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "zoom"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "picture",
+            "focus"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "columns": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "rows": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "columns",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "diagram"
+            },
+            "description": {
+              "description": "The whole diagram in words, for people who can’t see it",
+              "$ref": "#/$defs/__schema1"
+            },
+            "steps": {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema13"
+              }
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "description",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "ownership"
+            },
+            "parts": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema14"
+              }
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "parts"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "facts"
+            },
+            "facts": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema15"
+              }
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "facts"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "clock"
+            },
+            "description": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "pages": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema16"
+              },
+              "description": "opensAt is in seconds"
+            },
+            "ticks": {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "caption": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "captionShowsKey": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "type",
+            "description",
+            "pages",
+            "ticks"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema6": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema7": {
+      "description": "Explains the colour of the marked parts",
+      "$ref": "#/$defs/__schema8"
+    },
+    "__schema8": {
+      "type": "boolean"
+    },
+    "__schema9": {
+      "type": "string",
+      "const": "table"
+    },
+    "__schema10": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "__schema11": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema12"
+      }
+    },
+    "__schema12": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/__schema1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "good",
+                  "new",
+                  "bad"
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "tone"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null",
+            "description": "An empty cell, drawn as a gap"
+          }
+        ]
+      }
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "tool": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "mine": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "name",
+        "tool"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "who": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "mine": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "part",
+        "who"
+      ],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "value": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "__schema16": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "opensAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "label",
+        "opensAt"
+      ],
+      "additionalProperties": false
+    },
+    "__schema17": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema18"
+      }
+    },
+    "__schema18": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "text": {
+          "minItems": 1,
+          "$ref": "#/$defs/__schema4"
+        }
+      },
+      "required": [
+        "heading",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "text": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema18"
+          }
+        }
+      },
+      "required": [
+        "heading",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

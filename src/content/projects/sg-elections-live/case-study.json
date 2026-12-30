@@ -1,0 +1,290 @@
+{
+  "$schema": "../../schemas/case-study.schema.json",
+  "cover": "turnout",
+  "lead": "A live web page for our student election, built on the Google Sheets API. It showed the voter turnout every minute, and ranked the colleges like teams in a game.",
+  "role": "All of it, alone",
+  "when": "Two days in Apr 2026",
+  "builtWith": [
+    "React",
+    "TypeScript",
+    "Node",
+    "Express",
+    "Google Sheets API",
+    "Tailwind",
+    "Vercel"
+  ],
+  "sections": {
+    "context": [
+      {
+        "lead": "The year before, only 55.2% of students voted.",
+        "text": [
+          "I suggested a live web page about voter turnout, which is the percentage of students who voted. The whole student body could vote."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "turnout",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "zoom": 1
+          }
+        },
+        "notes": [
+          {
+            "heading": "Why a web page",
+            "text": [
+              "To keep the election transparent: every student could see how the vote was going, all week. It also reminded them to vote. To keep it fun, the colleges competed in a live ranking, like teams in a game."
+            ]
+          }
+        ]
+      }
+    ],
+    "ownership": [
+      {
+        "lead": "I built all of it, alone, in two days.",
+        "text": [
+          "I started on a Saturday evening, and had a working version that same night. The last fix was on Monday morning."
+        ],
+        "evidence": {
+          "type": "ownership",
+          "parts": [
+            {
+              "part": "The whole thing",
+              "who": "Built by me: the page, the server and the read-only link to the sheet",
+              "mine": true
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "Why it was that fast",
+            "text": [
+              "I didn’t build a database or an admin page. The election team already kept the totals in a Google Sheet, and Google’s API let my server use them directly."
+            ]
+          }
+        ]
+      }
+    ],
+    "approach": [
+      {
+        "lead": "My server gets the totals from the Google Sheets API.",
+        "text": [
+          "Students vote on a Google Form, and a Google Sheet adds up the votes of each college. My server calls the Google Sheets API to get those totals. Its access is read-only, and it never sends out who voted, to follow the Data Privacy Act."
+        ],
+        "evidence": {
+          "type": "diagram",
+          "description": "Architecture: votes go through a Google Form into a sheet that adds up each college; a Node and Express server gets the totals from the Google Sheets API, with read-only access; a React page asks the server every minute",
+          "steps": [
+            {
+              "name": "Votes",
+              "tool": "Google Form and Sheet",
+              "items": [
+                {
+                  "text": "Added up per college"
+                }
+              ]
+            },
+            {
+              "name": "Server",
+              "tool": "Node, Express",
+              "items": [
+                {
+                  "text": "Google Sheets API"
+                },
+                {
+                  "text": "Read-only"
+                },
+                {
+                  "text": "No names"
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "tool": "React, TypeScript",
+              "items": [
+                {
+                  "text": "Asks every 60 seconds"
+                }
+              ]
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "The main limit",
+            "text": [
+              "Google allows one account only 60 read calls per minute. If the pages asked all the time, they would reach the limit and stop updating. This shaped the rest of the design."
+            ]
+          },
+          {
+            "heading": "Why not our own voting platform",
+            "text": [
+              "Google Forms already worked. A new platform would be risky and unnecessary for a student election."
+            ]
+          }
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "lead": "Colleges are ranked by percentage, so a small college can win.",
+        "text": [
+          "The page shows the percentage of students who voted in each college. When one college passes another, the rows move to show the new order."
+        ],
+        "evidence": {
+          "type": "picture",
+          "picture": "turnout",
+          "focus": {
+            "x": 0.385,
+            "y": 0.67,
+            "zoom": 1.72
+          }
+        },
+        "notes": [
+          {
+            "heading": "Why percentage",
+            "text": [
+              "My first version ranked colleges by number of votes. The biggest college could lead even if most of its students didn’t vote, so I changed it a few hours later."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Each page asks for new numbers every 60 seconds",
+        "text": [
+          "The page asks when you open it, and again at the start of every minute. A countdown shows when the next update comes."
+        ],
+        "evidence": {
+          "type": "clock",
+          "description": "One page opens 20 seconds in, another 45 seconds in. Each asks for the numbers as it opens, then both ask at one minute and at two minutes",
+          "pages": [
+            {
+              "label": "A page opened at 0:20",
+              "opensAt": 20
+            },
+            {
+              "label": "A page opened at 0:45",
+              "opensAt": 45
+            }
+          ],
+          "ticks": ["0:00", "1:00", "2:00"],
+          "caption": "Both ask at the same moment, on the minute",
+          "captionShowsKey": true
+        },
+        "notes": [
+          {
+            "heading": "Why 60 seconds",
+            "text": [
+              "To use fewer API calls and stay under Google’s limit, while the ranking still feels live."
+            ]
+          },
+          {
+            "heading": "Why the start of the minute",
+            "text": [
+              "At first, each page counted 60 seconds from the moment it was opened, so two people sitting together could see different numbers. Now every page follows the clock."
+            ]
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "lead": "The page had to stay live without reaching Google’s API limit.",
+        "text": [
+          "Every open page needs new numbers each minute, and every request could use one API call. If a call fails, the page keeps the last numbers and marks them as old, because an old number is better than a wrong one."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["What goes wrong", "What the page does"],
+          "rows": [
+            [
+              "The API limit is reached, or the server stops",
+              "Keeps the last numbers, and says they’re old"
+            ],
+            ["The data arrives damaged", "Ignores it, and keeps the last numbers"],
+            [
+              "A college’s count is being checked",
+              "Removes it from the ranking, and pauses the total"
+            ]
+          ]
+        },
+        "notes": [
+          {
+            "heading": "How I used a cache",
+            "text": [
+              "A cache is a saved copy of the totals. Many pages share it, so the server makes one API call instead of one for each page. On the last morning, the copy was out of date, so I turned the cache off to keep the numbers current. After the election, I rebuilt it."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What I fixed on the last morning",
+        "text": [
+          "Some problems only appeared when students were using the page. I watched it all morning, and fixed each problem as it came up."
+        ],
+        "evidence": {
+          "type": "table",
+          "columns": ["What came up", "Fixed by"],
+          "rows": [
+            [
+              "Screens updated at different times",
+              {
+                "text": "7:01 am",
+                "tone": "good"
+              }
+            ],
+            [
+              "The layout didn’t fit Chromebooks",
+              {
+                "text": "10:45 am",
+                "tone": "good"
+              }
+            ],
+            [
+              "A college logo was missing",
+              {
+                "text": "10:50 am",
+                "tone": "good"
+              }
+            ]
+          ],
+          "caption": "Monday, April 13, 2026. Times are from the commits."
+        }
+      }
+    ],
+    "outcomes": [
+      {
+        "lead": "Voter turnout went from 55.2% to 63.0%.",
+        "text": [
+          "The first number is from the 2024–2025 election. The second is from 2025–2026, when the page was live, and it is 7.8 percentage points higher. The page was one part of that effort, together with everyone who campaigned and ran the election."
+        ],
+        "evidence": {
+          "type": "facts",
+          "facts": [
+            {
+              "label": "Turnout",
+              "value": "63.0%, up from 55.2% the year before"
+            },
+            {
+              "label": "Lifespan",
+              "value": "Five days, until the election ended"
+            },
+            {
+              "label": "Next",
+              "value": "A new version is planned"
+            }
+          ]
+        },
+        "notes": [
+          {
+            "heading": "What I’d do differently",
+            "text": [
+              "Show insights, not only totals, and add who the candidates are and what they stand for. I would also work with the school to show the page on TVs around campus, so students see it without having to open it."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

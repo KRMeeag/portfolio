@@ -1,0 +1,309 @@
+{
+  "$schema": "schemas/awards.schema.json",
+  "heading": "Trophy shelf.",
+  "intro": "Wins so far, with the teams that got them. Pick one for the story behind it.",
+  "awards": [
+    {
+      "title": "Region IV-A Champion",
+      "event": "DICT Philippine Startup Challenge XI, with Second Vision",
+      "when": "2026",
+      "model": {
+        "kind": "trophy"
+      },
+      "theme": {
+        "background": "#E5533A",
+        "ink": "#210804"
+      },
+      "story": {
+        "lead": "We had five minutes to pitch Second Vision, our smart glasses for visually impaired people, and came out as the Region IV-A champions.",
+        "pictures": [
+          {
+            "src": "/images/awards/dict-startup-challenge.webp",
+            "alt": "Second Vision, Team Innovision, De La Salle Lipa, next to the plaque: Champion, Philippine Startup Challenge 11, Regional Competition, Region IV-A Calabarzon"
+          }
+        ],
+        "note": "The regional round was held online. This is the plaque, dated October 22, 2026.",
+        "parts": [
+          {
+            "heading": "Why we led with the business",
+            "text": "The device already worked, but five minutes is too short to demo it and make a case for it. So we settled the first doubt, whether it could stand up as a business, and kept the engineering ready for the questions."
+          },
+          {
+            "heading": "Why the questions went our way",
+            "text": "They were mostly technical: how far the depth estimation can be trusted, how it copes in the dark, what sets it apart, and whether there’s a market. We had an answer for each, because we had built and tested it ourselves. What sets it apart came out of our own survey: for 20 of 25 people, the aid they use tells them where something is, but not what it is."
+          },
+          {
+            "heading": "Why it changed how I build",
+            "text": "We came in thinking like researchers: is it new? Getting ready for this, and for the cluster round before the nationals, showed us that new isn’t enough if nobody would value it. So we went past the price, into market size (TAM, SAM and SOM) and validation. Who needs it now comes before how to build it."
+          }
+        ],
+        "project": "second-vision"
+      }
+    },
+    {
+      "title": "1st Runner-up",
+      "event": "BAYANI Lab Startup Competition, with Second Vision",
+      "when": "2026",
+      "model": {
+        "kind": "medal",
+        "label": "NO. 2"
+      },
+      "theme": {
+        "background": "#B8A5F0",
+        "ink": "#1C1537"
+      },
+      "story": {
+        "lead": "Second Vision again, this time through our school’s startup incubation program: picked for the top 10, then named 1st Runner-up.",
+        "pictures": [
+          {
+            "src": "/images/awards/bayani-lab.webp",
+            "alt": "Certificate of Fellowship, BAYANI Lab 2026"
+          }
+        ],
+        "note": "The fellowship certificate, from demo day on October 24, 2026.",
+        "parts": [
+          {
+            "heading": "Why we pitched again",
+            "text": "Second Vision was part of our school’s incubation program, and BAYANI Lab is where that program leads. It came right after the regionals, so we went in with the hard questions still fresh."
+          },
+          {
+            "heading": "How we got to second",
+            "text": "The ideas were screened first, and ours made the top 10. On pitch day we were named one of the top three. The final order came out on December 11, at the YABONG Conference: 1st Runner-up."
+          },
+          {
+            "heading": "Why it was worth it",
+            "text": "It brought us mentoring, and contacts we didn’t have before. It also showed me why some ideas go further than others: a working device gets people to listen, and a clear market gets them to back it."
+          }
+        ],
+        "project": "second-vision"
+      }
+    },
+    {
+      "title": "Champion",
+      "event": "Manulife University Hackathon",
+      "when": "2026",
+      "model": {
+        "kind": "trophy"
+      },
+      "theme": {
+        "background": "#E5533A",
+        "ink": "#210804"
+      },
+      "story": {
+        "lead": "My team won with a platform that helps colleagues who care about the same cause find each other, and act on it together.",
+        "pictures": [
+          {
+            "src": "/images/awards/manulife-hackathon.webp",
+            "alt": "Two Manulife University certificates held one over the other: Hackathon Champion behind, and Top KM Score Award, presented to Kenth Razen Magbanua, in front"
+          }
+        ],
+        "note": "The champion certificate has no name on it, so I’m holding it with the one that does.",
+        "parts": [
+          {
+            "heading": "Why this idea",
+            "text": "The theme was community and social good. Plenty of people want to help, but don’t know who around them cares about the same thing. So we made it work like clubs inside a company: find your people first, then do something together."
+          },
+          {
+            "heading": "Why we kept it small",
+            "text": "A hackathon has to prove that an idea works, not ship a finished product. So we kept the features few, in React and Express, and put the care into what a workplace tool can’t skip: sign-in, role-based access, and tests in Jest."
+          },
+          {
+            "heading": "Why I think it won",
+            "text": "It was feasible, and you could picture people using it. I’d take a smaller idea that can really be put in place over a bigger one that can’t."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dean’s List",
+      "event": "BS Computer Science, De La Salle Lipa · GPA 3.8 / 4.0",
+      "when": "2023 – now",
+      "model": {
+        "kind": "cap"
+      },
+      "theme": {
+        "background": "#F2B33D",
+        "ink": "#231A0B"
+      },
+      "story": {
+        "lead": "On the Dean’s List every term since 2023, with a GPA of 3.8 out of 4.0.",
+        "pictures": [
+          {
+            "src": "/images/awards/deans-list.webp",
+            "alt": "Certificate of Recognition: First Honor Awardee, with a grade point average of 3.8611, first semester of 2025 to 2026"
+          }
+        ],
+        "note": "My latest, first semester of 2025 – 2026. There’s one for every semester.",
+        "parts": [
+          {
+            "heading": "Why I can keep it up",
+            "text": "I choose. Next to a thesis, an internship and student organizations, something always has to wait, however well you plan. So I work out what’s at stake first, and put my time and effort where they count most."
+          },
+          {
+            "heading": "Why these classes shaped me",
+            "text": "Software Engineering 2 came closest to what the industry expects: the development life cycle, testing, and understanding the problem before solving it. Object-Oriented Programming, Mobile Development and Web Development came from a professor who also works in the industry, so we learned what the job asks for, not only what the course does."
+          },
+          {
+            "heading": "Why it matters to me",
+            "text": "It taught me grit. It also gave me that professor’s bar to measure myself against: know your object-oriented design, know modern frameworks like React, and be ready for the job before you leave school."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Champion",
+      "event": "Codex, JPCS DLSL",
+      "when": "2025",
+      "model": {
+        "kind": "trophy"
+      },
+      "theme": {
+        "background": "#E5533A",
+        "ink": "#210804"
+      },
+      "story": {
+        "lead": "Teams of three from IT, Computer Science and Computer Engineering raced through LeetCode-style problems. Mine won.",
+        "pictures": [
+          {
+            "src": "/images/awards/codex.webp",
+            "alt": "Certificate of Recognition for team nextGen: 1st place, Codex 2025"
+          }
+        ],
+        "note": "We competed as team nextGen, on November 6, 2025.",
+        "parts": [
+          {
+            "heading": "Why speed decides it",
+            "text": "The goal is to finish the problems as fast as you can. Being able to solve one isn’t enough; you have to see quickly what kind of problem it is."
+          },
+          {
+            "heading": "Why we were fast",
+            "text": "Practice. After enough LeetCode-style problems, you recognize a new one sooner and know where to start. We wrote in C++, which I’ve used since first year, so I could think about the problem and not the syntax. I was also in the middle of the national CodeChum challenge then, on the same platform."
+          },
+          {
+            "heading": "Why it matters now",
+            "text": "Speed is built long before the clock starts. All that practice means I can break down a problem on my own, without reaching for AI first. And when I do use AI, I can tell whether its answer holds up."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Finalist",
+      "event": "ACM TechSprint: Asteria, FEU Tech ACM · Top 10 of 40 teams",
+      "when": "2026",
+      "model": {
+        "kind": "rosette",
+        "label": "FINALIST",
+        "color": "#3C4FD4"
+      },
+      "theme": {
+        "background": "#86D3B0",
+        "ink": "#0F2A1E"
+      },
+      "story": {
+        "lead": "In 24 hours my team built Dunong, a study companion for Filipino learners, and finished in the top 10 of 40 teams.",
+        "pictures": [
+          {
+            "src": "/images/awards/techsprint-finalist.webp",
+            "alt": "The finalist card of team Fine Tuned, with Kenth’s name on it"
+          },
+          {
+            "src": "/images/awards/techsprint-certificate.webp",
+            "alt": "ACM TechSprint certificate, given June 27, 2026 at FEU Institute of Technology"
+          }
+        ],
+        "parts": [
+          {
+            "heading": "Why we picked one problem",
+            "text": "The brief was wide: a study companion for Filipino learners who face language and connectivity barriers. With 24 hours, we chose one thing that holds students back, the nerves of reciting out loud, over a long list of features. In Dunong they scan a printed module, explain it in their own words, and get feedback on accuracy and confidence."
+          },
+          {
+            "heading": "Why I took the DevOps",
+            "text": "Everything depended on one chain: camera, text recognition, Groq Whisper, then Llama 3.3. I put our React and Node apps on Vercel and Render, so the rest of the team could give that chain all their attention and keep it light."
+          },
+          {
+            "heading": "Why it changed how I design",
+            "text": "I used to reach for complex architectures first. This taught me that a focused, feasible idea is what ships in a day. The teams that stood out knew their users best: some made learning a game, and some ran the model on the device, so it worked offline. I look for that first now."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Semifinalist",
+      "event": "CodeChum National Programming Challenge, for De La Salle Lipa",
+      "when": "2025",
+      "model": {
+        "kind": "rosette",
+        "label": "SEMIFINAL",
+        "color": "#86D3B0",
+        "ink": "#0F2A1E"
+      },
+      "theme": {
+        "background": "#86D3B0",
+        "ink": "#0F2A1E"
+      },
+      "story": {
+        "lead": "I asked for a spot, became one of the ten students representing De La Salle Lipa, and we made it to the semifinals.",
+        "pictures": [
+          {
+            "src": "/images/awards/codechum.webp",
+            "alt": "CodeChum National Programming Challenge 2025, Season 2: certificate for Group Stage 2"
+          }
+        ],
+        "note": "From Group Stage 2 of Season 2, played from October 22 to November 14, 2025.",
+        "parts": [
+          {
+            "heading": "Why I prepared the way I did",
+            "text": "Every bracket is eight problems in one hour, so there’s no time to reinvent the wheel. I memorized the parts of the C++ standard library that save the most time, kept the basics sharp on HackerRank and Codewars, and worked through the school’s own set of past problems. I picked C++ because I’ve written it since first year."
+          },
+          {
+            "heading": "Why I move on when I’m stuck",
+            "text": "One hard problem can eat the time of several others. So I go to the next one, or solve the test cases I can."
+          },
+          {
+            "heading": "Why it matters now",
+            "text": "Like Codex, it’s practice in thinking for myself. With an hour on the clock, I had to work through each problem in my own head. That’s still how I start, before AI, and it’s how I can judge what AI gives me."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Best Kobayashi Maru Score",
+      "event": "Manulife University training",
+      "when": "2026",
+      "model": {
+        "kind": "star"
+      },
+      "theme": {
+        "background": "#3C4FD4",
+        "ink": "#FFFFFF"
+      },
+      "story": {
+        "lead": "The Kobayashi Maru is Star Trek’s no-win test. Ours was one person, one website, a list of requirements and a few hours.",
+        "pictures": [
+          {
+            "src": "/images/awards/kobayashi-maru-photo.webp",
+            "alt": "Kenth, smiling and pointing back at the Manulife sign on the wall"
+          },
+          {
+            "src": "/images/awards/kobayashi-maru.webp",
+            "alt": "Certificate: Top KM Score Award, for the highest score in the Kobayashi Maru Challenge of Manulife University Software Engineering, Cohort 30"
+          }
+        ],
+        "parts": [
+          {
+            "heading": "Why I went past the list",
+            "text": "Finishing every requirement got me 100 on the rubric. But a list says what to build, not what the site is for. So I asked what someone running it for real would want next, and added an analytics page."
+          },
+          {
+            "heading": "Why mine was picked",
+            "text": "Others scored 100 too. What set mine apart was what the rubric didn’t ask for: that page, and a clean interface."
+          },
+          {
+            "heading": "Why I still work this way",
+            "text": "Requirements are where the work starts. Nobody can list everything they’ll need, so the useful question is what they would ask for next."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "modes": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "skim": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "explore": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "toSkim": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "toExplore": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "nowSkim": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "nowExplore": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "label",
+        "skim",
+        "explore",
+        "toSkim",
+        "toExplore",
+        "nowSkim",
+        "nowExplore"
+      ],
+      "additionalProperties": false
+    },
+    "menu": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "navigation": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "resume": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "explore": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "skim": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        }
+      },
+      "required": [
+        "label",
+        "navigation",
+        "resume",
+        "explore",
+        "skim"
+      ],
+      "additionalProperties": false
+    },
+    "tips": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "dismiss": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "skim": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "explore": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "label",
+        "dismiss",
+        "skim",
+        "explore"
+      ],
+      "additionalProperties": false
+    },
+    "resume": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "heading": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "download": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "downloadShort": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "close": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "page": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "zoomIn": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "zoomOut": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "label",
+        "heading",
+        "download",
+        "downloadShort",
+        "close",
+        "page",
+        "zoomIn",
+        "zoomOut"
+      ],
+      "additionalProperties": false
+    },
+    "pictures": {
+      "type": "object",
+      "properties": {
+        "open": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "openWhole": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "close": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "open",
+        "openWhole",
+        "close"
+      ],
+      "additionalProperties": false
+    },
+    "sound": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "on": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "off": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "label",
+        "on",
+        "off"
+      ],
+      "additionalProperties": false
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "top"
+      ],
+      "additionalProperties": false
+    },
+    "newTab": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "copy": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "copied": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "copyFailed": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "modes",
+    "menu",
+    "tips",
+    "resume",
+    "pictures",
+    "sound",
+    "footer",
+    "newTab",
+    "copy",
+    "copied",
+    "copyFailed"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "description": "The id of the section",
+          "$ref": "#/$defs/__schema0"
+        },
+        "label": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "A colour, written as # and six digits. For example #F2B33D"
+        },
+        "listsProjects": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target",
+        "label",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "picture": {
+          "type": "string",
+          "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
+          "description": "A picture in the public folder. For example /images/awards/codex.webp"
+        }
+      },
+      "required": [
+        "text",
+        "picture"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

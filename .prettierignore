@@ -3,3 +3,4 @@ package-lock.json
 coverage
 playwright-report
 test-results
+src/content/schemas

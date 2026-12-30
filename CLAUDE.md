@@ -50,8 +50,9 @@ tests/           unit tests for content, browser tests for the main paths
 
 - **Nothing is hardcoded.** Text, links, dates, lists, colours and picture names live in `src/content/*.json`. Components receive them as props. If a word on the page is not in a JSON file, that is a bug.
 - One fact lives in one place. Skim, Explore, case studies, metadata and structured data all read the same files.
-- Every file has a zod schema. A mistake must stop the build and name the file and the entry. JSON Schema files are generated from zod, so editors suggest valid values.
-- Files: `site`, `hero`, `about`, `projects/<slug>`, `skills`, `career`, `awards`, `contact`, `ui`, `errors`.
+- Every file has a zod schema. A mistake must stop the build and name the file and the entry. JSON Schema files are generated from zod with `npm run content:schemas`, so editors suggest valid values.
+- Files: `site`, `hero`, `about`, `projects` (the order), `projects/<slug>/details`, `projects/<slug>/case-study`, `skills`, `career`, `awards`, `contact`. Words that belong to one part of the page: `ui`, `skim`, `loader`, `case-studies`, `errors`.
+- Read content with `@/lib/content`. Names with a drawing or a 3D model (outfits, props, icons, awards) are listed in `lib/content/options.ts`.
 - Schemas and zod stay on the server. Pass only the needed fields to client components.
 - Tuning numbers for 3D and animation are named constants next to the code that uses them.
 
@@ -104,7 +105,7 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 ## Plan
 
 - [x] 1. Setup: Next.js, linting, tests, commit message check, GitHub Actions, README
-- [ ] 2. Content: all JSON files, schemas and tests
+- [x] 2. Content: all JSON files, schemas and tests
 - [ ] 3. Shared parts: tokens, fonts, buttons, header, menu, dialog, picture viewer
 - [ ] 4. Skim, résumé, contact details, basic SEO, error pages. The site can go live here
 - [ ] 5. Case studies
