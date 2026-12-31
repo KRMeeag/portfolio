@@ -41,6 +41,32 @@
   pointer-events: none;
 }
 
+/*
+ * Where `three/hero/layout.ts` puts the mini-me. On a phone its size follows the width of the
+ * picture, on a larger screen the height.
+ */
+.outline {
+  container-type: size;
+}
+
+.miniMe {
+  top: calc(55% - 21.4cqw);
+  left: 50%;
+  height: 137cqw;
+}
+
+@container (aspect-ratio >= 17/20) {
+  .miniMe {
+    top: 38.6%;
+    height: 88.8%;
+  }
+}
+
+/* The parcel is its own loading screen. */
+:global(html:not([data-skips-parcel])) .outline {
+  display: none;
+}
+
 .flat {
   position: absolute;
   bottom: 0;
@@ -321,7 +347,7 @@
   }
 }
 
-/* A returning visitor, and a browser without JavaScript, see the words from the first moment. */
+/* Without the parcel, and without JavaScript, the words are there from the first moment. */
 :global(html[data-skips-parcel]) .hero :is(.introduction, .links, [data-arrives]) {
   visibility: visible;
   opacity: 1;

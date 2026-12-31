@@ -668,7 +668,7 @@
   }
 }
 
-/* Someone who has been here before has the files already. */
+/* Someone who has been here before, or who began in Skim. */
 :global(html[data-skips-parcel]) .loader {
   display: none;
 }

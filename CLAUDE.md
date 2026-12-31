@@ -96,7 +96,8 @@ tests/           unit tests for content, browser tests for the main paths
 
 ## Loading screen and hero
 
-- The parcel only covers the first visit. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- The parcel is for a visit that starts in Explore, and only the first time. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- A visit that starts in Skim gets no parcel at all (`started-in` in session storage). Skim is there at once, and Explore opens on the hero with the outline of the mini-me until the real one pops in. A returning visitor sees that outline too.
 - The numbers on the label are real: they count the bytes of the first trait's models. The other outfits load after the mini-me has arrived.
 - There is always a way out: "Look at my simplified portfolio" works from the first moment, and a failed download offers it next to "Try again".
 - A browser without 3D gets a picture of the mini-me. A browser without JavaScript gets the words right away.

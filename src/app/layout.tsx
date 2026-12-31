@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={bricolage.variable}
       data-scroll-behavior="smooth"
-      // Explore marks returning visitors here before React starts.
+      // Explore marks here, before React starts, who gets no parcel.
       suppressHydrationWarning
     >
       <body>

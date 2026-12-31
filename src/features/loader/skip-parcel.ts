@@ -14,7 +14,8 @@ const skipsParcel = () => skipKey in document.documentElement.dataset;
 /** True when the hero opens without the loading screen, or when that is over. */
 export const useSkipsParcel = () => useSyncExternalStore(subscribe, skipsParcel, () => false);
 
-function skipParcel() {
+/** From now on, and until the page is loaded again, the hero opens without the parcel. */
+export function skipParcel() {
   document.documentElement.dataset[skipKey] = '';
   listeners.forEach((listener) => listener());
 }

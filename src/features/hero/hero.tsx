@@ -12,6 +12,8 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
+import { MiniMeSkeleton } from '@/components/skeleton/mini-me-skeleton';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loader';
 import { rememberVisit, useSkipsParcel } from '@/features/loader/skip-parcel';
 import type { Hero as HeroContent } from '@/lib/content';
@@ -28,7 +30,7 @@ import { useTraits } from './use-traits';
 /** Milliseconds after the parcel starts to open. */
 const ARRIVE_AFTER = { moving: 820, still: 200 };
 const OPEN_AFTER = { moving: 1450, still: 450 };
-/** For a returning visitor, there is no parcel to wait for. */
+/** Without the parcel, there is nothing to wait for. */
 const RETURN_AFTER = 300;
 /** The other outfits load once the entrance is over. */
 const LOAD_REST_AFTER = 1500;
@@ -164,6 +166,9 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
         </div>
         <HeroLinks {...links} />
       </div>
+      <SceneSkeleton isLoading={!hasArrived} className={styles.outline}>
+        <MiniMeSkeleton className={styles.miniMe} />
+      </SceneSkeleton>
       <div ref={stage} className={styles.stage} aria-hidden="true" />
       {hasArrived && status !== 'ready' && (
         <Image
