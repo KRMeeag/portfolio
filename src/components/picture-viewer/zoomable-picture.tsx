@@ -10,6 +10,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { Icon } from '@/components/icon/icon';
+import { LoadingPicture } from '@/components/skeleton/loading-picture';
 import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
 import { fit, overThumbnail, type Box } from './geometry';
@@ -118,7 +119,7 @@ export function ZoomablePicture({
         data-open={Boolean(size)}
         onClick={open}
       >
-        <Image {...picture} alt={alt} sizes={sizes} />
+        <LoadingPicture {...picture} alt={alt} sizes={sizes} />
         <span className="sr-only">. {labels.open}</span>
         <span className={styles.hint}>
           <Icon name="expand" size={18} />
