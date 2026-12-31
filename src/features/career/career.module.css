@@ -111,7 +111,7 @@
 
 .mast {
   top: calc(50% - 38 * var(--unit));
-  bottom: calc(50% - 39 * var(--unit));
+  bottom: calc(50% - 42 * var(--unit));
   left: calc(50% + 23.5 * var(--unit));
   width: calc(3 * var(--unit));
 }

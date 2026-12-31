@@ -1,4 +1,4 @@
-import { Group, Mesh, Texture } from 'three';
+import { Box3, Group, Mesh, Texture } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createTowerView, type TowerView } from '@/three/career/tower-view';
 import type { Stage } from '@/three/stage/stage';
@@ -36,6 +36,12 @@ describe('createTowerView', () => {
         .flatMap(pointsOf);
       const gap = Math.min(...hook.map((corner) => corner.distanceTo(top)));
       expect(gap, `after ${time.toFixed(1)} s`).toBeLessThan(TOUCHING);
+    }
+  });
+
+  it('puts everything on the floor, so each shadow starts under its thing', () => {
+    for (const name of ['foot', 'plinth', 'cone']) {
+      expect(new Box3().setFromPoints(pointsOf(find(name))).min.y, name).toBeCloseTo(0);
     }
   });
 
