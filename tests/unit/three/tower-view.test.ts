@@ -38,4 +38,21 @@ describe('createTowerView', () => {
       expect(gap, `after ${time.toFixed(1)} s`).toBeLessThan(TOUCHING);
     }
   });
+
+  it.each([
+    [288, 440],
+    [390, 440],
+    [600, 440],
+    [899, 440],
+    [334, 780],
+    [540, 780],
+  ])('shows all of the crane on a canvas of %i by %i', (width, height) => {
+    tower.resize(width, height);
+    tower.update(0);
+    const places = pointsOf(tower.scene.getObjectByName('top')!.parent!).map((corner) =>
+      corner.project(tower.camera),
+    );
+    const reach = Math.max(...places.map(({ x, y }) => Math.max(Math.abs(x), Math.abs(y))));
+    expect(reach).toBeLessThan(1);
+  });
 });

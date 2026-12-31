@@ -5,7 +5,7 @@ import { approach, fall } from '../lib/math';
 import { pick } from '../lib/pick';
 import { createSpring } from '../lib/spring';
 import { createFloorShadow, createLights } from '../lib/studio';
-import { createCamera, HALF_VIEW } from '../lib/view';
+import { cornersOf, createCamera, HALF_VIEW, stepBack } from '../lib/view';
 import { careerModels } from '../models';
 import type { Stage, View } from '../stage/stage';
 import { loadBlock, type BlockLook } from './block';
@@ -85,6 +85,7 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
   }));
   const targets = [...stack.map(({ holder }) => holder), next];
   const height = PLINTH + craneHeight + CRANE.top;
+  const corners = cornersOf([crane.group, plinth, cone]);
 
   let raised: number | undefined;
   let now = 0;
@@ -129,11 +130,13 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
     camera,
     resize(width, view) {
       const aspect = width / view;
-      const distance = Math.max((height / 2 + 0.25) / HALF_VIEW, HALF_WIDTH / (HALF_VIEW * aspect));
+      const nearest = Math.max((height / 2 + 0.25) / HALF_VIEW, HALF_WIDTH / (HALF_VIEW * aspect));
       camera.aspect = aspect;
-      camera.position.set(0, height / 2 + 0.9, distance);
-      camera.lookAt(0, height / 2 - 0.1, 0);
       camera.updateProjectionMatrix();
+      stepBack(camera, corners, nearest, (distance) => {
+        camera.position.set(0, height / 2 + 0.9, distance);
+        camera.lookAt(0, height / 2 - 0.1, 0);
+      });
     },
     update(dt) {
       now += dt;
