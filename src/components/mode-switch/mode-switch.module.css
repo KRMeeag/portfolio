@@ -1,4 +1,5 @@
 .switch {
+  isolation: isolate;
   display: flex;
   flex: none;
   padding: 3px;
@@ -28,12 +29,20 @@
 }
 
 .mode[aria-current] {
-  background: var(--page-ink);
   color: var(--page-paper);
   font-weight: 700;
-  transition:
-    background-color 0.7s,
-    color 0.7s;
+  transition: color 0.7s;
+}
+
+/* The mark lies behind the words, so it can slide from one half to the other. */
+.mode[aria-current]::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--page-ink);
+  transition: background-color 0.7s;
+  content: '';
 }
 
 @media (width >= 56.25rem) {
