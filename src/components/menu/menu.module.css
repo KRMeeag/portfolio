@@ -19,7 +19,15 @@
   height: var(--button);
   border: 1.5px solid currentColor;
   border-radius: 50%;
-  transition: transform 0.3s var(--ease-spring);
+  background: var(--controls-paper, transparent);
+  box-shadow: var(--controls-shadow, none);
+  transition:
+    background-color 0.25s,
+    transform 0.3s var(--ease-spring);
+}
+
+.button[aria-expanded='true'] {
+  box-shadow: none;
 }
 
 .button:hover {

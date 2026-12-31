@@ -4,8 +4,11 @@
   padding: 3px;
   border: 1.5px solid;
   border-radius: 999px;
+  background: var(--controls-paper, transparent);
+  box-shadow: var(--controls-shadow, none);
   font-size: 0.8125rem;
   font-weight: 600;
+  transition: background-color 0.25s;
 }
 
 .mode {

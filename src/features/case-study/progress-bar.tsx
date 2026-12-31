@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { HomeLink } from '@/components/home-link/home-link';
 import { Icon } from '@/components/icon/icon';
 import { fill } from '@/lib/fill';
 import { useDisclosure } from '@/lib/use-disclosure';
@@ -10,7 +11,7 @@ import type { SectionLabels } from './section-links';
 import { useReadingPosition } from './use-reading-position';
 
 type Props = {
-  back: { label: string; href: string };
+  back: { label: string; part: string };
   label: string;
   progress: string;
   sections: SectionLabels;
@@ -38,9 +39,13 @@ export function ProgressBar({ back, label, progress, sections, stops }: Props) {
     <div ref={bar} className={styles.bar} {...around}>
       {open && <div className="fixed inset-0 -z-1" onClick={close} />}
       <div className="flex h-14 items-center gap-1 pr-4 pl-2">
-        <a href={back.href} aria-label={back.label} className="grid size-11 place-items-center">
+        <HomeLink
+          part={back.part}
+          aria-label={back.label}
+          className="grid size-11 place-items-center"
+        >
           <Icon name="arrow" className="rotate-180" />
-        </a>
+        </HomeLink>
         <button {...button} className={styles.toggle} onClick={press}>
           {names[index]?.[1]}
           <Icon name="chevron" size={18} />

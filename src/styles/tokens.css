@@ -9,6 +9,7 @@
 
   --color-*: initial;
   --color-white: #ffffff;
+  --color-paper: #fffdf8;
   --color-cream: #fff8ec;
   --color-ink: #1b1a17;
   --color-outline: #231a0b;
@@ -20,6 +21,7 @@
   --color-marigold: #f2b33d;
   --color-red: #c23a22;
   --color-slate: #2b323c;
+  --color-hazard: #f5c25f;
   --color-thumb: rgb(120 112 104 / 0.62);
 
   --page-paper: var(--color-cream);

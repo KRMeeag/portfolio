@@ -11,6 +11,7 @@ export const drawings = {
   close: drawing(<path d="M5 5l14 14M19 5L5 19" />),
   download: drawing(<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />),
   expand: drawing(<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />),
+  external: drawing(<path d="M8 5h11v11M19 5L6 18" />),
   reload: drawing(<path d="M20 12a8 8 0 1 1-2.6-5.9M20.5 3v5h-5" />),
   email: drawing(
     <path

@@ -4,10 +4,14 @@ const base =
 const kinds = {
   solid:
     'bg-ink text-cream shadow-[0_5px_0_var(--color-shade)] hover:-translate-y-0.5 hover:shadow-[0_7px_0_var(--color-shade)] active:translate-y-0.5 active:shadow-[0_2px_0_var(--color-shade)]',
+  /** On a coloured section: cream, with the words in the section's own colour. */
+  light:
+    'bg-cream text-(--page-paper) hover:-translate-y-0.5 hover:shadow-[0_8px_0_-2px_rgb(0_0_0/0.25)]',
   outline: 'border-[2.5px] border-outline text-outline hover:bg-outline hover:text-cream',
 };
 
 const sizes = {
+  small: 'min-h-12 px-6 text-[1.0625rem] md:min-h-13',
   medium: 'min-h-14 px-6.5 text-[1.0625rem]',
   large: 'min-h-13.5 px-5 text-[1.0625rem] md:min-h-15 md:px-7 md:text-lg',
 };

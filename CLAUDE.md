@@ -17,7 +17,7 @@ A portfolio for a software engineer who also likes making things and IoT. It is 
 
 - **Conventional Commits, always**: `type(scope): summary`, in the imperative, lower case, no full stop, 72 characters or fewer.
   - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
-  - Scopes: `content`, `hero`, `loader`, `skim`, `projects`, `skills`, `career`, `awards`, `contact`, `three`, `sound`, `seo`, `ui`, `errors`, `deps`.
+  - Scopes: `content`, `hero`, `loader`, `skim`, `about`, `projects`, `skills`, `career`, `awards`, `contact`, `three`, `sound`, `seo`, `ui`, `errors`, `deps`.
   - Examples: `feat(hero): cycle traits from hero.json`, `fix(loader): keep the tear strip inside small screens`.
 - **Atomic**: one commit does one thing, and lint, types and build pass at every commit. Never mix a refactor with a behaviour change.
 - **Author**: every commit is authored and committed by the owner, `KRMeeag <98804574+KRMeeag@users.noreply.github.com>`. Set this in the repository's own git config and check it with `git log --format='%an <%ae> | %cn <%ce>'` before pushing.
@@ -37,13 +37,15 @@ The Next.js docs for the installed version ship in `node_modules/next/dist/docs`
 src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
   content/       every word, link, colour choice and list, as JSON. The owner edits this
-  features/      one folder per section: hero, loader, projects, skills, career, awards, contact, skim, case-study, errors
+  features/      one folder per section: hero, loader, about, projects, skills, career, awards, contact, skim, case-study, errors
   components/    shared parts: icon, logo, button, header, menu, switch, tip, picture and résumé viewers, footer, scrollbar
   three/         everything 3D. Loaded with a dynamic import only
     models/      finished models: the mini-me, one file per outfit, one file per prop
     figure/      the mini-me: skeleton, clothes, and one file per behaviour (blink, wave, press)
     props/       how each prop rests and moves
     hero/        the hero's scene
+    stage/       one renderer that draws every small scene below the hero
+    shelf/       the shelf of project boxes
     lib/         what every scene shares: light, camera, shadows, loading
   lib/           content loading and validation, seo, sound, hooks
   styles/        design tokens
@@ -99,7 +101,17 @@ tests/           unit tests for content, browser tests for the main paths
 - There is always a way out: "Look at my simplified portfolio" works from the first moment, and a failed download offers it next to "Try again".
 - A browser without 3D gets a picture of the mini-me. A browser without JavaScript gets the words right away.
 - The bar under the lines is the clock: when it is full, the next line comes. It stops for the pause button and for any open window. With reduced motion it only runs when the visitor presses play.
-- The menu only lists sections that exist. Until Explore has its own projects and contact details, the hero's links go to Skim.
+- The menu only lists sections that exist. Until Explore has its own contact details, that link in the hero goes to Skim.
+- Past the hero, the switch and the menu get a cream background, because the sections have their own colours.
+
+## Pick a box, and show and tell
+
+- The shelf opens the box in front. Dragging, the arrows, the dots, the menu and an address such as `/#sobre` all choose a project. The last box is the next project and has no case study.
+- The window tells four things about a project, one at a time: what it is, what I did, how it works, how it went. Keep each one to a sentence or two: the details belong to the case study.
+- The picture keeps its size in every step and for every project. The window has no box animation.
+- The mini-me's arm bends just under the sleeve, never lower. The poses are in `three/figure/gesture.ts`.
+- "Back to work" in a case study leads to the version the visitor came from, and to the same project.
+- A part never positions itself: whoever uses it gives it a place. Two CSS modules on one element have no fixed order.
 
 ## Error pages
 
@@ -136,7 +148,7 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 5. Case studies, and the button in Skim that opens them
 - [x] 6. 3D base: mini-me, outfits and props as separate files, and a preview at `/dev`
 - [x] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
-- [ ] 8. Explore, part 1: About me, Pick a box, show and tell
+- [x] 8. Explore, part 1: About me, Pick a box, show and tell
 - [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [ ] 10. Sound, and the animation between Skim and Explore
 - [ ] 11. Final pass: link previews, speed, accessibility, Safari and real phones

@@ -10,12 +10,14 @@
     "background": "#2B323C",
     "box": {
       "picture": "/images/projects/upcoming/box.webp",
+      "badge": "/images/projects/upcoming/badge.webp",
+      "label": "Soon",
       "color": "#C99A62",
-      "ink": "#231A0B",
-      "badgeColor": "#FFF8EC"
+      "ink": "#231A0B"
     },
     "miniMe": {
       "outfit": "sweater",
+      "eyewear": "goggles",
       "picture": "/images/mini-me/sweater.webp",
       "says": "Goggles on! I’m still working on this one."
     },

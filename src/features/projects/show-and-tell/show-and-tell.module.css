@@ -1,0 +1,277 @@
+.window {
+  --page-ink: var(--color-cream);
+  --focus: var(--color-cream);
+
+  container-type: size;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  scrollbar-width: none;
+  transition: background-color 0.6s ease;
+}
+
+.window::backdrop {
+  background: none;
+}
+
+.window[open] {
+  animation: appear 0.35s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On a phone: one thing under the other, and the mini-me gets the height that is left. */
+.layout {
+  --shape: 1.6;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-top: 82px;
+  overflow: hidden;
+}
+
+.title {
+  position: absolute;
+  top: 26px;
+  right: 76px;
+  left: 20px;
+  font-size: 2.25rem;
+}
+
+.picture {
+  flex: none;
+  width: min(100cqw - 40px, 32cqh * var(--shape));
+  margin-left: 20px;
+  animation: drop 0.7s var(--ease-glide) both;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.speech {
+  --side: 14px;
+  /* Where the tail ends, from the left of the bubble: over the mini-me. */
+  --tail: calc(var(--speaker) - var(--side));
+
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin: 26px var(--side) 0;
+  transform-origin: var(--tail) 100%;
+  animation: pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.1s both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+
+.miniMe {
+  position: relative;
+  flex: 1 0 164px;
+  max-height: 400px;
+  margin-top: auto;
+}
+
+.flat {
+  bottom: 0;
+  left: var(--speaker);
+  width: auto;
+  max-width: none;
+  height: calc(100% - 10px);
+  transform: translateX(-50%);
+}
+
+.actions {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.close:hover {
+  transform: scale(1.08);
+}
+
+@media (width < 61.25rem) and (height < 740px) {
+  .picture {
+    width: min(100cqw - 40px, 25cqh * var(--shape));
+  }
+}
+
+@media (37.5rem <= width < 61.25rem) and (height >= 900px) {
+  .picture {
+    width: min(100cqw - 40px, 42cqh * var(--shape));
+  }
+}
+
+@media (width < 23.4375rem) {
+  .title {
+    font-size: 1.9375rem;
+  }
+}
+
+@media (width < 21.875rem) {
+  .title {
+    top: 30px;
+    font-size: 1.5625rem;
+  }
+}
+
+/* On a wide screen everything has its own place, worked out from the size of the window. */
+@media (width >= 61.25rem) {
+  .layout {
+    --left: max(48px, 4cqw);
+    --title: min(60px, 7cqh);
+    --title-top: max(30px, 4.6cqh);
+    --title-gap: 34px;
+    --under: 142px;
+    --actions-gap: 40px;
+    /* Never too narrow for its dots and its button. */
+    --speech-width: clamp(292px, 27.5cqw, 390px);
+    --speech-right: max(28px, 3.3cqw);
+    --top: calc(var(--title-top) + var(--title) + var(--title-gap));
+    --room: calc(100cqh - var(--top) - var(--under));
+    --height: min(
+      (63.5cqw - var(--left) + 48px) / var(--shape),
+      (100cqw - var(--speech-right) - var(--speech-width) - var(--left) - 40px) / var(--shape),
+      var(--room)
+    );
+    --picture-top: calc(var(--top) + max(0px, (var(--room) - var(--height)) * 0.4));
+
+    display: block;
+    height: 100%;
+    padding-top: 0;
+  }
+
+  .title {
+    top: var(--title-top);
+    right: 120px;
+    left: calc(var(--left) + 10px);
+    font-size: var(--title);
+  }
+
+  .picture {
+    position: absolute;
+    top: var(--picture-top);
+    left: var(--left);
+    width: calc(var(--height) * var(--shape));
+    margin: 0;
+  }
+
+  .speech {
+    --tail: 142px;
+
+    position: absolute;
+    right: var(--speech-right);
+    bottom: 56.5cqh;
+    width: var(--speech-width);
+    margin: 0;
+    transform-origin: 40% 100%;
+  }
+
+  .miniMe {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(82.2cqh, 43cqw);
+    max-height: none;
+  }
+
+  .flat {
+    right: 4%;
+    bottom: -11cqh;
+    left: auto;
+    height: 63cqh;
+    transform: none;
+  }
+
+  .actions {
+    top: calc(var(--picture-top) + var(--height) + var(--actions-gap));
+    right: auto;
+    bottom: auto;
+    left: var(--left);
+  }
+
+  .close {
+    top: 28px;
+    right: 28px;
+  }
+}
+
+@media (width >= 61.25rem) and (height < 760px) {
+  .layout {
+    --title-gap: 28px;
+    --under: 112px;
+    --actions-gap: 32px;
+  }
+}
+
+@media (width >= 61.25rem) and (height < 660px) {
+  .speech {
+    bottom: 53cqh;
+  }
+}
+
+/* Leaves room for the close button above the bubble. */
+@media (61.25rem <= width < 75rem) and (660px <= height < 760px) {
+  .speech {
+    bottom: 54cqh;
+  }
+}
+
+@media (width >= 75rem) {
+  .miniMe {
+    width: min(82.2cqh, 52cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .close {
+    transition: none;
+  }
+
+  .window[open],
+  .picture,
+  .speech {
+    animation: none;
+  }
+}

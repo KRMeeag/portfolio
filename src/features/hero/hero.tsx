@@ -16,6 +16,8 @@ import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loade
 import { rememberVisit, useIsReturning } from '@/features/loader/returning-visit';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
+import { useInView } from '@/lib/use-in-view';
+import { viewPoint } from '@/lib/view-point';
 import { HeroLinks } from './hero-links';
 import styles from './hero.module.css';
 import { TraitControls } from './trait-controls';
@@ -30,6 +32,8 @@ const OPEN_AFTER = { moving: 1450, still: 450 };
 const RETURN_AFTER = 300;
 /** The other outfits load once the entrance is over. */
 const LOAD_REST_AFTER = 1500;
+/** With less of the hero on screen, the lines wait. */
+const AUDIENCE = 0.1;
 
 type Props = {
   words: Omit<HeroContent, 'picture' | 'links'>;
@@ -42,15 +46,11 @@ type Props = {
   children: ReactNode;
 };
 
-/** A point on the element, from -1 to 1, with (0, 0) in the middle. */
-const toView = ({ currentTarget, clientX, clientY }: MouseEvent) => {
-  const { left, top, width, height } = currentTarget.getBoundingClientRect();
-  return [((clientX - left) / width) * 2 - 1, 1 - ((clientY - top) / height) * 2] as const;
-};
-
 /** The first screen of Explore: the mini-me says who it is, one line at a time. */
 export function Hero({ words, picture, links, loader, bytes, children }: Props) {
   const { greeting, heading, traits, screens, controls } = words;
+  const section = useRef<HTMLElement>(null);
+  const isInView = useInView(section, { share: AUDIENCE });
   const three = useHeroScene({ traits, screens, bytes });
   const { stage, scene, status, still, prepare } = three;
   const { current, previous, go } = useTraits({ count: traits.length, onChange: three.show });
@@ -113,18 +113,19 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
 
   const follow = (event: PointerEvent) => {
     if (!hasArrived || !scene.current) return;
-    const point = toView(event);
+    const point = viewPoint(event.currentTarget, event);
     scene.current.pointAt(...point);
     setIsOnFigure(scene.current.isOnFigure(...point));
   };
   const press = (event: MouseEvent) => {
     const isControl = event.target instanceof Element && event.target.closest('a, button');
-    if (hasArrived && !isControl) scene.current?.press(...toView(event));
+    if (hasArrived && !isControl) scene.current?.press(...viewPoint(event.currentTarget, event));
   };
   const open = useCallback(() => setIsOpening(true), []);
 
   return (
     <section
+      ref={section}
       id="top"
       className={styles.hero}
       data-phase={isReturning ? 'open' : isOpening ? 'opening' : 'loading'}
@@ -154,6 +155,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
             isFirst={previous === undefined}
             hasStarted={hasArrived}
             isPaused={isPaused}
+            isInView={isInView}
             still={still}
             onPause={setIsPausedByVisitor}
             onShow={go}

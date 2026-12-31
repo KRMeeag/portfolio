@@ -106,17 +106,18 @@
       "type": "object",
       "properties": {
         "picture": {
+          "description": "The whole box, for browsers without 3D",
           "$ref": "#/$defs/__schema10"
         },
         "badge": {
-          "type": "string",
-          "enum": [
-            "innovision",
-            "ballot",
-            "sobre"
-          ]
+          "description": "Printed on the front of the box: a round picture",
+          "$ref": "#/$defs/__schema10"
         },
-        "badgeColor": {
+        "color": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "ink": {
+          "description": "The small print on the side",
           "$ref": "#/$defs/__schema5"
         },
         "object": {
@@ -125,21 +126,16 @@
             "glasses",
             "ballot-box",
             "receipt"
-          ]
-        },
-        "color": {
-          "$ref": "#/$defs/__schema5"
-        },
-        "ink": {
-          "$ref": "#/$defs/__schema5"
+          ],
+          "description": "What rises out of it"
         }
       },
       "required": [
         "picture",
         "badge",
-        "object",
         "color",
-        "ink"
+        "ink",
+        "object"
       ],
       "additionalProperties": false
     },
@@ -163,6 +159,15 @@
             "barong"
           ]
         },
+        "eyewear": {
+          "type": "string",
+          "enum": [
+            "none",
+            "square",
+            "round",
+            "goggles"
+          ]
+        },
         "picture": {
           "description": "Shown when 3D doesn’t work",
           "$ref": "#/$defs/__schema10"
@@ -173,6 +178,7 @@
       },
       "required": [
         "outfit",
+        "eyewear",
         "picture",
         "says"
       ],

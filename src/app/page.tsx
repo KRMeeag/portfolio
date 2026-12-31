@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
+import { About } from '@/features/about/about';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
 import { returningVisitScript } from '@/features/loader/returning-visit-script';
+import { Projects } from '@/features/projects/projects';
 import { explore, hero, loader, resume, site, ui } from '@/lib/content';
 import { getModelBytes } from '@/lib/model-sizes';
 import { getPicture } from '@/lib/pictures';
@@ -30,10 +32,10 @@ export default function Page() {
         <Hero
           words={words}
           picture={getPicture(picture)}
-          // Until Explore has these sections, Skim shows them.
           links={{
+            // Until Explore has this section, Skim shows it.
             contact: { label: links.contact, href: `${routes.skim}#contact` },
-            work: { label: links.work, href: `${routes.skim}#projects` },
+            work: { label: links.work, href: '#work' },
             resume: { label: ui.resume.label, href: resume.pdf },
           }}
           loader={{
@@ -46,6 +48,8 @@ export default function Page() {
         >
           <HeroHeader />
         </Hero>
+        <About />
+        <Projects />
       </main>
     </>
   );

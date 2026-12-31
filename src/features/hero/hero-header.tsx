@@ -3,6 +3,7 @@ import { ResumeLink } from '@/components/resume/resume-link';
 import { SiteControls } from '@/components/site-controls';
 import { getTip } from '@/components/tip/tip-content';
 import { resume, site, ui } from '@/lib/content';
+import { FloatingControls } from './floating-controls';
 import styles from './hero.module.css';
 import { HeroTip } from './hero-tip';
 
@@ -18,9 +19,11 @@ export function HeroHeader() {
           {ui.resume.label}
         </ResumeLink>
       </Header>
-      <SiteControls mode="explore" className="fixed top-2 right-4 z-30 md:top-5.5 md:right-12">
-        <HeroTip {...getTip('explore')} />
-      </SiteControls>
+      <FloatingControls>
+        <SiteControls mode="explore">
+          <HeroTip {...getTip('explore')} />
+        </SiteControls>
+      </FloatingControls>
     </div>
   );
 }

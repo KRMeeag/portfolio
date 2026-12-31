@@ -10,14 +10,14 @@
   },
   "box": {
     "picture": "/images/projects/sg-elections-live/box.webp",
-    "badge": "ballot",
+    "badge": "/images/projects/sg-elections-live/badge.svg",
     "object": "ballot-box",
     "color": "#F4F1E8",
-    "ink": "#005B2D",
-    "badgeColor": "#005B2D"
+    "ink": "#005B2D"
   },
   "miniMe": {
     "outfit": "hoodie",
+    "eyewear": "square",
     "picture": "/images/mini-me/hoodie.webp",
     "says": "Built this one solo, for our student election."
   },

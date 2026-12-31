@@ -38,23 +38,34 @@
           "type": "object",
           "properties": {
             "picture": {
+              "description": "The whole box, for browsers without 3D",
+              "$ref": "#/$defs/__schema3"
+            },
+            "badge": {
+              "description": "Printed on the front of the box: a round picture",
               "$ref": "#/$defs/__schema3"
             },
             "color": {
               "$ref": "#/$defs/__schema2"
             },
             "ink": {
+              "description": "The small print on the side",
               "$ref": "#/$defs/__schema2"
             },
-            "badgeColor": {
-              "$ref": "#/$defs/__schema2"
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6,
+              "description": "Printed on the side",
+              "$ref": "#/$defs/__schema0"
             }
           },
           "required": [
             "picture",
+            "badge",
             "color",
             "ink",
-            "badgeColor"
+            "label"
           ],
           "additionalProperties": false
         },
@@ -73,6 +84,15 @@
                 "barong"
               ]
             },
+            "eyewear": {
+              "type": "string",
+              "enum": [
+                "none",
+                "square",
+                "round",
+                "goggles"
+              ]
+            },
             "picture": {
               "description": "Shown when 3D doesn’t work",
               "$ref": "#/$defs/__schema3"
@@ -83,6 +103,7 @@
           },
           "required": [
             "outfit",
+            "eyewear",
             "picture",
             "says"
           ],

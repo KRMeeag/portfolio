@@ -1,17 +1,7 @@
 import { z } from 'zod';
-import { boxBadges, boxObjects } from '../options';
-import { miniMe } from './projects';
-import {
-  contentFile,
-  focus,
-  hexColor,
-  link,
-  picture,
-  picturePath,
-  readableOn,
-  step,
-  text,
-} from './shared';
+import { boxObjects } from '../options';
+import { box, miniMe } from './projects';
+import { contentFile, focus, hexColor, link, picture, readableOn, step, text } from './shared';
 
 const pictureName = text.describe('A name from "pictures" in this file');
 const shown = { picture: pictureName, focus };
@@ -28,14 +18,7 @@ export const projectDetailsSchema = contentFile({
       tint: hexColor.describe('A very light version'),
     })
     .superRefine(readableOn(['ink'], 'color')),
-  box: z.strictObject({
-    picture: picturePath,
-    badge: z.enum(boxBadges),
-    badgeColor: hexColor.optional(),
-    object: z.enum(boxObjects),
-    color: hexColor,
-    ink: hexColor,
-  }),
+  box: z.strictObject({ ...box, object: z.enum(boxObjects).describe('What rises out of it') }),
   miniMe,
   links: z.array(link).min(1).describe('Where the code is'),
   pictures: z.record(text, picture),

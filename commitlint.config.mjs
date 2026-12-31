@@ -7,6 +7,7 @@ const config = {
       2,
       'always',
       [
+        'about',
         'awards',
         'career',
         'contact',

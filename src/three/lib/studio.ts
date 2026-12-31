@@ -14,51 +14,65 @@ import { approach } from './math';
 import { HALF_VIEW, WALL_Z } from './view';
 
 const ROOM_STRENGTH = 0.55;
-const KEY_POSITION = [-2.6, 8.5, 9] as const;
+const KEY_OFFSET = [-2.6, 8.5, 9] as const;
 const KEY_REACH = 9;
+const RIM_STRENGTH = 0.9;
 const FLASH_OFFSET = { x: -0.071, y: 0.104 };
 const COLOR_CHANGE_RATE = 6;
+const SHADOW_OPACITY = 0.34;
 
-type StudioOptions = {
+type LightOptions = {
   room: Texture;
-  shadowColor: string;
   shadowSize: number;
-  shadowOpacity?: number;
+  /** How far from the middle the shadows go. A smaller reach makes sharper shadows. */
+  reach?: number;
+  /** The depth of the things to light. */
+  z?: number;
+  rim?: number;
 };
 
 /**
  * The light every scene shares: a soft room, a warm key light from the upper left that casts the
- * mini-me's shadow, a cool light from behind, and a paper wall that only shows shadows. The colour
- * of the paper is the page's own background.
+ * shadows, and a cool light from behind.
  */
-export function createStudio(scene: Scene, options: StudioOptions) {
-  const { room, shadowColor, shadowSize, shadowOpacity = 0.34 } = options;
+export function createLights(scene: Scene, options: LightOptions) {
+  const { room, shadowSize, reach = KEY_REACH, z = 0, rim: strength = RIM_STRENGTH } = options;
   scene.environment = room;
   scene.environmentIntensity = ROOM_STRENGTH;
-  scene.add(new HemisphereLight('#ffffff', '#6b5a48', 0.85));
 
   const key = new DirectionalLight('#fff6ea', 2.4);
-  key.position.set(...KEY_POSITION);
+  key.position.set(KEY_OFFSET[0], KEY_OFFSET[1], KEY_OFFSET[2] + z);
+  key.target.position.z = z;
   key.castShadow = true;
   key.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(key.shadow.camera, {
-    left: -KEY_REACH,
-    right: KEY_REACH,
-    top: KEY_REACH,
-    bottom: -KEY_REACH,
+    left: -reach,
+    right: reach,
+    top: reach,
+    bottom: -reach,
     near: 1,
     far: 40,
   });
   key.shadow.radius = 2;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
-  scene.add(key);
 
-  const rim = new DirectionalLight('#ffffff', 0.9);
+  const rim = new DirectionalLight('#ffffff', strength);
   rim.position.set(6, 3, -6);
-  scene.add(rim);
+  scene.add(new HemisphereLight('#ffffff', '#6b5a48', 0.85), key, key.target, rim);
+  return { dispose: () => key.dispose() };
+}
 
-  const paper = new ShadowMaterial({ color: shadowColor, opacity: shadowOpacity });
+type StudioOptions = LightOptions & { shadowColor: string };
+
+/**
+ * The lights, and a paper wall that only shows shadows. The colour of the paper is the page's own
+ * background.
+ */
+export function createStudio(scene: Scene, { shadowColor, ...options }: StudioOptions) {
+  const lights = createLights(scene, options);
+
+  const paper = new ShadowMaterial({ color: shadowColor, opacity: SHADOW_OPACITY });
   const wall = new Mesh(new PlaneGeometry(80, 60), paper);
   wall.position.z = WALL_Z;
   wall.receiveShadow = true;
@@ -66,7 +80,6 @@ export function createStudio(scene: Scene, options: StudioOptions) {
 
   const target = new Color(shadowColor);
   return {
-    key,
     wall,
     paper,
     setShadowColor(color: string) {
@@ -76,7 +89,7 @@ export function createStudio(scene: Scene, options: StudioOptions) {
       paper.color.lerp(target, approach(COLOR_CHANGE_RATE, dt));
     },
     dispose() {
-      key.dispose();
+      lights.dispose();
       wall.geometry.dispose();
       paper.dispose();
     },

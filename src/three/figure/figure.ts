@@ -12,6 +12,7 @@ import { createBlink } from './blink';
 import { createCostumeChange } from './costume-change';
 import { createFlinch } from './flinch';
 import { createGaze } from './gaze';
+import { createGesture, type GestureName } from './gesture';
 import { createIdle } from './idle';
 import { loadFigure, type Look } from './load-figure';
 import { CHEST_Y, FEET_Y, HIP_Y } from './measures';
@@ -33,6 +34,8 @@ type Place = {
   /** Turns the mini-me towards the camera when it stands to one side. */
   yaw: number;
   bubble: BubblePlace;
+  /** How far the lines of the entrance reach. Less than 1 keeps them inside a small picture. */
+  lines?: number;
 };
 
 type FigureOptions = {
@@ -65,6 +68,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
   const blink = createBlink();
   const flinch = createFlinch();
   const wave = createWave(bubble);
+  const gesture = createGesture(rig);
   const change = createCostumeChange(idleSettings.hop);
   const rest = createIdle(idleSettings);
 
@@ -128,6 +132,11 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     wave(word: string, delay = 0) {
       wave.start(word, now + delay);
     },
+    /** Shows something beside it, until `null` ends it. */
+    present(name: GestureName | null) {
+      if (name) rest.stop();
+      gesture.set(name);
+    },
     lookAt(x: number, y: number) {
       gaze.lookAt(x, y, now);
     },
@@ -146,10 +155,13 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     update(dt: number, camera: PerspectiveCamera) {
       now += dt;
       const { springs } = flinch;
-      gaze.update(now, dt, camera, place.yaw);
+      gesture.update(dt, still);
+      const { head: pull } = gesture;
+      gaze.update(now, dt, camera, place.yaw, pull.weight);
       flinch.update(now, dt, still);
       wave.update(now, dt, still);
-      const isFree = !still && !wave.isWaving && !change.isChanging && arrivedAt !== null;
+      const isBusy = wave.isWaving || change.isChanging || gesture.isActive;
+      const isFree = !still && !isBusy && arrivedAt !== null;
       if (idle) rest.update(now, isFree);
 
       // The body leans from the hips, not from the top of the head.
@@ -170,13 +182,14 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
           0.06 * wave.greet +
           0.08 * wave.nod -
           0.04 * Math.abs(rest.tilt) +
-          springs.nod.value,
-        gaze.yaw * 0.5 + springs.turn.value,
-        -gaze.yaw * 0.05 - 0.2 * wave.greet + 0.17 * rest.tilt,
+          springs.nod.value +
+          pull.x * pull.weight,
+        gaze.yaw * 0.5 + springs.turn.value + pull.y * pull.weight,
+        -gaze.yaw * 0.05 - 0.2 * wave.greet + 0.17 * rest.tilt + pull.tilt * pull.weight,
       );
-      rig.eyes.rotation.set(-gaze.pitch * 0.05, gaze.yaw * 0.07, 0);
+      rig.eyes.rotation.set(-gaze.pitch * 0.05 + 0.3 * pull.x * pull.weight, gaze.yaw * 0.07, 0);
       const { eyes } = flinch;
-      const open = blink(now) * eyes.open * eyes.size;
+      const open = blink(now) * eyes.open * eyes.size * (1 - 0.3 * pull.x * pull.weight);
       for (const eye of rig.eyelids) {
         eye.scale.set(eyes.size, open, eyes.size);
         eye.rotation.z = -Math.sign(eye.position.x) * 0.3 * eyes.wince;
@@ -184,10 +197,12 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
       rig.brow.position.y = 0.007 * wave.greet + 0.012 * eyes.wince + 0.006 * Math.abs(rest.tilt);
 
       wave.pose(rig, springs.arm.value);
-      for (const hand of rig.hands) {
-        const shape = hand.morphTargetDictionary?.wave;
-        if (shape !== undefined && hand.morphTargetInfluences) {
-          hand.morphTargetInfluences[shape] = wave.open;
+      gesture.pose();
+      const shapes = { wave: wave.open * (1 - gesture.open), show: gesture.open };
+      for (const { morphTargetDictionary: names, morphTargetInfluences: amounts } of rig.hands) {
+        for (const [name, amount] of Object.entries(shapes)) {
+          const shape = names?.[name];
+          if (shape !== undefined && amounts) amounts[shape] = amount;
         }
       }
 
@@ -215,7 +230,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
       space.rotation.z = pops ? 0.17 * Math.exp(-5.2 * age) * Math.sin(age * 15) : 0;
 
       popLines.group.position.set(place.x, place.y + CHEST_Y * scale, POP_LINES_Z);
-      popLines.update(still ? -1 : age, scale);
+      popLines.update(still ? -1 : age, scale * (place.lines ?? 1));
       press.update(now, camera, scale);
       rig.headCentre.getWorldPosition(head);
       head.y -= lift;

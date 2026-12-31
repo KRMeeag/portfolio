@@ -1,4 +1,5 @@
 import { Mesh, MeshBasicMaterial, PlaneGeometry, Scene } from 'three';
+import { watchVisibility } from '@/lib/watch-visibility';
 import { createFigure } from '../figure/figure';
 import { shapePatches, type Look } from '../figure/load-figure';
 import { FEET_Y } from '../figure/measures';
@@ -160,10 +161,9 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
 
   const sizes = new ResizeObserver(resize);
   sizes.observe(canvas);
-  const visibility = new IntersectionObserver(([entry]) => {
-    isOnScreen = entry?.isIntersecting ?? true;
+  const stopWatching = watchVisibility(canvas, ({ isIntersecting }) => {
+    isOnScreen = isIntersecting;
   });
-  visibility.observe(canvas);
   resize();
   // Prepares the shaders now, so the entrance doesn't stutter.
   await renderer.compileAsync(scene, camera);
@@ -231,7 +231,7 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     dispose() {
       renderer.setAnimationLoop(null);
       sizes.disconnect();
-      visibility.disconnect();
+      stopWatching();
       figure.dispose();
       shadows.dispose();
       studio.dispose();

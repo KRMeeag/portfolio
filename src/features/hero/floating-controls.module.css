@@ -1,0 +1,22 @@
+.controls {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  z-index: 30;
+}
+
+.controls[data-past='true'] {
+  --page-paper: var(--color-cream);
+  --page-ink: var(--color-ink);
+  --controls-paper: var(--color-cream);
+  --controls-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45);
+
+  color: var(--color-ink);
+}
+
+@media (width >= 56.25rem) {
+  .controls {
+    top: 22px;
+    right: 48px;
+  }
+}

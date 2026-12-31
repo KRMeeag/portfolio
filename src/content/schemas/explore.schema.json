@@ -22,16 +22,181 @@
         "description"
       ],
       "additionalProperties": false
+    },
+    "shelf": {
+      "type": "object",
+      "properties": {
+        "previous": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "next": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "show": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "pattern": "\\{title\\}",
+          "description": "Read out for the dots under the shelf",
+          "$ref": "#/$defs/__schema0"
+        },
+        "open": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "about": {
+          "type": "string",
+          "minLength": 1,
+          "format": "includes",
+          "pattern": "\\{title\\}",
+          "description": "Read out after \"open\"",
+          "$ref": "#/$defs/__schema0"
+        },
+        "number": {
+          "allOf": [
+            {
+              "pattern": "\\{current\\}"
+            },
+            {
+              "pattern": "\\{total\\}"
+            }
+          ],
+          "description": "Printed on the side of each box",
+          "$ref": "#/$defs/__schema1"
+        },
+        "miniMe": {
+          "description": "What the mini-me looks like, for people who can’t see it",
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "previous",
+        "next",
+        "show",
+        "open",
+        "about",
+        "number",
+        "miniMe"
+      ],
+      "additionalProperties": false
+    },
+    "showAndTell": {
+      "type": "object",
+      "properties": {
+        "beats": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "what": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "contribution": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "how": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "result": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "label",
+            "what",
+            "contribution",
+            "how",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        "next": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "nextProject": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "previousProject": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "caseStudy": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "caseStudyShort": {
+          "description": "On the smallest phones",
+          "$ref": "#/$defs/__schema0"
+        },
+        "code": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "position": {
+          "type": "object",
+          "properties": {
+            "long": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "medium": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "short": {
+              "$ref": "#/$defs/__schema1"
+            }
+          },
+          "required": [
+            "long",
+            "medium",
+            "short"
+          ],
+          "additionalProperties": false,
+          "description": "Which project this is, for a wide screen, a small one and a phone"
+        },
+        "miniMe": {
+          "description": "What the mini-me is doing, for people who can’t see it",
+          "$ref": "#/$defs/__schema0"
+        },
+        "close": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "beats",
+        "next",
+        "nextProject",
+        "previousProject",
+        "caseStudy",
+        "caseStudyShort",
+        "code",
+        "position",
+        "miniMe",
+        "close"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
-    "seo"
+    "seo",
+    "shelf",
+    "showAndTell"
   ],
   "additionalProperties": false,
   "$defs": {
     "__schema0": {
       "type": "string",
       "minLength": 1
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1,
+      "format": "includes",
+      "allOf": [
+        {
+          "pattern": "\\{current\\}"
+        },
+        {
+          "pattern": "\\{total\\}"
+        }
+      ],
+      "$ref": "#/$defs/__schema0"
     }
   }
 }

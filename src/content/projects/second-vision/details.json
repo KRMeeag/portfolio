@@ -10,13 +10,14 @@
   },
   "box": {
     "picture": "/images/projects/second-vision/box.webp",
-    "badge": "innovision",
+    "badge": "/images/projects/second-vision/badge.webp",
     "object": "glasses",
     "color": "#B8A5F0",
     "ink": "#1C1537"
   },
   "miniMe": {
     "outfit": "zip-up",
+    "eyewear": "square",
     "picture": "/images/mini-me/zip-up.webp",
     "says": "My most impressive project so far."
   },

@@ -3,5 +3,36 @@
   "seo": {
     "title": "Software engineer, maker, tinkerer",
     "description": "The full portfolio of Kenth Magbanua: a full-stack software engineer heading toward DevOps and cloud, who also makes things and tinkers with IoT."
+  },
+  "shelf": {
+    "previous": "Previous project",
+    "next": "Next project",
+    "show": "Show {title}",
+    "open": "Learn more",
+    "about": "about {title}",
+    "number": "{current} of {total}",
+    "miniMe": "A small version of the figure, dressed for the project in front. Press it."
+  },
+  "showAndTell": {
+    "beats": {
+      "label": "Four things to know",
+      "what": "What it is",
+      "contribution": "What I did",
+      "how": "How it works",
+      "result": "How it went"
+    },
+    "next": "Next",
+    "nextProject": "Next project",
+    "previousProject": "Previous project",
+    "caseStudy": "Full case study",
+    "caseStudyShort": "Case study",
+    "code": "See the code",
+    "position": {
+      "long": "Project {current} of {total}",
+      "medium": "{current} of {total}",
+      "short": "{current}/{total}"
+    },
+    "miniMe": "The mini-me, showing the picture",
+    "close": "Close"
   }
 }
