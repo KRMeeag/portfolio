@@ -6,7 +6,7 @@ import { approach, fall, LANDS_AFTER, passes } from '../lib/math';
 import { pick } from '../lib/pick';
 import { createSpring } from '../lib/spring';
 import { createFloorShadow, createLights } from '../lib/studio';
-import { createCamera, HALF_VIEW } from '../lib/view';
+import { cornersOf, createCamera, HALF_VIEW, stepBack } from '../lib/view';
 import { careerModels } from '../models';
 import type { Stage, View } from '../stage/stage';
 import { loadBlock, type BlockLook } from './block';
@@ -35,10 +35,10 @@ const SPRING = { stiffness: 160, damping: 14 };
 const FALL_HEIGHT = 3.2;
 const FALL_GAP = 0.2;
 
-const CRANE = { x: 2.3, z: -0.35, above: 2.9, top: 1.2 };
+const CRANE = { x: 2.3, above: 2.9, top: 1.2 };
 const CABLE = { shortest: 0.6, travel: 0.4 };
-/** From the hook to the middle of the block that hangs from it. */
-const HANGS = { below: 1.48, forward: 0.35 };
+/** How high above its middle the ropes of the next block meet. They hang from the hook there. */
+const ROPES = 1.16;
 const CONE = { x: -2.15, z: 0.55, turn: 0.3 };
 
 type TowerOptions = {
@@ -66,12 +66,16 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
     loadModel(careerModels['next-block']),
     loadModel(careerModels.cone),
   ]);
-  crane.group.position.set(CRANE.x, PLINTH, CRANE.z);
+  crane.group.position.set(CRANE.x, PLINTH, 0);
+  next.position.y = -ROPES;
+  const load = new Group();
+  load.add(next);
+  crane.carry(load);
   cone.position.set(CONE.x, 0, CONE.z);
   cone.rotation.y = CONE.turn;
   const tower = new Group();
   tower.rotation.y = TURN;
-  tower.add(plinth, crane.group, next, cone, ...blocks.map(({ holder }) => holder));
+  tower.add(plinth, crane.group, cone, ...blocks.map(({ holder }) => holder));
   scene.add(tower);
 
   const stack = blocks.map(({ holder }, index) => ({
@@ -82,6 +86,7 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
   }));
   const targets = [...stack.map(({ holder }) => holder), next];
   const height = PLINTH + craneHeight + CRANE.top;
+  const corners = cornersOf([crane.group, plinth, cone]);
 
   let raised: number | undefined;
   let now = 0;
@@ -116,11 +121,10 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
   const updateNext = (dt: number, lifted: number) => {
     const lowered = still ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.55);
     const swing = still ? 0 : Math.sin(now * 1.35) * 0.07;
-    const hook = crane.hang(CABLE.shortest + CABLE.travel * lowered - lifted, swing);
-    next.position.set(hook.x, hook.y - HANGS.below, hook.z + HANGS.forward);
-    next.rotation.set(0, still ? 0 : Math.sin(now * 0.8) * 0.12, swing);
+    crane.hang(CABLE.shortest + CABLE.travel * lowered - lifted, swing);
+    load.rotation.y = still ? 0 : Math.sin(now * 0.8) * 0.12;
     const size = raised === stack.length ? 1.04 : 1;
-    next.scale.setScalar(next.scale.x + (size - next.scale.x) * (still ? 1 : approach(14, dt)));
+    load.scale.setScalar(load.scale.x + (size - load.scale.x) * (still ? 1 : approach(14, dt)));
   };
 
   const view: View = {
@@ -128,11 +132,13 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
     camera,
     resize(width, view) {
       const aspect = width / view;
-      const distance = Math.max((height / 2 + 0.25) / HALF_VIEW, HALF_WIDTH / (HALF_VIEW * aspect));
+      const nearest = Math.max((height / 2 + 0.25) / HALF_VIEW, HALF_WIDTH / (HALF_VIEW * aspect));
       camera.aspect = aspect;
-      camera.position.set(0, height / 2 + 0.9, distance);
-      camera.lookAt(0, height / 2 - 0.1, 0);
       camera.updateProjectionMatrix();
+      stepBack(camera, corners, nearest, (distance) => {
+        camera.position.set(0, height / 2 + 0.9, distance);
+        camera.lookAt(0, height / 2 - 0.1, 0);
+      });
     },
     update(dt) {
       now += dt;

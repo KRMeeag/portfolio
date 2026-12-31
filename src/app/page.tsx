@@ -8,6 +8,7 @@ import { Career } from '@/features/career/career';
 import { Contact } from '@/features/contact/contact';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
+import { VisitStart } from '@/features/loader/visit-start';
 import { Projects } from '@/features/projects/projects';
 import { Skills } from '@/features/skills/skills';
 import { explore, hero, loader, resume, site, ui } from '@/lib/content';
@@ -30,6 +31,7 @@ const bytes = getModelBytes(hero.traits[0]!);
 export default function Page() {
   return (
     <>
+      <VisitStart mode="explore" />
       <JsonLd data={getProfile(routes.explore)} />
       <PageSounds />
       <main id="content">

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { LoadingPicture } from '@/components/skeleton/loading-picture';
 import { resume, ui } from '@/lib/content';
 import { getPicture } from '@/lib/pictures';
 import { ResumeDialog } from './resume-dialog';
@@ -8,7 +8,7 @@ import styles from './resume.module.css';
 export function ResumeViewer() {
   return (
     <ResumeDialog labels={ui.resume} pdf={resume.pdf}>
-      <Image {...getPicture(resume.picture.src)} alt={resume.picture.alt} unoptimized />
+      <LoadingPicture {...getPicture(resume.picture.src)} alt={resume.picture.alt} unoptimized />
       {resume.links.map(({ label, url, area }) => (
         <a
           key={label}

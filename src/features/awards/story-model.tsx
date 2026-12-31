@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import type { PointerEvent } from 'react';
+import { AwardSkeleton } from './award-skeleton';
 import type { Award } from './trophy-shelf';
 import styles from './story-window.module.css';
 import { useAwardView } from './use-award-view';
@@ -10,7 +11,7 @@ type Props = { model: Award['model']; label: string };
 
 /** The award, large. The visitor can turn it. */
 export function StoryModel({ model, label }: Props) {
-  const { canvas, view, status } = useAwardView({ award: model, inStory: true });
+  const { canvas, view, status, isLoading } = useAwardView({ award: model, inStory: true });
 
   const take = (event: PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -20,6 +21,7 @@ export function StoryModel({ model, label }: Props) {
 
   return (
     <div role="img" aria-label={label} className="absolute inset-0">
+      <AwardSkeleton isLoading={isLoading} />
       <canvas
         ref={canvas}
         className={styles.canvas}

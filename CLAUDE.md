@@ -96,13 +96,21 @@ tests/           unit tests for content, browser tests for the main paths
 
 ## Loading screen and hero
 
-- The parcel only covers the first visit. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- The parcel is for a visit that starts in Explore, and only the first time. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- A visit that starts in Skim gets no parcel at all (`started-in` in session storage). Skim is there at once, and Explore opens on the hero with the outline of the mini-me until the real one pops in. A returning visitor sees that outline too.
 - The numbers on the label are real: they count the bytes of the first trait's models. The other outfits load after the mini-me has arrived.
 - There is always a way out: "Look at my simplified portfolio" works from the first moment, and a failed download offers it next to "Try again".
 - A browser without 3D gets a picture of the mini-me. A browser without JavaScript gets the words right away.
 - The bar under the lines is the clock: when it is full, the next line comes. It stops for the pause button and for any open window. With reduced motion it only runs when the visitor presses play.
 - The menu only lists sections that exist.
 - Past the hero, the switch and the menu get a cream background, because the sections have their own colours.
+
+## Skeletons
+
+- No place on the page is ever empty while something loads. The parts are in `components/skeleton/`: a tint of the text colour, with a light that passes over it. With reduced motion the light stays away.
+- **Scenes**: `useStageView` says `isLoading`, and `SceneSkeleton` shows simple shapes where the real things will be. When you move something in a scene, move its shape too. A scene that was ready before the visitor came still pops in from nothing.
+- **Pictures**: use `LoadingPicture` for any picture that fills a place of its own.
+- The mini-me's shape is one drawing, `mini-me.svg`, traced from the standing model.
 
 ## Pick a box, and show and tell
 

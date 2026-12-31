@@ -11,7 +11,7 @@ import { createCamera } from '../lib/view';
 import type { Stage, View } from '../stage/stage';
 import { createActor } from './actor';
 import { createIconBubble, type BubbleIcon } from './icon-bubble';
-import { contactLayout } from './layout';
+import { contactLayout, WIDE } from './layout';
 import { createLinks, type ContactLink } from './links';
 
 const CAMERA_Z = 12;
@@ -68,14 +68,14 @@ export async function createContactView(stage: Stage, options: Options) {
   scene.add(figure.group, links.group, bubble.sprite);
 
   let width = 1;
-  let layout = contactLayout(isBeside, width);
+  let layout = contactLayout(isBeside, false);
   let scale = 1;
   let playing: ContactWay | null = null;
   let arrivedAt: number | null = null;
   let icon: BubbleIcon | null = null;
 
   const arrange = () => {
-    layout = contactLayout(isBeside, width);
+    layout = contactLayout(isBeside, width >= WIDE);
     const place = placeInFrame(layout.frame, camera);
     scale = place.scale;
     figure.setPlace({ ...place, bubble: layout.bubble });
