@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/footer/footer';
 import { JsonLd } from '@/components/json-ld';
 import { ResumeLink } from '@/components/resume/resume-link';
+import { VisitStart } from '@/features/loader/visit-start';
 import { ContactRail } from '@/features/skim/contact-rail';
 import { Project } from '@/features/skim/project';
 import { RecordList } from '@/features/skim/record-list';
@@ -24,6 +25,7 @@ export default async function Page() {
 
   return (
     <>
+      <VisitStart mode="skim" />
       <JsonLd data={getProfile(routes.skim)} />
       <SkimHeader />
       <main

@@ -1,0 +1,185 @@
+.hazard {
+  height: 26px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-hazard) 0 22px,
+    var(--color-outline) 22px 44px
+  );
+}
+
+.grid {
+  display: grid;
+  grid-template-areas: 'head' 'art' 'list';
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1344px;
+  margin-inline: auto;
+  padding: 56px 16px 64px;
+}
+
+.head {
+  grid-area: head;
+}
+
+.art {
+  position: relative;
+  container-type: size;
+  grid-area: art;
+  height: 440px;
+  margin: 8px -16px 0;
+}
+
+.list {
+  position: relative;
+  grid-area: list;
+  margin-top: 4px;
+}
+
+/* The line that the markers sit on. */
+.list::before {
+  position: absolute;
+  top: 36px;
+  bottom: 40px;
+  left: 28px;
+  border-left: 3px dashed var(--color-shade);
+  content: '';
+}
+
+.role {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 18px 20px 20px 16px;
+  border-radius: 20px;
+  transition: background-color 0.2s;
+}
+
+.role[data-raised='true'] {
+  background: rgb(27 26 23 / 0.06);
+}
+
+.marker {
+  width: 26px;
+  height: 26px;
+  margin-top: 4px;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgb(27 26 23 / 0.2);
+}
+
+/* Like the block on the hook: see-through, with a dashed edge. */
+.marker[data-next='true'] {
+  border: 2.5px dashed var(--color-outline);
+  background: var(--color-cream);
+  box-shadow: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * The shadow of the crane's arm can reach past the side of the picture. Where the page goes on after
+ * that side, the shadow fades out before it. The crane itself never comes this close to the side.
+ */
+@media (width >= 56.25rem) {
+  .canvas {
+    mask-image: linear-gradient(to left, transparent, black 5%);
+  }
+}
+
+.canvas[data-pointed-at='true'] {
+  cursor: pointer;
+}
+
+/*
+ * The blocks and the crane, about where `three/career/tower-view.ts` puts them. The sizes follow the
+ * height of the picture, or its width when it is narrow, like the camera.
+ */
+.shapes {
+  --unit: min(1cqh, 1.257cqw);
+}
+
+.shapes > * {
+  position: absolute;
+  translate: -50% 0;
+}
+
+.stack {
+  bottom: calc(50% - 39 * var(--unit));
+  left: 50%;
+  display: grid;
+  gap: calc(0.9 * var(--unit));
+  width: calc(23 * var(--unit));
+}
+
+.stack > * {
+  height: calc(6.6 * var(--unit));
+}
+
+.mast {
+  top: calc(50% - 38 * var(--unit));
+  bottom: calc(50% - 42 * var(--unit));
+  left: calc(50% + 23.5 * var(--unit));
+  width: calc(3 * var(--unit));
+}
+
+.jib {
+  top: calc(50% - 40 * var(--unit));
+  left: calc(50% + 14 * var(--unit));
+  width: calc(37 * var(--unit));
+  height: calc(2 * var(--unit));
+}
+
+/* The tower, for browsers without 3D. */
+.flat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.flat > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: min(78%, 300px);
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 -7px 0 rgb(0 0 0 / 0.16),
+    0 8px 14px rgb(0 0 0 / 0.12);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+@media (width >= 56.25rem) {
+  .grid {
+    grid-template-areas: 'head art' 'list art';
+    grid-template-rows: auto 1fr;
+    /* The words and the tower share the width, so neither squeezes the other. */
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 4.5vw, 64px);
+    padding: 104px 48px 120px;
+  }
+
+  .art {
+    height: 780px;
+  }
+
+  .list {
+    margin-top: 28px;
+  }
+}
+
+@media (scripting: none) {
+  .art {
+    display: none;
+  }
+}

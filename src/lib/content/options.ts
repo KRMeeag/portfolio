@@ -94,3 +94,7 @@ export const caseStudySections = [
 ] as const;
 
 export type CaseStudySection = (typeof caseStudySections)[number];
+
+export const contactLinks = ['linkedin', 'github'] as const;
+
+export type ContactWay = 'email' | (typeof contactLinks)[number];

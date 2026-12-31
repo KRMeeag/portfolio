@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createRing, popIn } from '@/three/shelf/ring';
+import { createRing } from '@/three/shelf/ring';
 
 const FRAME = 1 / 60;
 
@@ -46,13 +46,5 @@ describe('createRing', () => {
     expect(ring.release()).toBe(1);
     wait(ring);
     expect(ring.offset(1)).toBeCloseTo(0);
-  });
-});
-
-describe('popIn', () => {
-  it('starts at nothing, goes past its size and settles on it', () => {
-    expect(popIn(-1)).toBeLessThan(0.001);
-    expect(popIn(0.4)).toBeGreaterThan(1);
-    expect(popIn(5)).toBeCloseTo(1);
   });
 });

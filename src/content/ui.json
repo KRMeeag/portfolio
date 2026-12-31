@@ -29,6 +29,26 @@
         "label": "Projects",
         "color": "#2D2560",
         "listsProjects": true
+      },
+      {
+        "target": "skills",
+        "label": "Skills",
+        "color": "#86D3B0"
+      },
+      {
+        "target": "experience",
+        "label": "Experience",
+        "color": "#EC6E58"
+      },
+      {
+        "target": "wins",
+        "label": "Wins",
+        "color": "#E5533A"
+      },
+      {
+        "target": "contact",
+        "label": "Contact",
+        "color": "#F2B33D"
       }
     ],
     "skim": [

@@ -154,13 +154,13 @@
   }
 }
 
-@media (61.25rem <= width < 75rem) {
+@media (61.25rem <= width < 86rem) {
   .turn [data-size]:not([data-size='medium']) {
     display: none;
   }
 }
 
-@media (width >= 75rem) {
+@media (width >= 86rem) {
   .turn [data-size]:not([data-size='long']) {
     display: none;
   }
@@ -236,6 +236,18 @@
     width: 50px;
     height: 50px;
     border-color: currentcolor;
+  }
+}
+
+/* Leaves room for the hand of the mini-me. */
+@media (75rem <= width < 86rem) {
+  .actions {
+    gap: 16px;
+  }
+
+  .links,
+  .turn {
+    gap: 8px;
   }
 }
 

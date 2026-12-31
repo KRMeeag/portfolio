@@ -112,6 +112,7 @@ export async function loadFigure(
   const rig = {
     root,
     body,
+    model,
     hands,
     eyes,
     head: part(model, 'head'),
@@ -122,6 +123,9 @@ export async function loadFigure(
     sleeveRight: part(model, 'sleeve-right'),
     elbowRight: part(model, 'elbow-right'),
     wristRight: part(model, 'wrist-right'),
+    armLeft: part(model, 'arm-left'),
+    elbowLeft: part(model, 'elbow-left'),
+    wristLeft: part(model, 'wrist-left'),
     prepare,
     isReady: (next: Look) => outfits.has(next.outfit),
     wear(next: Look) {

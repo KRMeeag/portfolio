@@ -1,5 +1,9 @@
 {
   "$schema": "schemas/awards.schema.json",
+  "theme": {
+    "background": "#E5533A",
+    "ink": "#210804"
+  },
   "heading": "Trophy shelf.",
   "intro": "Wins so far, with the teams that got them. Pick one for the story behind it.",
   "awards": [
@@ -8,7 +12,8 @@
       "event": "DICT Philippine Startup Challenge XI, with Second Vision",
       "when": "2026",
       "model": {
-        "kind": "trophy"
+        "kind": "trophy",
+        "picture": "/images/awards/models/trophy.webp"
       },
       "theme": {
         "background": "#E5533A",
@@ -46,7 +51,8 @@
       "when": "2026",
       "model": {
         "kind": "medal",
-        "label": "NO. 2"
+        "label": "NO. 2",
+        "picture": "/images/awards/models/second-place.webp"
       },
       "theme": {
         "background": "#B8A5F0",
@@ -83,7 +89,8 @@
       "event": "Manulife University Hackathon",
       "when": "2026",
       "model": {
-        "kind": "trophy"
+        "kind": "trophy",
+        "picture": "/images/awards/models/trophy.webp"
       },
       "theme": {
         "background": "#E5533A",
@@ -119,7 +126,8 @@
       "event": "BS Computer Science, De La Salle Lipa · GPA 3.8 / 4.0",
       "when": "2023 – now",
       "model": {
-        "kind": "cap"
+        "kind": "cap",
+        "picture": "/images/awards/models/cap.webp"
       },
       "theme": {
         "background": "#F2B33D",
@@ -155,7 +163,8 @@
       "event": "Codex, JPCS DLSL",
       "when": "2025",
       "model": {
-        "kind": "trophy"
+        "kind": "trophy",
+        "picture": "/images/awards/models/trophy.webp"
       },
       "theme": {
         "background": "#E5533A",
@@ -193,7 +202,8 @@
       "model": {
         "kind": "rosette",
         "label": "FINALIST",
-        "color": "#3C4FD4"
+        "color": "#3C4FD4",
+        "picture": "/images/awards/models/finalist.webp"
       },
       "theme": {
         "background": "#86D3B0",
@@ -235,7 +245,8 @@
         "kind": "rosette",
         "label": "SEMIFINAL",
         "color": "#86D3B0",
-        "ink": "#0F2A1E"
+        "ink": "#0F2A1E",
+        "picture": "/images/awards/models/semifinal.webp"
       },
       "theme": {
         "background": "#86D3B0",
@@ -271,7 +282,8 @@
       "event": "Manulife University training",
       "when": "2026",
       "model": {
-        "kind": "star"
+        "kind": "star",
+        "picture": "/images/awards/models/star.webp"
       },
       "theme": {
         "background": "#3C4FD4",

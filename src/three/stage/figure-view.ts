@@ -1,22 +1,16 @@
 import { Scene } from 'three';
 import { createFigure } from '../figure/figure';
-import type { GestureName } from '../figure/gesture';
+import { placeInFrame, type Frame } from '../figure/frame';
+import { createGesture, type GestureName } from '../figure/gesture';
 import type { Look } from '../figure/load-figure';
-import { CUT_Y, HAIR_TOP_Y } from '../figure/measures';
 import { createSleeveShadow } from '../figure/sleeve-shadow';
 import { createStudio } from '../lib/studio';
-import { createCamera, HALF_VIEW } from '../lib/view';
+import { createCamera } from '../lib/view';
 import type { Stage, View } from './stage';
 
 const CAMERA_Z = 12;
 const SHADOW_SIZE = 1024;
-/** How far the lines of the entrance reach, in sizes of the mini-me. */
-const LINES_REACH = 3.5;
-const LINES_ROOM = 1.35;
-const LINES_SIZE = 1.1;
-
-/** Where the top of the hair and the hips go, from 1 at the top of the picture to -1. */
-export type Frame = { top: number; bottom: number; x?: number };
+const BUBBLE = { x: 0.74, y: 0.5, width: 1.3 };
 
 export type FigureViewOptions = {
   look: Look;
@@ -44,22 +38,11 @@ export async function createFigureView(stage: Stage, options: FigureViewOptions)
 
   const sleeves = createSleeveShadow();
   const figure = await createFigure({ look, still, idle, onDress: sleeves.assign });
+  const gesture = createGesture(figure.rig);
+  figure.setMovement(gesture.movement);
   scene.add(figure.group);
 
-  const place = () => {
-    const half = HALF_VIEW * CAMERA_Z;
-    const scale = (half * (frame.top - frame.bottom)) / (HAIR_TOP_Y - CUT_Y);
-    const x = (frame.x ?? 0) * half * camera.aspect;
-    const room = Math.min(half * camera.aspect - Math.abs(x), half * LINES_ROOM);
-    figure.setPlace({
-      x,
-      y: frame.top * half - HAIR_TOP_Y * scale,
-      scale,
-      yaw: Math.atan2(-x, CAMERA_Z),
-      bubble: { x: 0.74, y: 0.5, width: 1.3 },
-      lines: Math.min(1, room / (LINES_REACH * scale)) * LINES_SIZE,
-    });
-  };
+  const place = () => figure.setPlace({ ...placeInFrame(frame, camera), bubble: BUBBLE });
 
   const view: View = {
     scene,
@@ -93,7 +76,8 @@ export async function createFigureView(stage: Stage, options: FigureViewOptions)
       if (atOnce || !figure.isHere) figure.wear(next);
       else figure.changeInto(next, () => {});
     },
-    present: (gesture: GestureName | null) => figure.present(gesture),
+    /** Shows something beside it, until `null` ends it. */
+    present: (name: GestureName | null) => gesture.set(name),
     /** Points are from -1 to 1, with (0, 0) in the middle of the picture. */
     pointAt: figure.lookAt,
     isOnFigure: (x: number, y: number) => figure.isAt(x, y, camera),

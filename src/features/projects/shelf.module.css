@@ -1,6 +1,7 @@
 /* Takes the height that the words leave. */
 .shelf {
   position: relative;
+  container-type: size;
   flex: 1 0 200px;
 }
 
@@ -18,6 +19,45 @@
 
 .canvas[data-touched='shelf'] {
   cursor: grabbing;
+}
+
+/* The boxes, about where `three/shelf/shelf-view.ts` puts them: closer together on a narrow shelf. */
+.shapes {
+  --front: 34;
+  --side: 25;
+  --front-up: 12;
+  --side-up: 23;
+  --unit: min(1cqh, 1.07cqw);
+  --apart: calc(40 * var(--unit));
+}
+
+.shapes > * {
+  position: absolute;
+  bottom: calc(var(--front-up) * 1cqh);
+  left: 50%;
+  width: calc(var(--front) * var(--unit));
+  aspect-ratio: 0.92;
+  translate: -50% 0;
+}
+
+.shapes > :is(:first-child, :last-child) {
+  bottom: calc(var(--side-up) * 1cqh);
+  left: calc(50% + var(--apart));
+  width: calc(var(--side) * var(--unit));
+}
+
+.shapes > :first-child {
+  left: calc(50% - var(--apart));
+}
+
+@container (aspect-ratio >= 7/5) {
+  .shapes {
+    --front: 42;
+    --side: 29;
+    --front-up: 5;
+    --side-up: 20;
+    --apart: clamp(34cqh, 24cqw, 65cqh);
+  }
 }
 
 .flat {

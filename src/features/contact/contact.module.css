@@ -1,0 +1,138 @@
+.section {
+  /* The footer shares the last screen with this section. */
+  --footer: 100px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--footer));
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 40% at 60% 62%, rgb(255 255 255 / 0.22), transparent 72%)
+    var(--page-paper);
+  color: var(--page-ink);
+}
+
+.section :focus-visible {
+  outline-color: currentColor;
+}
+
+.heading {
+  z-index: 1;
+  padding: 64px 20px 0;
+  font-size: min(72px, 18.5vw);
+  line-height: 0.9;
+}
+
+/* It overlaps the heading a little, and the text stands in front of its lower edge. */
+.scene {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 0;
+  min-height: 210px;
+  margin: -34px 0 -22px;
+}
+
+/* An object for one of the links, while it loads. */
+.link {
+  position: absolute;
+  width: clamp(44px, 6vw, 84px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas[data-pointed-at='true'] {
+  cursor: pointer;
+}
+
+.flat {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 80%;
+  transform: translateX(-50%);
+}
+
+.details {
+  --page-paper: var(--color-cream);
+
+  z-index: 3;
+  padding: 20px 20px 16px;
+  border-radius: 28px 28px 0 0;
+  background: var(--page-paper);
+}
+
+@media (width >= 37.5rem) {
+  .section {
+    --footer: 54px;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .heading,
+  .details {
+    padding-inline: 48px;
+  }
+}
+
+/* The mini-me beside the text. `contact-scene.tsx` asks the same question. */
+@media (width >= 56.25rem) and (aspect-ratio >= 6/5) {
+  .section {
+    display: block;
+    height: calc(100svh - var(--footer));
+    min-height: 590px;
+    background-image: radial-gradient(
+      ellipse 40% 56% at 74% 66%,
+      rgb(255 255 255 / 0.22),
+      transparent 72%
+    );
+  }
+
+  .heading,
+  .details {
+    position: absolute;
+    right: max(48px, 50% - 672px);
+    left: max(48px, 50% - 672px);
+    padding: 0;
+  }
+
+  .heading {
+    top: clamp(64px, 10svh, 104px);
+    font-size: min(9.9vw, 136px, 17svh);
+    white-space: nowrap;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .flat {
+    left: 74%;
+  }
+
+  /* The mini-me stays clickable beside the text. */
+  .details {
+    --page-paper: inherit;
+
+    bottom: clamp(32px, 6svh, 60px);
+    max-width: min(700px, 56%);
+    border-radius: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .details > p:first-child,
+  .details a,
+  .details button {
+    pointer-events: auto;
+  }
+}

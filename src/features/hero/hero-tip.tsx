@@ -1,7 +1,7 @@
 'use client';
 
 import { Tip, type TipProps } from '@/components/tip/tip';
-import { useIsReturning } from '@/features/loader/returning-visit';
+import { useSkipsParcel } from '@/features/loader/skip-parcel';
 
 /** Long enough for the mini-me to arrive and say hello first. */
 const DELAY = 3500;
@@ -10,5 +10,5 @@ const LEAVES_AFTER = 0.5;
 
 /** The tip waits until the parcel is open. */
 export function HeroTip(props: TipProps) {
-  return <Tip {...props} delay={DELAY} isReady={useIsReturning()} leavesAfter={LEAVES_AFTER} />;
+  return <Tip {...props} delay={DELAY} isReady={useSkipsParcel()} leavesAfter={LEAVES_AFTER} />;
 }

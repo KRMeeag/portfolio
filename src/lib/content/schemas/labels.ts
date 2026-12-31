@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { caseStudySections } from '../options';
+import { awardModels, caseStudySections } from '../options';
 import { contentFile, hexColor, picturePath, seo, text } from './shared';
 
 const heading = z.strictObject({ heading: text });
@@ -54,6 +54,34 @@ export const exploreSchema = contentFile({
       .describe('Which project this is, for a wide screen, a small one and a phone'),
     miniMe: text.describe('What the mini-me is doing, for people who can’t see it'),
     close: text,
+  }),
+  skills: z.strictObject({
+    groups: text,
+    scene: text
+      .includes('{group}')
+      .includes('{skill}')
+      .describe('What the 3D shows, for people who can’t see it'),
+  }),
+  career: z.strictObject({
+    tower: text.includes('{blocks}').describe('What the 3D shows, for people who can’t see it'),
+  }),
+  awards: z.strictObject({
+    open: text,
+    story: text,
+    previous: text,
+    previousStory: text.describe('Read out in place of "previous"'),
+    next: text,
+    nextStory: text.describe('Read out in place of "next"'),
+    position,
+    turn: text,
+    model: text.includes('{model}').describe('What the 3D shows, for people who can’t see it'),
+    models: z.record(z.enum(awardModels), text),
+    caseStudy: text.includes('{title}'),
+    close: text,
+  }),
+  contact: z.strictObject({
+    emailAddress: text.describe('Read out after "Copy"'),
+    emailCopied: text,
   }),
 });
 

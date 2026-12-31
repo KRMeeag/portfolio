@@ -1,0 +1,61 @@
+.story {
+  container-type: inline-size;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.story[hidden] {
+  display: none;
+}
+
+.story p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pictures .note {
+  align-self: center;
+  max-width: 26ch;
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  line-height: 1.38;
+}
+
+@container (width < 28.75rem) {
+  .pictures {
+    --hint-place: auto 6px 6px auto;
+
+    gap: 10px;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .story {
+    font-size: 1.125rem;
+  }
+
+  .pictures .note {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+}
+
+@media (scripting: none) {
+  /* Tailwind hides it with "!important" in this layer, and only the same layer can undo that. */
+  @layer base {
+    .story[hidden] {
+      display: block !important;
+    }
+  }
+
+  .story + .story {
+    margin-top: 48px;
+  }
+}

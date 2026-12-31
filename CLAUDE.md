@@ -76,7 +76,7 @@ tests/           unit tests for content, browser tests for the main paths
 
 ## 3D rules
 
-- The site only loads, lights and moves finished models. It never builds shapes in the browser, except flat ones such as lines and screens.
+- The site only loads, lights and moves finished models. It never builds shapes in the browser, except flat ones such as lines and screens, and the logos that are pressed into the coins.
 - The models are made in a separate project that is not in this repository. Code finds a moving part by its name, for example `trigger` in `gluegun.glb`. A unit test checks that every name exists.
 - A scene decides nothing about the page: it gets its words, colours and options from the component that starts it, and offers simple actions such as `arrive`, `show` and `press`.
 - Every scene has a still version, pauses when it is off the screen, and lets go of everything in `dispose`.
@@ -96,13 +96,21 @@ tests/           unit tests for content, browser tests for the main paths
 
 ## Loading screen and hero
 
-- The parcel only covers the first visit. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- The parcel is for a visit that starts in Explore, and only the first time. The browser remembers that the 3D files arrived (`returning` in local storage), and a small script in the page hides the parcel before the first paint. A private window always shows it.
+- A visit that starts in Skim gets no parcel at all (`started-in` in session storage). Skim is there at once, and Explore opens on the hero with the outline of the mini-me until the real one pops in. A returning visitor sees that outline too.
 - The numbers on the label are real: they count the bytes of the first trait's models. The other outfits load after the mini-me has arrived.
 - There is always a way out: "Look at my simplified portfolio" works from the first moment, and a failed download offers it next to "Try again".
 - A browser without 3D gets a picture of the mini-me. A browser without JavaScript gets the words right away.
 - The bar under the lines is the clock: when it is full, the next line comes. It stops for the pause button and for any open window. With reduced motion it only runs when the visitor presses play.
-- The menu only lists sections that exist. Until Explore has its own contact details, that link in the hero goes to Skim.
+- The menu only lists sections that exist.
 - Past the hero, the switch and the menu get a cream background, because the sections have their own colours.
+
+## Skeletons
+
+- No place on the page is ever empty while something loads. The parts are in `components/skeleton/`: a tint of the text colour, with a light that passes over it. With reduced motion the light stays away.
+- **Scenes**: `useStageView` says `isLoading`, and `SceneSkeleton` shows simple shapes where the real things will be. When you move something in a scene, move its shape too. A scene that was ready before the visitor came still pops in from nothing.
+- **Pictures**: use `LoadingPicture` for any picture that fills a place of its own.
+- The mini-me's shape is one drawing, `mini-me.svg`, traced from the standing model.
 
 ## Pick a box, and show and tell
 
@@ -112,6 +120,15 @@ tests/           unit tests for content, browser tests for the main paths
 - The mini-me's arm bends just under the sleeve, never lower. The poses are in `three/figure/gesture.ts`.
 - "Back to work" in a case study leads to the version the visitor came from, and to the same project.
 - A part never positions itself: whoever uses it gives it a place. Two CSS modules on one element have no fixed order.
+
+## Skills, Career so far, Trophy shelf, Say hello back
+
+- **Skills**: a new skill needs an icon name in `skillIcons` (`lib/content/options.ts`) and a drawing with the same name in `public/images/skill-logos.svg`. The coin and the list use the same drawing.
+- **Career so far**: the list is newest first, the tower is oldest at the bottom. Each role brings the colour and the short name of its block.
+- **Trophy shelf**: a story says what happened and why it matters. Its pictures are certificates, never people.
+- **Say hello back**: pointing at a link, or at its object, plays its act. Each act says where the hands go, and `three/contact/reach.ts` works out the arms, so an act cannot stretch them out of shape. On a phone the acts play by themselves until the visitor touches one: the first tap plays it, the second opens the link.
+- The mini-me stands beside the words only on a screen that is wide and not upright. The style sheet and `contact-scene.tsx` share that condition.
+- Without JavaScript the tabs and the windows cannot open, so all skills and all stories are on the page.
 
 ## Error pages
 
@@ -149,6 +166,6 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 6. 3D base: mini-me, outfits and props as separate files, and a preview at `/dev`
 - [x] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [x] 8. Explore, part 1: About me, Pick a box, show and tell
-- [ ] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
+- [x] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
 - [ ] 10. Sound, and the animation between Skim and Explore
 - [ ] 11. Final pass: link previews, speed, accessibility, Safari and real phones

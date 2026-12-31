@@ -2,14 +2,18 @@
 
 import Image from 'next/image';
 import { useEffect, useState, type MouseEvent } from 'react';
+import { MiniMeSkeleton } from '@/components/skeleton/mini-me-skeleton';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { controlBehind } from '@/lib/control-behind';
 import { isCovered } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
+import { useFollowPointer } from '@/lib/use-follow-pointer';
 import { useStageView } from '@/lib/use-stage-view';
 import { viewPoint } from '@/lib/view-point';
 import type { GestureName } from '@/three/figure/gesture';
+import type { Frame } from '@/three/figure/frame';
 import type { Look } from '@/three/figure/load-figure';
-import type { FigureViewOptions, Frame } from '@/three/stage/figure-view';
+import type { FigureViewOptions } from '@/three/stage/figure-view';
 import styles from './mini-me.module.css';
 
 type Props = Pick<FigureViewOptions, 'shadow' | 'idle'> & {
@@ -43,7 +47,7 @@ export function MiniMe(props: Props) {
   const { top, bottom, x } = frame;
   const [isPointedAt, setIsPointedAt] = useState(false);
 
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createFigureView } = await import('@/three/stage/figure-view');
       return createFigureView(stage, { look, frame, shadow, idle, still });
@@ -60,14 +64,7 @@ export function MiniMe(props: Props) {
   useEffect(() => view.current?.setFrame({ top, bottom, x }), [view, status, top, bottom, x]);
   useEffect(() => view.current?.present(gesture), [view, status, gesture]);
 
-  useEffect(() => {
-    if (!follows || status !== 'ready') return;
-    const follow = (event: PointerEvent) => {
-      if (canvas.current) view.current?.pointAt(...viewPoint(canvas.current, event));
-    };
-    window.addEventListener('pointermove', follow, { passive: true });
-    return () => window.removeEventListener('pointermove', follow);
-  }, [canvas, view, status, follows]);
+  useFollowPointer({ canvas, view, isOn: follows && status === 'ready' });
 
   const point = (event: MouseEvent) => {
     const { currentTarget } = event;
@@ -91,6 +88,9 @@ export function MiniMe(props: Props) {
       onPointerMove={point}
       onClick={press}
     >
+      <SceneSkeleton isLoading={isLoading}>
+        <MiniMeSkeleton frame={frame} />
+      </SceneSkeleton>
       <canvas ref={canvas} className={styles.canvas} />
       {status === 'flat' && (
         <Image {...picture} alt="" sizes={sizes} className={`absolute ${pictureClassName}`} />

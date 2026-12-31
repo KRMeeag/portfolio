@@ -1,5 +1,9 @@
 {
   "$schema": "schemas/contact.schema.json",
+  "theme": {
+    "background": "#F2B33D",
+    "ink": "#231A0B"
+  },
   "heading": "Say hello back.",
   "text": "Whether it’s a role, a project, or a hard problem you’d like made simple, I’d like to hear about it.",
   "emailLabel": "Email",
@@ -9,15 +13,22 @@
       "id": "linkedin",
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/kenthrazenmagbanua/",
-      "handle": "linkedin.com/in/kenthrazenmagbanua"
+      "handle": "linkedin.com/in/kenthrazenmagbanua",
+      "color": "#3C4FD4"
     },
     {
       "id": "github",
       "label": "GitHub",
       "url": "https://github.com/KRMeeag",
-      "handle": "github.com/KRMeeag"
+      "handle": "github.com/KRMeeag",
+      "color": "#231A0B"
     }
   ],
-  "figure": "The figure in a navy quarter-zip, with an envelope and the LinkedIn and GitHub marks floating around it. It takes out a phone or a laptop for whichever one you point at.",
-  "picture": "/images/mini-me/quarter-zip.webp"
+  "miniMe": {
+    "outfit": "zip-up",
+    "eyewear": "none",
+    "says": "Hello!",
+    "picture": "/images/mini-me/quarter-zip.webp",
+    "description": "The figure in a navy quarter-zip, with an envelope and the LinkedIn and GitHub marks floating around it. It takes out a phone or a laptop for whichever one you point at."
+  }
 }

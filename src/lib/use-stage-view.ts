@@ -38,6 +38,7 @@ export function useStageView<Made extends View & Arriving>(options: Options<Made
   const view = useRef<Made>(null);
   const still = useReducedMotion();
   const [status, setStatus] = useState<Status>('waiting');
+  const [isExpected, setIsExpected] = useState(true);
   const create = useEffectEvent((from: Stage) => options.create(from, still));
 
   useEffect(() => {
@@ -94,7 +95,10 @@ export function useStageView<Made extends View & Arriving>(options: Options<Made
     const stop = watchVisibility(
       element,
       ({ isIntersecting, intersectionRatio }) => {
-        if (intersectionRatio >= visible) {
+        const isSeen = intersectionRatio >= visible;
+        // What was ready before the visitor came pops in from nothing.
+        if (isSeen || !isIntersecting) setIsExpected(false);
+        if (isSeen) {
           view.current?.arrive();
           if (!again) stop();
         } else if (!isIntersecting) view.current?.leave?.();
@@ -106,5 +110,7 @@ export function useStageView<Made extends View & Arriving>(options: Options<Made
 
   useEffect(() => view.current?.setStill(still), [still, status]);
 
-  return { canvas, view, status };
+  /** The visitor would see an empty place, so the page shows a skeleton in it. */
+  const isLoading = isExpected && status !== 'flat';
+  return { canvas, view, status, isLoading };
 }

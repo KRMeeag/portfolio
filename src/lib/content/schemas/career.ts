@@ -19,6 +19,7 @@ const role = z.strictObject({
 });
 
 export const careerSchema = contentFile({
+  background: hexColor,
   heading: text,
   intro: text,
   next: z.strictObject({ title: text, organization: text, when: text, note: text, link: text }),

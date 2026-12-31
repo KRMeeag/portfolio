@@ -1,5 +1,3 @@
-import { easeOutBack, progress } from '../lib/math';
-
 const STIFFNESS = 90;
 const DAMPING = 16;
 const SETTLED = { distance: 0.06, speed: 0.5 };
@@ -66,10 +64,3 @@ export function createRing(count: number, start = 0) {
     },
   };
 }
-
-const NOTHING = 0.0001;
-const POP = 0.55;
-
-/** The size of something that pops in, `age` seconds after its entrance starts. */
-export const popIn = (age: number) =>
-  Math.max(NOTHING, age <= 0 ? 0 : easeOutBack(progress(age, 0, POP)));

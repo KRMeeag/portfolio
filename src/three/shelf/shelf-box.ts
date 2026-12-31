@@ -1,8 +1,9 @@
-import { Color, Group, Mesh, MeshStandardMaterial, type CanvasTexture, type Object3D } from 'three';
+import { Color, Group, Mesh, MeshStandardMaterial } from 'three';
 import type { boxObjects } from '@/lib/content/options';
 import { createCanvasTexture } from '../lib/canvas-texture';
 import { displayFont } from '../lib/fonts';
 import { loadModel } from '../lib/load-model';
+import { createPrint, repaint } from '../lib/repaint';
 import { reflectSoftbox } from '../lib/softbox';
 import { TAU } from '../lib/math';
 import { shelfModels } from '../models';
@@ -58,14 +59,6 @@ function drawSide(context: CanvasRenderingContext2D, ink: string, words: string)
   context.fillText(words, SIDE.width / 2, SIDE.baseline);
 }
 
-function print(parent: Object3D | undefined, map: CanvasTexture) {
-  const material = new MeshStandardMaterial({ map, transparent: true, roughness: 0.55 });
-  parent?.traverse((part) => {
-    if (part instanceof Mesh) part.material = material;
-  });
-  return material;
-}
-
 /** Loads a box and paints it. */
 export async function loadShelfBox({ color, ink, badge, side, object }: BoxLook) {
   const [box, picture, content] = await Promise.all([
@@ -77,12 +70,9 @@ export async function loadShelfBox({ color, ink, badge, side, object }: BoxLook)
 
   const shell = new MeshStandardMaterial({ color, roughness: 0.48 });
   const inside = new MeshStandardMaterial({ color: shade(color, INSIDE_SHADE), roughness: 0.95 });
+  repaint(box, { shell, shade: inside });
   box.traverse((part) => {
-    if (!(part instanceof Mesh)) return;
-    const { name } = part.material as MeshStandardMaterial;
-    if (name === 'shell') part.material = shell;
-    if (name === 'shade') part.material = inside;
-    part.receiveShadow = true;
+    if (part instanceof Mesh) part.receiveShadow = true;
   });
 
   const front = createCanvasTexture<[]>(FRONT.width, FRONT.height, (context) =>
@@ -93,10 +83,9 @@ export async function loadShelfBox({ color, ink, badge, side, object }: BoxLook)
   );
   front.redraw();
   label.redraw();
-  const prints = [
-    print(box.getObjectByName('front'), front.texture),
-    print(box.getObjectByName('side'), label.texture),
-  ];
+  const prints = [createPrint(front.texture), createPrint(label.texture)] as const;
+  repaint(box.getObjectByName('front'), { print: prints[0] });
+  repaint(box.getObjectByName('side'), { print: prints[1] });
 
   const band = box.getObjectByName('band');
   if (band) band.visible = !object;

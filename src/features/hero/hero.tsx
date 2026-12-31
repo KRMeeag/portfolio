@@ -12,8 +12,10 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
+import { MiniMeSkeleton } from '@/components/skeleton/mini-me-skeleton';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loader';
-import { rememberVisit, useIsReturning } from '@/features/loader/returning-visit';
+import { rememberVisit, useSkipsParcel } from '@/features/loader/skip-parcel';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
 import { useInView } from '@/lib/use-in-view';
@@ -28,7 +30,7 @@ import { useTraits } from './use-traits';
 /** Milliseconds after the parcel starts to open. */
 const ARRIVE_AFTER = { moving: 820, still: 200 };
 const OPEN_AFTER = { moving: 1450, still: 450 };
-/** For a returning visitor, there is no parcel to wait for. */
+/** Without the parcel, there is nothing to wait for. */
 const RETURN_AFTER = 300;
 /** The other outfits load once the entrance is over. */
 const LOAD_REST_AFTER = 1500;
@@ -55,7 +57,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
   const { stage, scene, status, still, prepare } = three;
   const { current, previous, go } = useTraits({ count: traits.length, onChange: three.show });
 
-  const isReturning = useIsReturning();
+  const skipsParcel = useSkipsParcel();
   const [isOpening, setIsOpening] = useState(false);
   const [canArrive, setCanArrive] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
@@ -75,7 +77,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
     };
   }, [isOpening, pace]);
 
-  const isWaiting = status === 'loading' || hasArrived || !(canArrive || isReturning);
+  const isWaiting = status === 'loading' || hasArrived || !(canArrive || skipsParcel);
   const first = useRef(current);
   useEffect(() => {
     first.current = current;
@@ -128,7 +130,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
       ref={section}
       id="top"
       className={styles.hero}
-      data-phase={isReturning ? 'open' : isOpening ? 'opening' : 'loading'}
+      data-phase={skipsParcel ? 'open' : isOpening ? 'opening' : 'loading'}
       data-on-figure={isOnFigure}
       style={
         { '--page-paper': background, '--page-ink': ink, '--page-soft': soft } as CSSProperties
@@ -164,6 +166,9 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
         </div>
         <HeroLinks {...links} />
       </div>
+      <SceneSkeleton isLoading={!hasArrived} className={styles.outline}>
+        <MiniMeSkeleton className={styles.miniMe} />
+      </SceneSkeleton>
       <div ref={stage} className={styles.stage} aria-hidden="true" />
       {hasArrived && status !== 'ready' && (
         <Image
@@ -174,7 +179,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
           className={styles.flat}
         />
       )}
-      {!isReturning && (
+      {!skipsParcel && (
         <ParcelLoader
           {...loader}
           hasFailed={status === 'failed'}

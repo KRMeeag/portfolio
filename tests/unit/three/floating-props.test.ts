@@ -1,6 +1,6 @@
 import { Group, PerspectiveCamera, Scene } from 'three';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createFloatingProps } from '@/three/hero/floating-props';
+import { createFloatingProps } from '@/three/props/floating-props';
 import { heroLayout } from '@/three/hero/layout';
 
 const groups = new Map<string, Group>();
@@ -59,6 +59,16 @@ describe('createFloatingProps', () => {
     expect(groups.get('mug')?.visible).toBe(true);
     props.update(3, view);
     expect(groups.get('mug')?.visible).toBe(false);
+  });
+
+  it('brings one back that was on its way out', async () => {
+    const props = await start();
+    props.enter(['mug'], 0);
+    props.update(2, view);
+    props.leave(2);
+    props.enter(['mug'], 2.1);
+    props.update(4, view);
+    expect(groups.get('mug')?.visible).toBe(true);
   });
 
   it('shows them at once when nothing may move', async () => {
