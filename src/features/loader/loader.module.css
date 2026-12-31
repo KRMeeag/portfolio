@@ -669,6 +669,6 @@
 }
 
 /* Someone who has been here before has the files already. */
-:global(html[data-returning]) .loader {
+:global(html[data-skips-parcel]) .loader {
   display: none;
 }

@@ -322,13 +322,13 @@
 }
 
 /* A returning visitor, and a browser without JavaScript, see the words from the first moment. */
-:global(html[data-returning]) .hero :is(.introduction, .links, [data-arrives]) {
+:global(html[data-skips-parcel]) .hero :is(.introduction, .links, [data-arrives]) {
   visibility: visible;
   opacity: 1;
   transform: none;
 }
 
-:global(html[data-returning]):has(.hero) {
+:global(html[data-skips-parcel]):has(.hero) {
   overflow: visible;
 }
 

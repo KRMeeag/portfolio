@@ -8,7 +8,7 @@ import { Career } from '@/features/career/career';
 import { Contact } from '@/features/contact/contact';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
-import { returningVisitScript } from '@/features/loader/returning-visit-script';
+import { skipParcelScript } from '@/features/loader/skip-parcel-script';
 import { Projects } from '@/features/projects/projects';
 import { Skills } from '@/features/skills/skills';
 import { explore, hero, loader, resume, site, ui } from '@/lib/content';
@@ -31,7 +31,7 @@ const bytes = getModelBytes(hero.traits[0]!);
 export default function Page() {
   return (
     <>
-      <InlineScript code={returningVisitScript} />
+      <InlineScript code={skipParcelScript} />
       <JsonLd data={getProfile(routes.explore)} />
       <main id="content">
         <Hero

@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { returningKey } from './returning-visit-script';
+import { returningKey, skipKey } from './skip-parcel-script';
 
 const listeners = new Set<() => void>();
 
@@ -9,18 +9,22 @@ const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
-const isReturning = () => returningKey in document.documentElement.dataset;
+const skipsParcel = () => skipKey in document.documentElement.dataset;
 
-/** True when the 3D files have been here before, so there is no need for the loading screen. */
-export const useIsReturning = () => useSyncExternalStore(subscribe, isReturning, () => false);
+/** True when the hero opens without the loading screen, or when that is over. */
+export const useSkipsParcel = () => useSyncExternalStore(subscribe, skipsParcel, () => false);
+
+function skipParcel() {
+  document.documentElement.dataset[skipKey] = '';
+  listeners.forEach((listener) => listener());
+}
 
 /** Everything has arrived. From now on the browser has it. */
 export function rememberVisit() {
-  document.documentElement.dataset[returningKey] = '';
+  skipParcel();
   try {
     localStorage.setItem(returningKey, 'true');
   } catch {
     // Storage is off. The next visit shows the loading screen again, which is fine.
   }
-  listeners.forEach((listener) => listener());
 }

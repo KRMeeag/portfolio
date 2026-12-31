@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loader';
-import { rememberVisit, useIsReturning } from '@/features/loader/returning-visit';
+import { rememberVisit, useSkipsParcel } from '@/features/loader/skip-parcel';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
 import { useInView } from '@/lib/use-in-view';
@@ -55,7 +55,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
   const { stage, scene, status, still, prepare } = three;
   const { current, previous, go } = useTraits({ count: traits.length, onChange: three.show });
 
-  const isReturning = useIsReturning();
+  const skipsParcel = useSkipsParcel();
   const [isOpening, setIsOpening] = useState(false);
   const [canArrive, setCanArrive] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
@@ -75,7 +75,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
     };
   }, [isOpening, pace]);
 
-  const isWaiting = status === 'loading' || hasArrived || !(canArrive || isReturning);
+  const isWaiting = status === 'loading' || hasArrived || !(canArrive || skipsParcel);
   const first = useRef(current);
   useEffect(() => {
     first.current = current;
@@ -128,7 +128,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
       ref={section}
       id="top"
       className={styles.hero}
-      data-phase={isReturning ? 'open' : isOpening ? 'opening' : 'loading'}
+      data-phase={skipsParcel ? 'open' : isOpening ? 'opening' : 'loading'}
       data-on-figure={isOnFigure}
       style={
         { '--page-paper': background, '--page-ink': ink, '--page-soft': soft } as CSSProperties
@@ -174,7 +174,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
           className={styles.flat}
         />
       )}
-      {!isReturning && (
+      {!skipsParcel && (
         <ParcelLoader
           {...loader}
           hasFailed={status === 'failed'}
