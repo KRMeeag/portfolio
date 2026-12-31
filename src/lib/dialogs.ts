@@ -17,8 +17,9 @@ export function openDialog(id: string, sound: SoundName) {
   return true;
 }
 
-/** Whether an open window hides this part of the page. */
+/** Whether an open window hides this part of the page, or Skim is growing over it. */
 export function isCovered(element: Element) {
+  if (element.closest('[inert]')) return true;
   const front = [...document.querySelectorAll('dialog[open]')].at(-1);
   return front !== undefined && !front.contains(element);
 }
