@@ -80,6 +80,16 @@
   height: 100%;
 }
 
+/*
+ * The shadow of the crane's arm can reach past the side of the picture. Where the page goes on after
+ * that side, the shadow fades out before it. The crane itself never comes this close to the side.
+ */
+@media (width >= 56.25rem) {
+  .canvas {
+    mask-image: linear-gradient(to left, transparent, black 5%);
+  }
+}
+
 .canvas[data-pointed-at='true'] {
   cursor: pointer;
 }
