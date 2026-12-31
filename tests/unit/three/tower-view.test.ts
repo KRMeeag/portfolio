@@ -39,6 +39,17 @@ describe('createTowerView', () => {
     }
   });
 
+  it('gives the block on the hook a shadow, as well as its ropes', () => {
+    const parts = find('next-block').children.map((part) => ({
+      points: pointsOf(part).length,
+      hasShadow: part.userData.shadow !== false,
+    }));
+    expect(parts).toHaveLength(3);
+    // Only the picture on its front has none. It is flat, and the block is right behind it.
+    const [flat] = parts.toSorted((one, other) => one.points - other.points);
+    expect(parts.filter(({ hasShadow }) => !hasShadow)).toEqual([flat]);
+  });
+
   it.each([
     [288, 440],
     [390, 440],
