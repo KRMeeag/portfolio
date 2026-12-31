@@ -59,10 +59,23 @@ test('a button that the mini-me stands in front of still works', async ({ page, 
   await page.setViewportSize({ width: 940, height: 900 });
   await page.goto('/#work');
   const button = section(page).getByRole('button', { name: shelf.previous });
-  await expect(button).toBeInViewport();
-  const { x, y, width, height } = (await button.boundingBox())!;
+  const findMiddle = () =>
+    button.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
+      return { x, y, isCovered: document.elementFromPoint(x, y)?.tagName === 'IMG' };
+    });
+  // The page glides down to the shelf, and the mini-me comes a moment later.
+  await expect(async () => {
+    const middle = await findMiddle();
+    expect(middle.isCovered).toBe(true);
+    await page.waitForTimeout(100);
+    expect(await findMiddle()).toEqual(middle);
+  }).toPass();
+  const { x, y } = await findMiddle();
 
-  await page.mouse.click(x + width / 2, y + height / 2);
+  await page.mouse.click(x, y);
 
   await expect(inFront(page)).toHaveText(projects.upcoming.title);
 });
