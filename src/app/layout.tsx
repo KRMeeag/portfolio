@@ -4,7 +4,7 @@ import { InlineScript } from '@/components/inline-script';
 import { ResumeViewer } from '@/components/resume/resume-viewer';
 import { Scrollbar } from '@/components/scrollbar/scrollbar';
 import { TabNap } from '@/components/tab-nap';
-import { returningVisitScript } from '@/features/loader/returning-visit-script';
+import { skipParcelScript } from '@/features/loader/skip-parcel-script';
 import { site, ui } from '@/lib/content';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import '@/styles/globals.css';
@@ -21,11 +21,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={bricolage.variable}
       data-scroll-behavior="smooth"
-      // A script marks returning visitors here before React starts.
+      // A script marks here, before React starts, who gets no parcel.
       suppressHydrationWarning
     >
       <body>
-        <InlineScript code={returningVisitScript} />
+        <InlineScript code={skipParcelScript} />
         <a
           href="#content"
           className="fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-ink px-5 py-3 font-bold text-cream not-focus:opacity-0 focus:translate-y-0"

@@ -50,9 +50,9 @@ const besideWide: ContactLayout = {
 };
 
 /** In pixels. The same as the largest breakpoint in `tokens.css`. */
-const WIDE = 1200;
+export const WIDE = 1200;
 
-export function contactLayout(isBeside: boolean, width: number) {
+export function contactLayout(isBeside: boolean, isWide: boolean) {
   if (!isBeside) return above;
-  return width < WIDE ? beside : besideWide;
+  return isWide ? besideWide : beside;
 }

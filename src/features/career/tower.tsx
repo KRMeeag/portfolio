@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
+import { Skeleton } from '@/components/skeleton/skeleton';
 import { fill } from '@/lib/fill';
 import { playSound } from '@/lib/sound/sound';
 import { useStageView } from '@/lib/use-stage-view';
@@ -24,7 +26,7 @@ const NOTES_BETWEEN = 2;
 
 /** A block for each role, and a crane that holds the next one. */
 export function Tower({ blocks, raised, onRaise, label }: Props) {
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createTowerView } = await import('@/three/career/tower-view');
       return createTowerView(stage, { blocks, still });
@@ -38,6 +40,15 @@ export function Tower({ blocks, raised, onRaise, label }: Props) {
 
   return (
     <div role="img" aria-label={fill(label, { blocks: names })} className="absolute inset-0">
+      <SceneSkeleton isLoading={isLoading} className={styles.shapes}>
+        <div className={styles.stack}>
+          {blocks.map(({ name }) => (
+            <Skeleton key={name} className="rounded-md md:rounded-lg" />
+          ))}
+        </div>
+        <Skeleton className={styles.mast} />
+        <Skeleton className={styles.jib} />
+      </SceneSkeleton>
       <canvas
         ref={canvas}
         className={styles.canvas}

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import {
   BoxGeometry,
   InstancedMesh,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   Object3D,
@@ -58,7 +59,7 @@ export function sketchModel(address: string) {
 
 const TEXTURE = /texture/i;
 
-/** Every corner of every triangle, and the middle between them, as they are in the real model. */
+/** The real model, and the points of its shapes. */
 export async function readShapes(address: string) {
   const file = readFileSync(fileURLToPath(address));
   const start = HEADER_LENGTH + CHUNK_HEADER_LENGTH;
@@ -75,20 +76,35 @@ export async function readShapes(address: string) {
   const whole = Uint8Array.from(Buffer.concat([header, json, file.subarray(end)])).buffer;
 
   const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(whole, '');
-  scene.updateMatrixWorld(true);
+  return { scene, points: pointsOf(scene) };
+}
+
+/** Every corner of every triangle, and the middle between them, where they are in the scene. */
+export function pointsOf(thing: Object3D) {
   const points: Vector3[] = [];
-  scene.traverse((part) => {
+  thing.updateWorldMatrix(true, true);
+  thing.traverse((part) => {
     if (!(part instanceof Mesh)) return;
     const { attributes, index } = (part as Mesh<BufferGeometry>).geometry;
-    const corner = (at: number) =>
-      new Vector3()
-        .fromBufferAttribute(attributes.position!, index ? index.getX(at) : at)
-        .applyMatrix4(part.matrixWorld);
-    for (let at = 0; at < (index ?? attributes.position!).count; at += 3) {
-      const corners = [corner(at), corner(at + 1), corner(at + 2)] as const;
-      const middle = new Vector3().add(corners[0]).add(corners[1]).add(corners[2]).divideScalar(3);
-      points.push(...corners, middle);
+    const isRepeated = part instanceof InstancedMesh;
+    for (let copy = 0; copy < (isRepeated ? part.count : 1); copy++) {
+      const place = new Matrix4();
+      if (isRepeated) part.getMatrixAt(copy, place);
+      place.premultiply(part.matrixWorld);
+      const corner = (at: number) =>
+        new Vector3()
+          .fromBufferAttribute(attributes.position!, index ? index.getX(at) : at)
+          .applyMatrix4(place);
+      for (let at = 0; at < (index ?? attributes.position!).count; at += 3) {
+        const corners = [corner(at), corner(at + 1), corner(at + 2)] as const;
+        const middle = new Vector3()
+          .add(corners[0])
+          .add(corners[1])
+          .add(corners[2])
+          .divideScalar(3);
+        points.push(...corners, middle);
+      }
     }
   });
-  return { scene, points };
+  return points;
 }

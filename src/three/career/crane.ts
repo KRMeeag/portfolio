@@ -1,10 +1,12 @@
-import { Group, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
+import { Group, InstancedMesh, Matrix4, Mesh, Vector3, type Object3D } from 'three';
 import { loadModel } from '../lib/load-model';
 import { careerModels } from '../models';
 
 /** The height of one section of the mast. */
 const SECTION = 0.42;
 const SHORTEST_CABLE = 0.3;
+/** The inside of the hook's bend, seen from the hook, where a load hangs. */
+const BEND = -0.3;
 const up = new Vector3(0, 1, 0);
 
 /** Stacks copies of one section of the mast. Every second one is turned round, so the bars zigzag. */
@@ -48,10 +50,19 @@ export async function loadCrane(height: number) {
   section.removeFromParent();
   top.position.y = sections * SECTION;
 
+  // A load hangs from here, so it swings with the hook.
+  const bend = new Group();
+  bend.position.y = BEND;
+  hook.add(bend);
+
   const down = new Vector3();
   return {
     group: crane,
-    /** Lets the hook down by `length`, swung to one side. Returns where the hook is. */
+    /** Hangs something from the hook. Its origin goes into the bend of the hook. */
+    carry(load: Object3D) {
+      bend.add(load);
+    },
+    /** Lets the hook down by `length`, swung to one side. */
     hang(length: number, swing: number) {
       const cableLength = Math.max(SHORTEST_CABLE, length);
       down.set(Math.sin(swing), -Math.cos(swing), 0);
@@ -60,7 +71,6 @@ export async function loadCrane(height: number) {
       cable.position.copy(trolley).addScaledVector(down, cableLength / 2);
       cable.scale.y = cableLength;
       cable.quaternion.setFromUnitVectors(up, down.negate());
-      return new Vector3().copy(hook.position).add(top.position).add(crane.position);
     },
     dispose() {
       mast.children.forEach((row) => row instanceof InstancedMesh && row.dispose());

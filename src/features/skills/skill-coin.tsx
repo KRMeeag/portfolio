@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
+import { Skeleton } from '@/components/skeleton/skeleton';
 import { SkillLogo } from '@/components/skill-logo';
 import { fill } from '@/lib/fill';
 import { useStageView } from '@/lib/use-stage-view';
@@ -23,10 +25,10 @@ const AUDIENCE = 0.28;
 
 /** The coin with the logo of a skill, and the things that belong to its group. */
 export function SkillCoin({ groups, group, skill, screens, label }: Props) {
-  const { name, skills } = groups[group]!;
+  const { name, skills, props } = groups[group]!;
   const { icon, name: skillName } = skills[skill]!;
 
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createSkillsView } = await import('@/three/skills/skills-view');
       const scenes = groups.map(({ props, theme }) => ({ props, color: theme.background }));
@@ -43,6 +45,12 @@ export function SkillCoin({ groups, group, skill, screens, label }: Props) {
       aria-label={fill(label, { group: name, skill: skillName })}
       className="absolute inset-0"
     >
+      <SceneSkeleton isLoading={isLoading} className={styles.shapes}>
+        <Skeleton className="rounded-full" />
+        {props.map((prop) => (
+          <Skeleton key={prop} className="rounded-2xl" />
+        ))}
+      </SceneSkeleton>
       <canvas
         ref={canvas}
         className="absolute inset-0 size-full"
