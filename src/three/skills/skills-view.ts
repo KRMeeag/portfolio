@@ -1,33 +1,17 @@
 import { Scene } from 'three';
 import type { SkillIcon } from '@/lib/skill-logos';
-import { clamp, easeInOut, popIn, progress, TAU } from '../lib/math';
+import { easeInOut, popIn, progress, TAU } from '../lib/math';
 import { createFlash, createStudio } from '../lib/studio';
-import { createCamera, HALF_VIEW } from '../lib/view';
+import { createCamera } from '../lib/view';
 import type { PropName } from '../models';
-import { createFloatingProps, type Slot } from '../props/floating-props';
+import { createFloatingProps } from '../props/floating-props';
 import type { ScreenWords } from '../props/motion';
 import type { Stage, View } from '../stage/stage';
 import { loadCoin } from './coin';
+import { CAMERA_Z, COIN_Z, layOut } from './layout';
 
-const CAMERA_Z = 10;
 const SHADOW = { shadowColor: '#000000', shadowOpacity: 0.28 };
 const SHADOW_SIZE = 1024;
-const TALL_BELOW = 1.05;
-const slots: Record<'wide' | 'tall', Slot[]> = {
-  wide: [
-    [-0.62, 0.42, 0.6],
-    [0.6, 0.5, 0.2],
-    [0.6, -0.48, 0.9],
-  ],
-  tall: [
-    [-0.6, 0.55, 0.5],
-    [0.58, 0.6, 0.2],
-    [0.62, -0.55, 0.9],
-  ],
-};
-/** Sizes as a share of the picture's height, and their limits. */
-const PROP = { share: 0.3, widest: 1.4, smallest: 0.7, largest: 1.25 };
-const COIN = { share: 0.27, widest: 1.1, smallest: 0.9, largest: 1.75, z: 1.2 };
 
 /** Seconds. */
 const PROPS_AFTER = 0.16;
@@ -47,9 +31,6 @@ type Options = {
   screens: ScreenWords;
   still: boolean;
 };
-
-const share = (half: number, aspect: number, size: typeof PROP) =>
-  clamp(half * Math.min(aspect, size.widest) * size.share, size.smallest, size.largest);
 
 /** A coin with the logo of a skill, and three things that belong to its group. */
 export async function createSkillsView(stage: Stage, options: Options) {
@@ -74,8 +55,7 @@ export async function createSkillsView(stage: Stage, options: Options) {
   };
   print();
 
-  let layout = { slots: slots.wide, propScale: 1 };
-  let coinScale = 1;
+  let layout = layOut(1);
   let now = 0;
   let arrivedAt: number | null = null;
   let flippedAt: number | null = null;
@@ -110,15 +90,9 @@ export async function createSkillsView(stage: Stage, options: Options) {
     scene,
     camera,
     resize(width, height) {
-      const aspect = width / height;
-      const half = HALF_VIEW * CAMERA_Z;
-      camera.aspect = aspect;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      layout = {
-        slots: aspect < TALL_BELOW ? slots.tall : slots.wide,
-        propScale: share(half, aspect, PROP),
-      };
-      coinScale = share(half, aspect, COIN);
+      layout = layOut(camera.aspect);
       flash.follow(camera);
     },
     update(dt) {
@@ -131,8 +105,8 @@ export async function createSkillsView(stage: Stage, options: Options) {
       const float = still ? 0 : 1;
       const spin = still ? 0 : TAU * (1 - easeInOut(progress(age, 0, FIRST_SPIN)));
       coin.group.visible = age > 0;
-      coin.group.position.set(looksAt.x * 0.12, Math.sin(now * 1.1) * 0.08 * float, COIN.z);
-      coin.group.scale.setScalar(coinScale * popIn(age));
+      coin.group.position.set(looksAt.x * 0.12, Math.sin(now * 1.1) * 0.08 * float, COIN_Z);
+      coin.group.scale.setScalar(layout.coinScale * popIn(age));
       coin.group.rotation.set(
         -looksAt.y * 0.35 + Math.sin(now * 0.8) * 0.05 * float,
         looksAt.x * 0.5 + Math.sin(now * 0.6) * 0.18 * float + flip() - spin,
