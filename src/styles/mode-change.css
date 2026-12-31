@@ -1,12 +1,12 @@
 /*
- * While Skim and Explore change places, the browser shows pictures of both pages. The movement is in
- * components/mode-change/mode-change.ts. The switch and the menu button stay in front of them.
+ * While Skim is pulled back into the switch, the browser shows a picture of it over Explore. The
+ * movement is in components/mode-change. The switch and the menu button stay in front of both.
  */
 ::view-transition {
   pointer-events: none;
 }
 
-html[data-changing] {
+html[data-changing='explore'] {
   [data-mode-switch] {
     view-transition-name: mode-switch;
   }
@@ -30,8 +30,8 @@ html[data-changing] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-changing]::view-transition-old(root),
-  html[data-changing]::view-transition-new(root) {
+  html[data-changing='explore']::view-transition-old(root),
+  html[data-changing='explore']::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }

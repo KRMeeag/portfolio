@@ -3,7 +3,7 @@ import hero from '../../src/content/hero.json' with { type: 'json' };
 import loader from '../../src/content/loader.json' with { type: 'json' };
 import site from '../../src/content/site.json' with { type: 'json' };
 import ui from '../../src/content/ui.json' with { type: 'json' };
-import { PATIENCE, watchErrors } from './helpers';
+import { changeIsOver, PATIENCE, watchErrors } from './helpers';
 
 const expect = baseExpect.configure({ timeout: PATIENCE });
 
@@ -44,6 +44,7 @@ test('someone in a hurry can leave the loading screen for Skim', async ({ page }
   await skimFromLoader(page).click();
 
   await expect(page).toHaveURL(/\/skim$/);
+  await changeIsOver(page);
   await expect(page.getByRole('heading', { level: 1, name: site.name })).toBeVisible();
 });
 

@@ -36,6 +36,7 @@ The Next.js docs for the installed version ship in `node_modules/next/dist/docs`
 ```
 src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
+    (home)/      Explore and Skim. Their layout brings Skim along, so it can grow over Explore at once
   content/       every word, link, colour choice and list, as JSON. The owner edits this
   features/      one folder per section: hero, loader, about, projects, skills, career, awards, contact, skim, case-study, errors
   components/    shared parts: icon, logo, button, header, menu, switch, tip, picture and résumé viewers, footer, scrollbar
@@ -139,7 +140,9 @@ tests/           unit tests for content, browser tests for the main paths
 - Windows open with `showDialog(dialog, sound)`, which also plays the closing sound.
 - Things that move by themselves (coins, blocks, trophies, box lids) are heard only when they move, so never with reduced motion. The mini-me is heard whenever it pops in.
 - No sounds for the parcel, for typing, for the acts in Say hello back, or for the boxes while show and tell is open.
-- **The change**: `components/mode-change` animates it with the browser's view transitions. Skim grows out of the switch, or out of the button of the loading screen, and is pulled back into it. The menu folds away first, and the speaker comes back last. Links between the versions use `ModeLink`.
+- **The change**: `components/mode-change` animates it. Skim grows out of the switch, or out of the button of the loading screen, and is pulled back into it. The menu folds away first, and the speaker comes back last. Links between the versions use `ModeLink`.
+- **On the way to Skim** (`grow-skim.ts`), Skim is a real layer that grows over Explore, and the address changes when it covers the screen. Don't use view transitions here: they need a picture of Explore, and Chrome on a Mac took an empty one of a page with this much 3D.
+- **On the way back** (`shrink-skim.ts`), Skim is a picture from the browser's view transitions, over the Explore that is there already. The rules in `styles/mode-change.css` are only for this way.
 - 3D in the hero waits for `whenStill()`, so it does not disturb the movement.
 
 ## Error pages

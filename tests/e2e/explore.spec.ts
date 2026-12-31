@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import hero from '../../src/content/hero.json' with { type: 'json' };
 import loader from '../../src/content/loader.json' with { type: 'json' };
 import ui from '../../src/content/ui.json' with { type: 'json' };
-import { skipLoader, watchErrors } from './helpers';
+import { changeIsOver, skipLoader, watchErrors } from './helpers';
 
 const models = /\.glb$/;
 const [first, second] = hero.traits;
@@ -45,6 +45,7 @@ test('the switch goes to Skim and back', async ({ page }) => {
 
   await mode(page, ui.modes.skim).click();
   await expect(page).toHaveURL(/\/skim$/);
+  await changeIsOver(page);
   await expect(mode(page, ui.modes.skim)).toHaveAttribute('aria-current', 'page');
 
   await mode(page, ui.modes.explore).click();
@@ -62,6 +63,7 @@ test('the menu offers the other version, and the tip makes room for it', async (
   await page.getByRole('link', { name: ui.modes.toSkim }).click();
 
   await expect(page).toHaveURL(/\/skim$/);
+  await changeIsOver(page);
   await page.getByRole('button', { name: ui.menu.label }).click();
   await expect(page.getByRole('link', { name: ui.modes.toExplore })).toHaveAttribute('href', '/');
 });
