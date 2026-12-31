@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { Icon } from '@/components/icon/icon';
+import { AwardSkeleton } from './award-skeleton';
 import styles from './awards.module.css';
 import type { Award } from './trophy-shelf';
 import { useAwardView } from './use-award-view';
@@ -18,7 +19,7 @@ type Props = {
 /** One place on the shelf. All of it can be pressed. */
 export function Cubby({ award, index, background, open, onOpen }: Props) {
   const { title, event, when, model } = award;
-  const { canvas, view, status } = useAwardView({
+  const { canvas, view, status, isLoading } = useAwardView({
     award: model,
     pedestal: background,
     phase: index * 0.9,
@@ -27,6 +28,7 @@ export function Cubby({ award, index, background, open, onOpen }: Props) {
   return (
     <li className={styles.cubby} onPointerEnter={() => view.current?.spin()}>
       <div className={styles.model}>
+        <AwardSkeleton isLoading={isLoading} />
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
         {status === 'flat' && (
           <Image {...model.picture} alt="" sizes="180px" className={styles.flat} />

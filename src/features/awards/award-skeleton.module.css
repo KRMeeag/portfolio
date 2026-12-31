@@ -1,0 +1,26 @@
+/* The sizes follow the height of the picture, like the camera in `three/awards/award-view.ts`. */
+.shapes {
+  --unit: min(1cqh, 1.02cqw);
+
+  container-type: size;
+}
+
+.shapes > * {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.award {
+  bottom: calc(50% - 22 * var(--unit));
+  width: calc(44 * var(--unit));
+  aspect-ratio: 1;
+  border-radius: 34%;
+}
+
+.pedestal {
+  bottom: calc(50% - 39 * var(--unit));
+  width: calc(60 * var(--unit));
+  height: calc(12 * var(--unit));
+  border-radius: 999px;
+}

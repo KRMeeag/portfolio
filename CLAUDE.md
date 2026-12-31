@@ -104,6 +104,12 @@ tests/           unit tests for content, browser tests for the main paths
 - The menu only lists sections that exist.
 - Past the hero, the switch and the menu get a cream background, because the sections have their own colours.
 
+## Skeletons
+
+- No place on the page is ever empty while something loads. The parts are in `components/skeleton/`: a tint of the text colour, with a light that passes over it. With reduced motion the light stays away.
+- **Scenes**: `useStageView` says `isLoading`, and `SceneSkeleton` shows simple shapes where the real things will be. When you move something in a scene, move its shape too. A scene that was ready before the visitor came still pops in from nothing.
+- The mini-me's shape is one drawing, `mini-me.svg`, traced from the standing model.
+
 ## Pick a box, and show and tell
 
 - The shelf opens the box in front. Dragging, the arrows, the dots, the menu and an address such as `/#sobre` all choose a project. The last box is the next project and has no case study.

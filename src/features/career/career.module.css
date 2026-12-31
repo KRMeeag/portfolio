@@ -22,6 +22,7 @@
 
 .art {
   position: relative;
+  container-type: size;
   grid-area: art;
   height: 440px;
   margin: 8px -16px 0;
@@ -81,6 +82,45 @@
 
 .canvas[data-pointed-at='true'] {
   cursor: pointer;
+}
+
+/*
+ * The blocks and the crane, about where `three/career/tower-view.ts` puts them. The sizes follow the
+ * height of the picture, or its width when it is narrow, like the camera.
+ */
+.shapes {
+  --unit: min(1cqh, 1.257cqw);
+}
+
+.shapes > * {
+  position: absolute;
+  translate: -50% 0;
+}
+
+.stack {
+  bottom: calc(50% - 39 * var(--unit));
+  left: 50%;
+  display: grid;
+  gap: calc(0.9 * var(--unit));
+  width: calc(23 * var(--unit));
+}
+
+.stack > * {
+  height: calc(6.6 * var(--unit));
+}
+
+.mast {
+  top: calc(50% - 38 * var(--unit));
+  bottom: calc(50% - 39 * var(--unit));
+  left: calc(50% + 23.5 * var(--unit));
+  width: calc(3 * var(--unit));
+}
+
+.jib {
+  top: calc(50% - 40 * var(--unit));
+  left: calc(50% + 14 * var(--unit));
+  width: calc(37 * var(--unit));
+  height: calc(2 * var(--unit));
 }
 
 /* The tower, for browsers without 3D. */

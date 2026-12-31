@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
+import { Skeleton } from '@/components/skeleton/skeleton';
 import { isCovered } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
 import { useStageView } from '@/lib/use-stage-view';
@@ -29,7 +31,7 @@ const PRESS = 6;
 export function Shelf({ boxes, index, onPick, onOpen }: Props) {
   const grip = useRef<{ x: number; isDragging: boolean }>(null);
   const [touched, setTouched] = useState<'box' | 'shelf'>();
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createShelfView } = await import('@/three/shelf/shelf-view');
       return createShelfView(stage, { boxes, index, still });
@@ -91,11 +93,16 @@ export function Shelf({ boxes, index, onPick, onOpen }: Props) {
   /** The box in front, with a neighbour on each side. */
   const pictures = [-1, 0, 1].map((side) => {
     const { picture, object } = boxes[(index + side + boxes.length) % boxes.length]!;
-    return { picture, size: side ? 'side' : object ? 'front' : 'unfinished' };
+    return { side, picture, size: side ? 'side' : object ? 'front' : 'unfinished' };
   });
 
   return (
     <div aria-hidden="true" className={styles.shelf}>
+      <SceneSkeleton isLoading={isLoading} className={styles.shapes}>
+        {pictures.map(({ side }) => (
+          <Skeleton key={side} className="rounded-2xl" />
+        ))}
+      </SceneSkeleton>
       <canvas
         ref={canvas}
         className={styles.canvas}

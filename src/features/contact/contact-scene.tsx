@@ -2,6 +2,9 @@
 
 import Image from 'next/image';
 import { useEffect, useMemo, useState, type MouseEvent, type PointerEvent } from 'react';
+import { MiniMeSkeleton } from '@/components/skeleton/mini-me-skeleton';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
+import { Skeleton } from '@/components/skeleton/skeleton';
 import type { Picture } from '@/lib/pictures';
 import { useFollowPointer } from '@/lib/use-follow-pointer';
 import { useInView } from '@/lib/use-in-view';
@@ -9,6 +12,7 @@ import { useMediaQuery } from '@/lib/use-media-query';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { useStageView } from '@/lib/use-stage-view';
 import { viewPoint } from '@/lib/view-point';
+import { contactLayout } from '@/three/contact/layout';
 import type { ContactLink } from '@/three/contact/links';
 import type { Look } from '@/three/figure/load-figure';
 import styles from './contact.module.css';
@@ -29,13 +33,14 @@ type Props = {
 const AUDIENCE = 0.5;
 /** When the mini-me stands beside the text, and not above it. The same as in the CSS. */
 const BESIDE = '(width >= 56.25rem) and (aspect-ratio >= 6/5)';
+const WIDE = '(width >= 75rem)';
 
 /** The mini-me, with an object for each link around it. */
 export function ContactScene({ look, says, links, label, picture }: Props) {
   const { playing, isUntouched, point, show, rest, choose } = useWays();
   const [pointedAt, setPointedAt] = useState<'link' | 'figure' | null>(null);
   const isBeside = useMediaQuery(BESIDE);
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createContactView } = await import('@/three/contact/contact-view');
       return createContactView(stage, { look, says, links, isBeside, still });
@@ -43,6 +48,7 @@ export function ContactScene({ look, says, links, label, picture }: Props) {
     visible: AUDIENCE,
   });
   const isReady = status === 'ready';
+  const expected = contactLayout(isBeside, useMediaQuery(WIDE));
 
   useEffect(() => view.current?.play(playing), [view, status, playing]);
   useEffect(() => view.current?.setBeside(isBeside), [view, status, isBeside]);
@@ -83,6 +89,16 @@ export function ContactScene({ look, says, links, label, picture }: Props) {
 
   return (
     <div role="img" aria-label={label} className={styles.scene}>
+      <SceneSkeleton isLoading={isLoading}>
+        <MiniMeSkeleton frame={expected.frame} />
+        {Object.entries(expected.links.slots).map(([way, [x, y]]) => (
+          <Skeleton
+            key={way}
+            className={`rounded-2xl ${styles.link}`}
+            style={{ left: `${50 * (1 + x)}%`, top: `${50 * (1 - y)}%` }}
+          />
+        ))}
+      </SceneSkeleton>
       <canvas
         ref={canvas}
         className={styles.canvas}

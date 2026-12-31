@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import { useEffect, useState, type MouseEvent } from 'react';
+import { MiniMeSkeleton } from '@/components/skeleton/mini-me-skeleton';
+import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { controlBehind } from '@/lib/control-behind';
 import { isCovered } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
@@ -45,7 +47,7 @@ export function MiniMe(props: Props) {
   const { top, bottom, x } = frame;
   const [isPointedAt, setIsPointedAt] = useState(false);
 
-  const { canvas, view, status } = useStageView({
+  const { canvas, view, status, isLoading } = useStageView({
     create: async (stage, still) => {
       const { createFigureView } = await import('@/three/stage/figure-view');
       return createFigureView(stage, { look, frame, shadow, idle, still });
@@ -86,6 +88,9 @@ export function MiniMe(props: Props) {
       onPointerMove={point}
       onClick={press}
     >
+      <SceneSkeleton isLoading={isLoading}>
+        <MiniMeSkeleton frame={frame} />
+      </SceneSkeleton>
       <canvas ref={canvas} className={styles.canvas} />
       {status === 'flat' && (
         <Image {...picture} alt="" sizes={sizes} className={`absolute ${pictureClassName}`} />
