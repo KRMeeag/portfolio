@@ -35,6 +35,7 @@ const SPRING = { stiffness: 160, damping: 14 };
 const FALL_HEIGHT = 3.2;
 const FALL_GAP = 0.2;
 
+/** It stands on the floor, next to the plinth. `above` is how far it rises over the stack. */
 const CRANE = { x: 2.3, above: 2.9, top: 1.2 };
 const CABLE = { shortest: 0.6, travel: 0.4 };
 /** How high above its middle the ropes of the next block meet. They hang from the hook there. */
@@ -66,7 +67,7 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
     loadModel(careerModels['next-block']),
     loadModel(careerModels.cone),
   ]);
-  crane.group.position.set(CRANE.x, PLINTH, 0);
+  crane.group.position.x = CRANE.x;
   next.position.y = -ROPES;
   const load = new Group();
   load.add(next);
@@ -85,7 +86,7 @@ export async function createTowerView(stage: Stage, { blocks: looks, ...options 
     pull: createSpring(SPRING),
   }));
   const targets = [...stack.map(({ holder }) => holder), next];
-  const height = PLINTH + craneHeight + CRANE.top;
+  const height = craneHeight + CRANE.top;
   const corners = cornersOf([crane.group, plinth, cone]);
 
   let raised: number | undefined;
