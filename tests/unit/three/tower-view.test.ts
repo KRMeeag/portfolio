@@ -1,6 +1,7 @@
-import { Box3, Group, Mesh, Texture } from 'three';
+import { Box3, Group, Mesh, Texture, Vector3 } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createTowerView, type TowerView } from '@/three/career/tower-view';
+import { careerModels } from '@/three/models';
 import type { Stage } from '@/three/stage/stage';
 import { pointsOf, readShapes } from './model-file';
 
@@ -71,5 +72,24 @@ describe('createTowerView', () => {
     );
     const reach = Math.max(...places.map(({ x, y }) => Math.max(Math.abs(x), Math.abs(y))));
     expect(reach).toBeLessThan(1);
+  });
+});
+
+describe('the crane', () => {
+  it('has its cabin and its post in the middle of the mast', async () => {
+    const { scene } = await readShapes(careerModels.crane);
+    const boxOf = (points: Vector3[]) => new Box3().setFromPoints(points);
+    const mast = boxOf(pointsOf(scene.getObjectByName('mast')!));
+    const top = scene.getObjectByName('top')!;
+    const middle = mast.getCenter(new Vector3()).x;
+
+    const above = top.children.filter((part) => part instanceof Mesh).map(pointsOf);
+    const small = above.map(boxOf).filter((box) => box.getSize(new Vector3()).x < 0.5);
+    expect(small).toHaveLength(2);
+    for (const box of small) expect(box.getCenter(new Vector3()).x).toBeCloseTo(middle);
+
+    const peak = Math.max(...above.flat().map(({ y }) => y));
+    const post = boxOf(above.flat().filter(({ y }) => y > peak - 0.05));
+    expect(post.getCenter(new Vector3()).x).toBeCloseTo(middle, 1);
   });
 });
