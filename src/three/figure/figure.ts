@@ -164,7 +164,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
         wave.stop();
         rest.stop();
       }
-      gaze.update(now, dt, camera, place.yaw, pull.weight);
+      gaze.update(now, dt, camera, place.yaw, pull.weight, still);
       flinch.update(now, dt, still);
       wave.update(now, dt, still);
       const isBusy = wave.isWaving || change.isChanging || isActive;
@@ -182,7 +182,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
       lean.setFromEuler(rig.body.rotation);
       hip.set(0, HIP_Y, 0).applyQuaternion(lean);
       rig.body.position.set(-hip.x, HIP_Y - hip.y, -hip.z);
-      rig.body.scale.y = 1 + Math.sin(now * 1.7) * 0.005;
+      rig.body.scale.y = still ? 1 : 1 + Math.sin(now * 1.7) * 0.005;
 
       rig.head.rotation.set(
         -gaze.pitch * 0.42 -
@@ -196,7 +196,8 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
       );
       rig.eyes.rotation.set(-gaze.pitch * 0.05 + 0.3 * pull.x * pull.weight, gaze.yaw * 0.07, 0);
       const { eyes } = flinch;
-      const open = blink(now) * eyes.open * eyes.size * (1 - 0.3 * pull.x * pull.weight);
+      const open =
+        (still ? 1 : blink(now)) * eyes.open * eyes.size * (1 - 0.3 * pull.x * pull.weight);
       for (const eye of rig.eyelids) {
         eye.scale.set(eyes.size, open, eyes.size);
         eye.rotation.z = -Math.sign(eye.position.x) * 0.3 * eyes.wince;

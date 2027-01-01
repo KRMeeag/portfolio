@@ -110,12 +110,12 @@ export const loaderSchema = contentFile({
   progress: text,
 });
 
-const twoLines = z.tuple([text, text]).describe('The heading, one entry for each line');
+const lines = z.array(text).min(1).max(3).describe('The heading, one entry for each line');
 
 export const errorsSchema = contentFile({
   notFound: z.strictObject({
     title: text,
-    heading: twoLines,
+    heading: lines,
     text,
     home: text,
     skim: text,
@@ -132,7 +132,8 @@ export const errorsSchema = contentFile({
   notOpened: z.strictObject({
     title: text,
     tape: text.max(9, 'is too long for the tape').describe('The word on the tape'),
-    heading: twoLines,
+    heading: lines,
+    code: text.describe('The line under the heading'),
     text,
     retryHint: text,
     reloadHint: text,

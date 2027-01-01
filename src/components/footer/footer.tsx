@@ -8,11 +8,11 @@ const tones = {
 };
 
 export function Footer({ tone = 'light' }: { tone?: keyof typeof tones }) {
-  const { city, region, country } = site.location;
+  const { region, country } = site.location;
 
   return (
     <footer className={`${base} ${tones[tone]}`}>
-      <span>{`${site.name} · ${city}, ${region}, ${country}`}</span>
+      <span>{`${site.name} · ${region}, ${country}`}</span>
       <a href="#top" className="inline-flex min-h-11 items-center text-link">
         {ui.footer.top}
       </a>

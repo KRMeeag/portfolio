@@ -23,8 +23,8 @@ export async function Skim() {
         <div className="grid min-w-0 gap-16 md:gap-24">
           <Section id="projects" heading={skim.projects.heading}>
             <div className="mt-5 grid gap-11 md:mt-7.5 md:gap-13">
-              {projects.map((project) => (
-                <Project key={project.slug} project={project} />
+              {projects.map((project, index) => (
+                <Project key={project.slug} project={project} isFirst={index === 0} />
               ))}
             </div>
           </Section>

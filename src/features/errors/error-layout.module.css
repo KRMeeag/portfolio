@@ -13,13 +13,19 @@
 }
 
 .main {
-  position: relative;
   z-index: 1;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
   padding: min(3svh, 24px) 20px 0;
 }
 
 .heading {
-  font-size: min(20vw, 10.5svh, 108px);
+  --column: calc(100vw - 40px);
+  /* So the longest line always fits: a letter is about 0.47 of the size. */
+  --fits: calc(var(--column) / (var(--longest) * 0.47));
+
+  font-size: min(20vw, 10.5svh, 108px, var(--fits));
   font-weight: 800;
   font-variation-settings:
     'wdth' 78,
@@ -31,6 +37,17 @@
 .heading span {
   display: block;
   white-space: nowrap;
+}
+
+.code {
+  margin-top: 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.code + .text {
+  margin-top: 6px;
 }
 
 .text {
@@ -67,16 +84,20 @@
 
 @media (width >= 56.25rem) {
   .main {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
     justify-content: center;
     width: calc(min(44vw, 640px) + 48px);
     padding: 0 0 max(40px, 9svh) 48px;
   }
 
   .heading {
-    font-size: min(9.6vw, 17.5svh, 150px);
+    --column: min(44vw, 640px);
+
+    font-size: min(9.6vw, 17.5svh, 150px, var(--fits));
+  }
+
+  .code {
+    margin-top: min(3.4svh, 30px);
+    font-size: 1.75rem;
   }
 
   .text {
@@ -95,6 +116,7 @@
   flex-wrap: wrap;
   gap: 4px 22px;
   margin-top: 12px;
+  margin-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
 .contacts a {
@@ -109,5 +131,6 @@
 @media (width >= 56.25rem) {
   .contacts {
     margin-top: min(3.4svh, 28px);
+    margin-bottom: 0;
   }
 }

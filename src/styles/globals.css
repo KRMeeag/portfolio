@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './mode-change.css';
+@import './case-study-opens.css';
 
 @layer base {
   html {

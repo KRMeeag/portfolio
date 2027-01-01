@@ -7,7 +7,7 @@ It has two ways in:
 - **Explore**: the playful version, with a small 3D me who unpacks the projects.
 - **Skim**: the short version, for when you only have a minute.
 
-It is being built in parts. [CLAUDE.md](CLAUDE.md) has the plan and the rules.
+[CLAUDE.md](CLAUDE.md) has the plan and the rules.
 
 ## Run it
 
@@ -35,12 +35,13 @@ Every word, link, colour and picture name is in [`src/content`](src/content). No
 | Its case study                        | `projects/<name>/case-study.json`                 |
 | The order of the projects             | `projects.json`                                   |
 | The résumé                            | `resume.json`, and the files it names             |
-| The 404 and “Be right back” pages     | `errors.json`                                     |
-| What search results say               | `seo` in `explore.json` and `skim.json`           |
+| The 404 and “Oops” pages              | `errors.json`                                     |
+| What search results and links say     | `seo` in `explore.json` and `skim.json`           |
 | Buttons, menus, labels                | `ui.json`, `skim.json`, `loader.json`, and others |
 
 - **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
 - **To change a picture**, replace the file in `public/images`. Its size is read for you.
+- **The picture that shows when you share a link** is drawn from the same words, so it changes with them.
 - **To change what the mini-me wears or what floats around it**, change `outfit`, `eyewear` and `props` in `hero.json`. To see all of them, run the site and open [/dev](http://localhost:3000/dev), a page that only exists on your computer.
 - Editors such as VS Code suggest the allowed values while you type.
 - A mistake stops the build and says where it is:
@@ -75,4 +76,4 @@ Messages follow [Conventional Commits](https://www.conventionalcommits.org), suc
 
 ## Built with
 
-Next.js, React, TypeScript and Tailwind CSS.
+Next.js, React, TypeScript, Tailwind CSS and three.js.

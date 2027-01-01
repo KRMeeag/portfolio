@@ -23,9 +23,6 @@
     "location": {
       "type": "object",
       "properties": {
-        "city": {
-          "$ref": "#/$defs/__schema0"
-        },
         "region": {
           "$ref": "#/$defs/__schema0"
         },
@@ -34,7 +31,6 @@
         }
       },
       "required": [
-        "city",
         "region",
         "country"
       ],

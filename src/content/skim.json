@@ -2,7 +2,7 @@
   "$schema": "schemas/skim.schema.json",
   "seo": {
     "title": "Full-stack software engineer",
-    "description": "The short version of Kenth Magbanua’s portfolio: projects, experience, skills and awards of a full-stack software engineer from Lipa City, Philippines."
+    "description": "The short version of Kenth Magbanua’s portfolio: projects, experience, skills and awards of a full-stack software engineer from the Philippines."
   },
   "projects": {
     "heading": "Projects",

@@ -1,0 +1,33 @@
+/*
+ * A case study is a new page. The browser shows both pages for a moment, so the picture in show and
+ * tell grows into the cover, and the project's box lands beside it. From anywhere else the page fades
+ * in. A browser that cannot do this opens the page at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(project-picture) {
+    animation-duration: 0.72s;
+    animation-timing-function: var(--ease-glide);
+  }
+
+  /* The two frames have different shapes, so each picture fills the one that grows. */
+  ::view-transition-old(project-picture),
+  ::view-transition-new(project-picture) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  ::view-transition-new(project-box):only-child {
+    animation: land 0.42s 0.3s var(--ease-spring) backwards;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.7);
+  }
+}

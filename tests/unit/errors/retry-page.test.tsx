@@ -9,10 +9,18 @@ const words = errors.notOpened;
 describe('the page for when something did not open', () => {
   const html = renderToString(<PageError error={new Error('secret detail')} retry={() => {}} />);
 
-  it('says what to do next', () => {
+  it('says what happened, and what to do next', () => {
+    for (const line of words.heading) expect(html).toContain(line);
+    expect(html).toContain(words.code);
     expect(html).toContain(words.retryHint);
     expect(html).toContain(words.retry);
     expect(html).toContain(words.home);
+  });
+
+  it('shows the parcel between the words and the buttons', () => {
+    const picture = html.indexOf(`aria-label="${words.picture}"`);
+    expect(picture).toBeGreaterThan(html.indexOf(words.retryHint));
+    expect(picture).toBeLessThan(html.indexOf('<button'));
   });
 
   it('still offers every way to get in touch', () => {

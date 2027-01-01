@@ -12,7 +12,9 @@ import styles from './project.module.css';
 
 const labels = skim.projects;
 
-export function Project({ project }: { project: ProjectContent }) {
+type Props = { project: ProjectContent; isFirst: boolean };
+
+export function Project({ project, isFirst }: Props) {
   const { slug, title, links, theme } = project;
   const { line, picture, pictureBackground, role, result, tools, did, steps } = project.skim;
   const { teaser } = project.showAndTell;
@@ -34,6 +36,7 @@ export function Project({ project }: { project: ProjectContent }) {
             background={pictureBackground}
             edge={contrast(pictureBackground, '#FFFFFF') < 1.5}
             sizes="(min-width: 75rem) 336px, (min-width: 56.25rem) 248px, 100vw"
+            isFirst={isFirst}
             labels={ui.pictures}
           />
         }

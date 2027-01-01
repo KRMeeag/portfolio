@@ -1,10 +1,40 @@
 import styles from './closed-parcel.module.css';
 
-/** A closed parcel with a word on its tape. Drawn right in the page, so it needs no download. */
+const blue = '#3C4FD4';
+const darkBlue = '#2A3796';
+const cream = '#FFF8EC';
+
+type PrintProps = { word: string; size: number; room: number; place: string };
+
+/** The word on a strip of tape, as many times as there is room for. `room` counts letters. */
+function Print({ word, size, room, place }: PrintProps) {
+  const times = Math.max(1, Math.floor((room + 1) / (word.length + 1)));
+  const line = Array(times).fill(word).join(' ');
+  return (
+    // Its length is set, so it still fits when the page's own font did not load.
+    <text
+      transform={place}
+      textAnchor="middle"
+      textLength={line.length * size * 0.5}
+      lengthAdjust="spacingAndGlyphs"
+      stroke="none"
+      fill={cream}
+      fontSize={size}
+      className={styles.print}
+    >
+      {line}
+    </text>
+  );
+}
+
+/**
+ * A closed parcel that somebody could not stop taping, with the roll still attached.
+ * Drawn right in the page, so it needs no download.
+ */
 export function ClosedParcel({ label, tape }: { label: string; tape: string }) {
   return (
-    <svg viewBox="0 0 560 500" role="img" aria-label={label} className={styles.parcel}>
-      <ellipse cx="300" cy="455" rx="236" ry="20" fill="#231A0B" opacity=".13" />
+    <svg viewBox="46 70 508 408" role="img" aria-label={label} className={styles.parcel}>
+      <ellipse cx="300" cy="455" rx="250" ry="20" fill="#231A0B" opacity=".13" />
       <g
         className={styles.box}
         stroke="#231A0B"
@@ -16,33 +46,31 @@ export function ClosedParcel({ label, tape }: { label: string; tape: string }) {
         <path d="M452 136l62-60v304l-62 70z" fill="#B58650" />
         <path d="M92 136h360v314H92z" fill="#D6AC74" />
         <path
-          d="M242 136l62-60h54l-62 60zM242 136h54v44l-9-8-9 8-9-8-9 8-9-8-9 8z"
-          fill="#FFF8EC"
-        />
-        <path d="M92 222h360v92H92z" fill="#3C4FD4" />
-        <path d="M452 222l62-62v88l-62 66z" fill="#2A3796" />
-        <text
-          x="272"
-          y="290"
-          textAnchor="middle"
-          textLength="288"
-          lengthAdjust="spacingAndGlyphs"
-          stroke="none"
-          fill="#FFF8EC"
-          className={styles.tape}
-        >
-          {tape}
-        </text>
-        <path
-          d="M154 402v-34M142 380l12-13 12 13M194 402v-34M182 380l12-13 12 13M138 416h72"
+          d="M136 192v-34M124 170l12-13 12 13M176 192v-34M164 170l12-13 12 13M120 206h72"
           fill="none"
           strokeWidth="5.5"
         />
-        <g className={styles.clock}>
-          <circle cx="384" cy="382" r="42" fill="#FFF8EC" strokeWidth="4.5" />
-          <path d="M384 350v4M416 382h-4M384 414v-4M352 382h4" strokeWidth="4" />
-          <path d="M384 382v-21" className={styles.minuteHand} />
-          <path d="M384 382l13 9" />
+        <path d="M242 136l62-60h54l-62 60zM242 136h54v44l-9-8-9 8-9-8-9 8-9-8-9 8z" fill={blue} />
+        <g transform="translate(388 190) rotate(-16)">
+          <g className={styles.extra}>
+            <path
+              d="M-84-23H84l-8 11.5 8 11.5-8 11.5 8 11.5H-84l8-11.5-8-11.5 8-11.5z"
+              fill={blue}
+            />
+            <Print word={tape} size={34} room={5} place="translate(0 12)" />
+          </g>
+        </g>
+        <path d="M92 236h360v84H92z" fill={blue} />
+        <path d="M452 236l62-62v80l-62 66z" fill={darkBlue} />
+        <Print word={tape} size={60} room={9} place="translate(272 299)" />
+        <g className={styles.strip}>
+          <path d="M92 338l376 54v52L92 390z" fill={blue} />
+          <Print word={tape} size={38} room={14} place="translate(264 402) rotate(8.2)" />
+        </g>
+        <g className={styles.roll}>
+          <path d="M454 392v48a42 15 0 0 0 84 0v-48z" fill={blue} />
+          <ellipse cx="496" cy="392" rx="42" ry="15" fill={darkBlue} />
+          <ellipse cx="496" cy="392" rx="23" ry="8" fill={cream} />
         </g>
       </g>
     </svg>

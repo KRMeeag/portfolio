@@ -31,7 +31,7 @@ export function PictureDeck({ projects, tour, labels }: Props) {
     [current, previous].find((visit) => visit?.project === project)?.beat ?? 0;
 
   return (
-    <div className={styles.frame}>
+    <div className={`${styles.frame} [view-transition-name:project-picture]`}>
       {projects.map(({ id, beats, pictures, pictureBackground }, project) => {
         const shown = beatNames.map((name) => beats[name]);
         const beat = beatOf(project);

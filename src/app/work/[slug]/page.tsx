@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.title,
     description: project.caseStudy.lead,
     path: routes.caseStudy(slug),
+    preview: `${project.title}. ${project.skim.line}`,
   });
 }
 

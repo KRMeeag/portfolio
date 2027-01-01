@@ -22,9 +22,9 @@ export const metadata: Metadata = pageMetadata({
   ...explore.seo,
   type: 'profile',
   path: routes.explore,
+  preview: `${hero.traits[0]?.line} ${site.headline}`,
 });
 
-const { city, region, country } = site.location;
 const { picture, links, ...words } = hero;
 const bytes = getModelBytes(hero.traits[0]!);
 
@@ -46,7 +46,7 @@ export default function Page() {
           loader={{
             words: loader,
             picture: getPicture(loader.picture),
-            sender: { name: site.name, place: `${city}, ${region}, ${country}` },
+            sender: { name: site.name, place: site.location.country },
             megabytes: bytes / 1_000_000,
           }}
           bytes={bytes}

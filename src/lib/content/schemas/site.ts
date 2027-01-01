@@ -7,7 +7,7 @@ export const siteSchema = contentFile({
   jobTitle: text,
   headline: text,
   availability: text,
-  location: z.strictObject({ city: text, region: text, country: text }),
+  location: z.strictObject({ region: text, country: text }),
   employer: text,
   school: text,
 });

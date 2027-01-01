@@ -13,6 +13,7 @@ import { Icon } from '@/components/icon/icon';
 import { LoadingPicture } from '@/components/skeleton/loading-picture';
 import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
+import { showInFront } from '@/lib/dialogs';
 import { playSound } from '@/lib/sound/sound';
 import { fit, overThumbnail, type Box } from './geometry';
 import styles from './zoomable-picture.module.css';
@@ -26,6 +27,8 @@ type Props = {
   sizes: string;
   /** The part to show, when the frame is smaller than the picture. */
   focus?: Focus;
+  /** Loads before everything else, for the picture that a visitor sees first. */
+  isFirst?: boolean;
   labels: { open: string; close: string };
   className?: string;
 };
@@ -48,6 +51,7 @@ export function ZoomablePicture({
   edge,
   sizes,
   focus,
+  isFirst,
   labels,
   className = '',
 }: Props) {
@@ -62,7 +66,7 @@ export function ZoomablePicture({
     const viewer = dialog.current;
     const [from, to, view] = [thumbnail.current, large.current, scroller.current];
     if (!size || !viewer || !from || !to || !view || viewer.open) return;
-    viewer.showModal();
+    showInFront(viewer);
     view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
     if (!isStill())
       to.animate(
@@ -123,7 +127,13 @@ export function ZoomablePicture({
         data-open={Boolean(size)}
         onClick={open}
       >
-        <LoadingPicture {...picture} alt={alt} sizes={sizes} />
+        <LoadingPicture
+          {...picture}
+          alt={alt}
+          sizes={sizes}
+          loading={isFirst ? 'eager' : 'lazy'}
+          fetchPriority={isFirst ? 'high' : 'auto'}
+        />
         <span className="sr-only">. {labels.open}</span>
         <span className={styles.hint}>
           <Icon name="expand" size={18} />
@@ -143,7 +153,13 @@ export function ZoomablePicture({
           onClick={closeBeside}
           onKeyDown={onKeyDown}
         >
-          <button type="button" className={styles.close} aria-label={labels.close} onClick={close}>
+          <button
+            type="button"
+            data-close
+            className={styles.close}
+            aria-label={labels.close}
+            onClick={close}
+          >
             <Icon name="close" size={18} />
           </button>
           <div ref={scroller} className={styles.scroller}>

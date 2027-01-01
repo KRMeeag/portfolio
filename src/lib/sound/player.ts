@@ -80,5 +80,6 @@ export async function play(name: SoundName, options: SoundOptions, asked: number
   lastAt.set(name, asked);
   output ??= createOutput();
   if (output.context.state !== 'running') await output.context.resume();
-  return performance.now() - asked < TOO_LATE && start(name, options);
+  const isTooLate = performance.now() - asked > TOO_LATE && !sounds[name].waits;
+  return !isTooLate && start(name, options);
 }
