@@ -15,17 +15,11 @@
         "description": {
           "maxLength": 160,
           "$ref": "#/$defs/__schema0"
-        },
-        "picture": {
-          "type": "string",
-          "pattern": "^\\/images\\/[a-z0-9/-]+\\.(webp|png|jpg|svg)$",
-          "description": "The mini-me in the link preview"
         }
       },
       "required": [
         "title",
-        "description",
-        "picture"
+        "description"
       ],
       "additionalProperties": false
     },

@@ -164,7 +164,7 @@ tests/           unit tests for content, browser tests for the main paths
 ## SEO
 
 - Each page has its own title, description, canonical address and link preview, all from JSON.
-- **Link previews** are pictures drawn while the site is built, from the same JSON as the page. The design is in `features/link-preview`, and an `opengraph-image.tsx` sits beside each page.
+- **Link previews** are pictures drawn while the site is built, from the same JSON as the page. Skim's is a business card, without the mini-me. The design is in `features/link-preview`, and an `opengraph-image.tsx` sits beside each page.
 - `ProfilePage` structured data on `/`, plus a sitemap and robots file. Escape `<` in structured data.
 - All text is in the first HTML. Headings are in order, pictures have useful alt text, and unknown addresses return a real 404.
 

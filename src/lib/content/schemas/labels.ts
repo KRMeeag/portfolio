@@ -5,7 +5,7 @@ import { contentFile, hexColor, picturePath, seo, text } from './shared';
 const heading = z.strictObject({ heading: text });
 
 export const skimSchema = contentFile({
-  seo: seo.extend({ picture: picturePath.describe('The mini-me in the link preview') }),
+  seo,
   projects: z.strictObject({
     heading: text,
     role: text,
