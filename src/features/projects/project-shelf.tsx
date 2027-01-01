@@ -7,6 +7,8 @@ import { MiniMe } from '@/components/mini-me/mini-me';
 import type { ExploreLabels } from '@/lib/content/labels';
 import { fill } from '@/lib/fill';
 import type { Picture } from '@/lib/pictures';
+import { shortestWay } from '@/lib/shortest-way';
+import { playSound } from '@/lib/sound/sound';
 import type { Look } from '@/three/figure/load-figure';
 import styles from './project-shelf.module.css';
 import { Shelf, type ShelfBox } from './shelf';
@@ -41,6 +43,12 @@ export function ProjectShelf({ words, projects, showAndTell }: Props) {
   const window = useRef<ShowAndTellHandle>(null);
   const { title, background, miniMe, link } = projects[index]!;
   const open = () => window.current?.open();
+  const turnTo = (place: number) => {
+    const next = (place + projects.length) % projects.length;
+    if (next === index) return;
+    playSound('turn', { direction: shortestWay(index, next, projects.length) });
+    pick(next);
+  };
 
   const action = link ?? (
     <button
@@ -75,8 +83,8 @@ export function ProjectShelf({ words, projects, showAndTell }: Props) {
           <span className="md:hidden">{words.introOnPhone}</span>
         </p>
       </header>
-      <Shelf boxes={projects.map(({ box }) => box)} index={index} onPick={pick} onOpen={open} />
-      <ShelfWords words={words} projects={projects} index={index} onPick={pick}>
+      <Shelf boxes={projects.map(({ box }) => box)} index={index} onPick={turnTo} onOpen={open} />
+      <ShelfWords words={words} projects={projects} index={index} onPick={turnTo}>
         <div className="mt-[clamp(8px,1.8vh,18px)] max-md:hidden">{action}</div>
       </ShelfWords>
       <p aria-live="polite" className="sr-only">

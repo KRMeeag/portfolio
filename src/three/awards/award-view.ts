@@ -1,7 +1,8 @@
 import { MeshStandardMaterial, Scene } from 'three';
+import { playSound } from '@/lib/sound/sound';
 import { loadDisplayFont } from '../lib/fonts';
 import { loadModel } from '../lib/load-model';
-import { approach, clamp, fall, popIn, TAU } from '../lib/math';
+import { approach, clamp, fall, passes, popIn, TAU } from '../lib/math';
 import { repaint } from '../lib/repaint';
 import { createSoftShadow } from '../lib/soft-shadow';
 import { createLights } from '../lib/studio';
@@ -26,13 +27,17 @@ const DRAG = 0.012;
 const SWAY = 0.42;
 const FALL = { height: 0.5, duration: 0.6 };
 const STORY_DELAY = 0.16;
+/** Neighbours on the shelf don't move in step. */
+const PHASE = 0.9;
+/** Seconds after it appears. */
+const SOUNDS_AFTER = 0.3;
 
 type AwardOptions = {
   award: AwardLook;
   /** The colour of the pedestal. Cream, unless it stands on something cream. */
   pedestal?: string;
-  /** Neighbours with another phase don't move in step. */
-  phase: number;
+  /** Its place on the shelf. */
+  place: number;
   /** In a story, the visitor can turn it. */
   inStory: boolean;
   still: boolean;
@@ -40,7 +45,8 @@ type AwardOptions = {
 
 /** One award on a pedestal. */
 export async function createAwardView(stage: Stage, options: AwardOptions) {
-  const { phase, inStory, pedestal: color = PEDESTAL_COLOR } = options;
+  const { place, inStory, pedestal: color = PEDESTAL_COLOR } = options;
+  const phase = place * PHASE;
   let { still } = options;
   const scene = new Scene();
   const camera = createCamera();
@@ -93,6 +99,7 @@ export async function createAwardView(stage: Stage, options: AwardOptions) {
       now += dt;
       const age = arrivesAt === null ? 0 : still ? Infinity : now - arrivesAt;
       const share = popIn(age);
+      if (!inStory && passes(age, SOUNDS_AFTER, dt)) playSound('trophy', { step: place });
       const bob = still || stands ? 0 : Math.sin(now * 1.5 + phase) * 0.07;
       const drop = age > 0 ? fall(age, FALL.duration) * FALL.height : 0;
       award.group.visible = age > 0;

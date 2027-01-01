@@ -5,9 +5,7 @@
     "skim": "Skim",
     "explore": "Explore",
     "toSkim": "Simplified version",
-    "toExplore": "Explore version",
-    "nowSkim": "Skim mode",
-    "nowExplore": "Explore mode"
+    "toExplore": "Explore version"
   },
   "menu": {
     "label": "Menu",

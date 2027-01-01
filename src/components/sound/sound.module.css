@@ -1,0 +1,120 @@
+.button {
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background: var(--controls-paper, transparent);
+  box-shadow: var(--controls-shadow, none);
+  transition:
+    transform 0.46s var(--ease-spring),
+    background-color 0.25s;
+}
+
+.button:hover {
+  transform: scale(1.07);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+/* It pops in once the switch has settled, never while the page is still being pulled into it. */
+:global(html[data-changing]) .button {
+  visibility: hidden;
+  transform: scale(0.3);
+  transition: none;
+}
+
+.speaker {
+  overflow: visible;
+}
+
+.waves {
+  opacity: 0;
+  transform: translateX(-3px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease-spring);
+}
+
+.cross {
+  transition: opacity 0.15s;
+}
+
+.speaker[data-on='true'] .waves {
+  opacity: 1;
+  transform: none;
+}
+
+.speaker[data-on='true'] .cross {
+  opacity: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 14px 0 12px;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.row:hover {
+  background: var(--color-hover);
+}
+
+.track {
+  width: 46px;
+  height: 28px;
+  padding: 3px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.track::before {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  content: '';
+  transition:
+    transform 0.3s var(--ease-spring),
+    background-color 0.2s;
+}
+
+.row[aria-checked='true'] .track {
+  background: var(--color-ink);
+}
+
+.row[aria-checked='true'] .track::before {
+  background: var(--color-cream);
+  transform: translateX(18px);
+}
+
+@media (scripting: none) {
+  .button,
+  .row {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .waves,
+  .cross,
+  .row,
+  .track,
+  .track::before {
+    transition: none;
+  }
+}

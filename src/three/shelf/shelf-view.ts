@@ -1,5 +1,6 @@
 import type { PerspectiveCamera } from 'three';
 import { Group, Scene } from 'three';
+import { playSound } from '@/lib/sound/sound';
 import { loadDisplayFont } from '../lib/fonts';
 import { approach, clamp, popIn, progress, smooth, TAU } from '../lib/math';
 import { pick } from '../lib/pick';
@@ -28,6 +29,8 @@ const OPENS_AFTER = 0.75;
 const OPENING = 1.15;
 const CLOSING = 0.55;
 const ENTRANCE_GAP = 0.13;
+/** How far a box is open when its lid is heard. */
+const LID_SOUNDS_AT = 0.05;
 
 type Item = ShelfBox & {
   object: BoxLook['object'];
@@ -75,10 +78,18 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
   let arrivedAt: number | null = null;
   let hovered: number | undefined;
   let isInstant = false;
+  /** The first box opens in silence, because nobody has asked for anything yet. */
+  let hasTurned = false;
 
   const open = (item: Item, isWanted: boolean, dt: number) => {
+    const before = item.open;
     if (still || isInstant) item.open = isWanted ? 1 : 0;
-    else item.open = clamp(item.open + (isWanted ? dt / OPENING : -dt / CLOSING), 0, 1);
+    else {
+      item.open = clamp(item.open + (isWanted ? dt / OPENING : -dt / CLOSING), 0, 1);
+      const passes = (share: number) => hasTurned && before < share && item.open >= share;
+      if (passes(LID_SOUNDS_AT)) playSound('lid');
+      if (passes(RISES_AT)) playSound('out', { special: Boolean(item.extras) });
+    }
     if (item.lid) item.lid.rotation.x = lidAngle(item.open);
   };
 
@@ -175,6 +186,7 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
     /** Turns a box to the front, or puts it there at once when nobody can see it. */
     show(place: number, atOnce: boolean) {
       if (!atOnce) {
+        hasTurned ||= place !== ring.front;
         ring.turnTo(place);
         return;
       }
@@ -193,7 +205,10 @@ export async function createShelfView(stage: Stage, { boxes, index, ...options }
       hovered = place;
     },
     toss: (place: number) => items[place]?.extras?.marks.toss(),
-    hold: () => ring.hold(),
+    hold() {
+      hasTurned = true;
+      ring.hold();
+    },
     pull: (share: number) => ring.pull(share),
     release: () => ring.release(),
     setStill(value: boolean) {

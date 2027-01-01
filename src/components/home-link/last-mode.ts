@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
-import type { Mode } from '@/components/mode-switch/mode-switch';
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
+import { announceArrival } from '@/components/mode-change/mode-change';
+import type { Mode } from '@/lib/routes';
 
 const key = 'last-mode';
 
@@ -21,6 +22,7 @@ export const useLastMode = () => useSyncExternalStore(subscribe, readMode, () =>
 
 /** Remembers the version of the site this page belongs to, for this visit only. */
 export function RememberMode({ mode }: { mode: Mode }) {
+  useLayoutEffect(() => announceArrival(mode), [mode]);
   useEffect(() => {
     try {
       sessionStorage.setItem(key, mode);

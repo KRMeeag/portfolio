@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import type { Mode } from '@/components/mode-switch/mode-switch';
+import type { Mode } from '@/lib/routes';
 import { skipParcel } from './skip-parcel';
 import { startKey } from './skip-parcel-script';
 

@@ -13,6 +13,7 @@ import { Icon } from '@/components/icon/icon';
 import { LoadingPicture } from '@/components/skeleton/loading-picture';
 import type { Focus } from '@/lib/content/schemas/shared';
 import type { Picture } from '@/lib/pictures';
+import { playSound } from '@/lib/sound/sound';
 import { fit, overThumbnail, type Box } from './geometry';
 import styles from './zoomable-picture.module.css';
 
@@ -70,15 +71,18 @@ export function ZoomablePicture({
       );
   }, [size]);
 
-  const open = () =>
+  const open = () => {
+    playSound('picture');
     setSize({
       ...fit(picture, { width: window.innerWidth, height: window.innerHeight }),
       standIn: thumbnail.current?.querySelector('img')?.currentSrc ?? '',
     });
+  };
 
   const close = () => {
     const [from, to] = [thumbnail.current, large.current];
     if (leaving || !from || !to) return;
+    playSound('close');
     if (isStill()) return dialog.current?.close();
     setLeaving(true);
     const back = [{ transform: 'none', clipPath: 'inset(0% round 14px)' }, overThumbnail(from, to)];

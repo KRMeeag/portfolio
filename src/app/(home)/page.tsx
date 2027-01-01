@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/footer/footer';
-import { InlineScript } from '@/components/inline-script';
 import { JsonLd } from '@/components/json-ld';
+import { PageSounds } from '@/components/sound/page-sounds';
 import { About } from '@/features/about/about';
 import { Awards } from '@/features/awards/awards';
 import { Career } from '@/features/career/career';
 import { Contact } from '@/features/contact/contact';
 import { Hero } from '@/features/hero/hero';
 import { HeroHeader } from '@/features/hero/hero-header';
-import { skipParcelScript } from '@/features/loader/skip-parcel-script';
 import { VisitStart } from '@/features/loader/visit-start';
 import { Projects } from '@/features/projects/projects';
 import { Skills } from '@/features/skills/skills';
@@ -32,9 +31,9 @@ const bytes = getModelBytes(hero.traits[0]!);
 export default function Page() {
   return (
     <>
-      <InlineScript code={skipParcelScript} />
       <VisitStart mode="explore" />
       <JsonLd data={getProfile(routes.explore)} />
+      <PageSounds />
       <main id="content">
         <Hero
           words={words}

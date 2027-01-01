@@ -1,4 +1,5 @@
 import { Mesh, PlaneGeometry, Scene } from 'three';
+import { isCovered } from '@/lib/dialogs';
 import { watchVisibility } from '@/lib/watch-visibility';
 import { createFigure } from '../figure/figure';
 import { shapePatches, type Look } from '../figure/load-figure';
@@ -131,7 +132,7 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
   const frame = (time: number) => {
     const dt = clamp((time - last) / 1000, 0, LONGEST_STEP);
     last = time;
-    if (isPaused || !isOnScreen) return;
+    if (isPaused || !isOnScreen || isCovered(canvas)) return;
     update(dt);
     renderer.render(scene, camera);
   };

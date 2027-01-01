@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { whenStill } from '@/components/mode-change/mode-change';
 import type { Hero } from '@/lib/content';
 import { download, receivedBytes } from '@/lib/download';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
@@ -34,6 +35,7 @@ export function useHeroScene({ traits, screens, bytes }: Options) {
       // The models don't wait for the code. If one fails, `prepare` finds out.
       firstFiles(traits).forEach((file) => void download(file).catch(() => {}));
       const { createHeroScene } = await import('@/three/hero/hero-scene');
+      await whenStill();
       if (isGone || !stage.current) return;
       const made = await createHeroScene(stage.current, {
         traits: traits.map((trait) => ({ ...trait, shadow: trait.theme.shadow })),

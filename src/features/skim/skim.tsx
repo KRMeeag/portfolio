@@ -1,32 +1,19 @@
-import type { Metadata } from 'next';
 import { Footer } from '@/components/footer/footer';
-import { JsonLd } from '@/components/json-ld';
 import { ResumeLink } from '@/components/resume/resume-link';
-import { VisitStart } from '@/features/loader/visit-start';
-import { ContactRail } from '@/features/skim/contact-rail';
-import { Project } from '@/features/skim/project';
-import { RecordList } from '@/features/skim/record-list';
-import { Section } from '@/features/skim/section';
-import { SkillList } from '@/features/skim/skill-list';
-import { SkimHeader } from '@/features/skim/skim-header';
 import { awards, career, getProjects, resume, skim } from '@/lib/content';
-import { routes } from '@/lib/routes';
-import { pageMetadata } from '@/lib/seo/page-metadata';
-import { getProfile } from '@/lib/seo/profile';
+import { ContactRail } from './contact-rail';
+import { Project } from './project';
+import { RecordList } from './record-list';
+import { Section } from './section';
+import { SkillList } from './skill-list';
+import { SkimHeader } from './skim-header';
 
-export const metadata: Metadata = pageMetadata({
-  ...skim.seo,
-  type: 'profile',
-  path: routes.skim,
-});
-
-export default async function Page() {
+/** The quiet version of the site: everything a recruiter looks for, on one page. */
+export async function Skim() {
   const projects = await getProjects();
 
   return (
     <>
-      <VisitStart mode="skim" />
-      <JsonLd data={getProfile(routes.skim)} />
       <SkimHeader />
       <main
         id="content"

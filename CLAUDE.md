@@ -36,6 +36,7 @@ The Next.js docs for the installed version ship in `node_modules/next/dist/docs`
 ```
 src/
   app/           routes, metadata, error pages, sitemap, robots. Thin: they compose features
+    (home)/      Explore and Skim. Their layout brings Skim along, so it can grow over Explore at once
   content/       every word, link, colour choice and list, as JSON. The owner edits this
   features/      one folder per section: hero, loader, about, projects, skills, career, awards, contact, skim, case-study, errors
   components/    shared parts: icon, logo, button, header, menu, switch, tip, picture and résumé viewers, footer, scrollbar
@@ -130,6 +131,20 @@ tests/           unit tests for content, browser tests for the main paths
 - The mini-me stands beside the words only on a screen that is wide and not upright. The style sheet and `contact-scene.tsx` share that condition.
 - Without JavaScript the tabs and the windows cannot open, so all skills and all stories are on the page.
 
+## Sound, and the change between Skim and Explore
+
+- `lib/sound/sounds.ts` holds every sound, with its level in decibels. They are drawn from tones and noise, so there are no recordings. The rest of the page only calls `playSound(name)`.
+- Nothing about sound loads before the visitor turns it on. The choice is remembered (`sound` in local storage).
+- Only a page with `<PageSounds />` can be heard: Explore, and a case study that was opened from it. The switch between the versions is the exception, and passes `always`.
+- `PageSounds` gives every link and button a small sound. Something with its own sound calls `playSound` in its click handler, and then the small one stays silent. If its own sound comes later, it needs `data-own-sound`.
+- Windows open with `showDialog(dialog, sound)`, which also plays the closing sound.
+- Things that move by themselves (coins, blocks, trophies, box lids) are heard only when they move, so never with reduced motion. The mini-me is heard whenever it pops in.
+- No sounds for the parcel, for typing, for the acts in Say hello back, or for the boxes while show and tell is open.
+- **The change**: `components/mode-change` animates it. Skim grows out of the switch, or out of the button of the loading screen, and is pulled back into it. The menu folds away first, and the speaker comes back last. Links between the versions use `ModeLink`.
+- **On the way to Skim** (`grow-skim.ts`), Skim is a real layer that grows over Explore, and the address changes when it covers the screen. Don't use view transitions here: they need a picture of Explore, and Chrome on a Mac took an empty one of a page with this much 3D.
+- **On the way back** (`shrink-skim.ts`), Skim is a picture from the browser's view transitions, over the Explore that is there already. The rules in `styles/mode-change.css` are only for this way.
+- 3D in the hero waits for `whenStill()`, so it does not disturb the movement.
+
 ## Error pages
 
 - `not-found`: "Wrong address." The label shows the address the visitor typed, shortened if long.
@@ -167,5 +182,5 @@ Phone numbers, home addresses, original documents, photos of other people, scree
 - [x] 7. Loading screen, hero, the switch between Skim and Explore, its tips, and the link to Skim on the 404 page
 - [x] 8. Explore, part 1: About me, Pick a box, show and tell
 - [x] 9. Explore, part 2: Skills, Career so far, Trophy shelf, Say hello back
-- [ ] 10. Sound, and the animation between Skim and Explore
+- [x] 10. Sound, and the animation between Skim and Explore
 - [ ] 11. Final pass: link previews, speed, accessibility, Safari and real phones

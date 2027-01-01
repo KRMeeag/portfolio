@@ -18,6 +18,7 @@ import { ParcelLoader, type LoaderContent } from '@/features/loader/parcel-loade
 import { rememberVisit, useSkipsParcel } from '@/features/loader/skip-parcel';
 import type { Hero as HeroContent } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
+import { playSound } from '@/lib/sound/sound';
 import { useInView } from '@/lib/use-in-view';
 import { viewPoint } from '@/lib/view-point';
 import { HeroLinks } from './hero-links';
@@ -113,6 +114,11 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
     go(next);
   };
 
+  const pick = (index: number) => {
+    playSound('step', { step: index });
+    go(index);
+  };
+
   const follow = (event: PointerEvent) => {
     if (!hasArrived || !scene.current) return;
     const point = viewPoint(event.currentTarget, event);
@@ -160,7 +166,7 @@ export function Hero({ words, picture, links, loader, bytes, children }: Props) 
             isInView={isInView}
             still={still}
             onPause={setIsPausedByVisitor}
-            onShow={go}
+            onShow={pick}
             onEnd={() => void showNext()}
           />
         </div>

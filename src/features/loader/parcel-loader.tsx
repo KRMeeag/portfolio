@@ -1,13 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, type ComponentProps } from 'react';
 import { buttonStyles } from '@/components/button/button-styles';
 import { Icon } from '@/components/icon/icon';
+import { ModeLink } from '@/components/mode-change/mode-link';
 import type { Loader } from '@/lib/content';
 import type { Picture } from '@/lib/pictures';
-import { routes } from '@/lib/routes';
 import { HandlingMarks } from './handling-marks';
 import styles from './loader.module.css';
 import { ShippingLabel } from './shipping-label';
@@ -46,10 +45,10 @@ export function ParcelLoader(props: Props) {
   }, [isComplete, onOpen]);
 
   const skim = (
-    <Link href={routes.skim} className={buttonStyles('solid', 'large')}>
+    <ModeLink to="skim" className={buttonStyles('solid', 'large')} data-skim-door>
       {words.skim}
       <Icon name="arrow" />
-    </Link>
+    </ModeLink>
   );
 
   return (

@@ -27,6 +27,8 @@ export const popIn = (age: number) => Math.max(NOTHING, easeOutBack(progress(age
 
 const LANDING = 0.62;
 const BOUNCE = 0.1;
+/** Seconds until something that falls touches the ground for the first time. */
+export const LANDS_AFTER = POP * LANDING;
 
 /** How high something still is while it falls: 1 at the start, then a small bounce, then 0. */
 export function fall(age: number, duration = POP) {
@@ -34,6 +36,10 @@ export function fall(age: number, duration = POP) {
   if (share < LANDING) return 1 - (share / LANDING) ** 2;
   return BOUNCE * Math.sin(Math.PI * progress(share, LANDING, 1));
 }
+
+/** Whether an age passed a moment in the last `dt` seconds. */
+export const passes = (age: number, moment: number, dt: number) =>
+  age >= moment && age - dt < moment;
 
 /** Pulls back a little, then goes. */
 export const easeInBack = (t: number) => (OVERSHOOT + 1) * t ** 3 - OVERSHOOT * t ** 2;

@@ -14,6 +14,8 @@ import { MiniMe } from '@/components/mini-me/mini-me';
 import type { ExploreLabels } from '@/lib/content/labels';
 import { showDialog } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
+import { shortestWay } from '@/lib/shortest-way';
+import { playSound } from '@/lib/sound/sound';
 import type { Look } from '@/three/figure/load-figure';
 import { Actions } from './actions';
 import { beatNames } from './beats';
@@ -64,27 +66,28 @@ export function ShowAndTell({ ref, projects, words, pictureLabels, index, onChan
   const showing = useShowing(current.beat);
   const { title, background, miniMe } = projects[current.project]!;
 
-  const tour = {
-    ...base,
-    goToProject(project: number) {
-      base.goToProject(project);
-      showing.show('changing');
-    },
-    goToBeat(beat: number) {
-      base.goToBeat(beat);
-      showing.show('talking');
-    },
-    goOn() {
-      base.goOn();
-      showing.show(base.isLastBeat ? 'changing' : 'talking');
-    },
+  const goToProject = (place: number) => {
+    const project = (place + projects.length) % projects.length;
+    const direction = shortestWay(current.project, project, projects.length);
+    playSound('swap', { step: project, direction });
+    base.goToProject(project);
+    showing.show('changing');
   };
+  const goToBeat = (beat: number) => {
+    if (beat < 0 || beat >= beatNames.length) return;
+    playSound('next', { step: beat });
+    base.goToBeat(beat);
+    showing.show('talking');
+  };
+  const goOn = () =>
+    base.isLastBeat ? goToProject(current.project + 1) : goToBeat(current.beat + 1);
+  const tour = { ...base, goToProject, goToBeat, goOn };
 
   useImperativeHandle(ref, () => ({
     open() {
       if (!dialog.current || dialog.current.open) return;
       base.start(index);
-      showDialog(dialog.current);
+      showDialog(dialog.current, 'show');
       setIsOpen(true);
       showing.show('arriving');
     },
@@ -96,7 +99,7 @@ export function ShowAndTell({ ref, projects, words, pictureLabels, index, onChan
   };
   const onKeyDown = (event: KeyboardEvent) => {
     const step = STEPS[event.key];
-    if (step) tour.goToBeat(current.beat + step);
+    if (step) goToBeat(current.beat + step);
   };
 
   return (

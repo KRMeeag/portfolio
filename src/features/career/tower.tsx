@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { Skeleton } from '@/components/skeleton/skeleton';
 import { fill } from '@/lib/fill';
+import { playSound } from '@/lib/sound/sound';
 import { useStageView } from '@/lib/use-stage-view';
 import { viewPoint } from '@/lib/view-point';
 import type { BlockLook } from '@/three/career/block';
@@ -20,6 +21,8 @@ type Props = {
 
 /** How much of the tower must be on screen before the blocks fall into place. */
 const AUDIENCE = 0.28;
+/** The blocks sound further apart than their neighbours in the scale. */
+const NOTES_BETWEEN = 2;
 
 /** A block for each role, and a crane that holds the next one. */
 export function Tower({ blocks, raised, onRaise, label }: Props) {
@@ -56,7 +59,10 @@ export function Tower({ blocks, raised, onRaise, label }: Props) {
         onPointerLeave={() => onRaise(undefined)}
         onClick={(event) => {
           const place = view.current?.blockAt(...viewPoint(event.currentTarget, event));
-          if (place === blocks.length) window.location.hash = 'contact';
+          if (place === undefined) return;
+          const isNext = place === blocks.length;
+          playSound(isNext ? 'go' : 'step', { step: place * NOTES_BETWEEN });
+          if (isNext) window.location.hash = 'contact';
         }}
       />
       {status === 'flat' && (

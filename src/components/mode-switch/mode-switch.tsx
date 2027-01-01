@@ -1,25 +1,23 @@
-import Link from 'next/link';
+import { ModeLink } from '@/components/mode-change/mode-link';
 import { ui } from '@/lib/content';
-import { routes } from '@/lib/routes';
+import type { Mode } from '@/lib/routes';
 import styles from './mode-switch.module.css';
-
-export type Mode = 'skim' | 'explore';
 
 const modes: Mode[] = ['skim', 'explore'];
 
 /** The two versions of the site, one tap apart. It takes its colours from the page around it. */
 export function ModeSwitch({ mode }: { mode: Mode }) {
   return (
-    <nav aria-label={ui.modes.label} className={styles.switch}>
+    <nav aria-label={ui.modes.label} className={styles.switch} data-mode-switch>
       {modes.map((name) => (
-        <Link
+        <ModeLink
           key={name}
-          href={routes[name]}
+          to={name}
           className={styles.mode}
           aria-current={name === mode ? 'page' : undefined}
         >
           {ui.modes[name]}
-        </Link>
+        </ModeLink>
       ))}
     </nav>
   );

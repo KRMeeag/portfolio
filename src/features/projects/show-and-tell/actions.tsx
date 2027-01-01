@@ -3,6 +3,7 @@ import { ArrowButton } from '@/components/button/arrow-button';
 import { Icon } from '@/components/icon/icon';
 import type { ExploreLabels } from '@/lib/content/labels';
 import { fill } from '@/lib/fill';
+import { playSound } from '@/lib/sound/sound';
 import styles from './actions.module.css';
 import { CodeMenu } from './code-menu';
 import type { TourState } from './use-tour';
@@ -22,7 +23,12 @@ export function Actions({ words, projects, tour }: Props) {
   return (
     <div className={styles.actions}>
       <div className={styles.links}>
-        <a href={caseStudy} className={styles.story} data-calls={isLastBeat}>
+        <a
+          href={caseStudy}
+          className={styles.story}
+          data-calls={isLastBeat}
+          onClick={() => playSound('page')}
+        >
           <span>
             <span className={styles.wide}>{words.caseStudy}</span>
             <span className={styles.tiny}>{words.caseStudyShort}</span>

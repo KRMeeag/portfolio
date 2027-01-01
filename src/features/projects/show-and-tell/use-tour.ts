@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { shortestWay } from '@/lib/shortest-way';
 
 /** Where the visitor is: a project, and one of the things to know about it. */
 export type Visit = { project: number; beat: number };
@@ -22,20 +23,16 @@ export function useTour({ projects, beats, onChange }: Options) {
   });
   const { current } = tour;
 
-  const goToProject = (next: number) => {
-    const project = (next + projects) % projects;
+  const goToProject = (project: number) => {
     if (project === current.project) return;
     setTour({
       current: { project, beat: 0 },
       previous: current,
-      direction: next > current.project ? 'next' : 'previous',
+      direction: shortestWay(current.project, project, projects) > 0 ? 'next' : 'previous',
     });
     onChange(project);
   };
-  const goToBeat = (beat: number) => {
-    if (beat < 0 || beat >= beats) return;
-    setTour({ ...tour, current: { ...current, beat } });
-  };
+  const goToBeat = (beat: number) => setTour({ ...tour, current: { ...current, beat } });
 
   return {
     ...tour,
@@ -43,9 +40,10 @@ export function useTour({ projects, beats, onChange }: Options) {
     start: (project: number) => setTour({ current: { project, beat: 0 }, direction: 'next' }),
     goToProject,
     goToBeat,
-    goOn: () =>
-      current.beat < beats - 1 ? goToBeat(current.beat + 1) : goToProject(current.project + 1),
   };
 }
 
-export type TourState = ReturnType<typeof useTour>;
+export type TourState = ReturnType<typeof useTour> & {
+  /** The next thing about this project, or the next project. */
+  goOn: () => void;
+};

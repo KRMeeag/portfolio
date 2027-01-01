@@ -6,6 +6,7 @@ import { SceneSkeleton } from '@/components/skeleton/scene-skeleton';
 import { Skeleton } from '@/components/skeleton/skeleton';
 import { isCovered } from '@/lib/dialogs';
 import type { Picture } from '@/lib/pictures';
+import { playSound } from '@/lib/sound/sound';
 import { useStageView } from '@/lib/use-stage-view';
 import { viewPoint } from '@/lib/view-point';
 import type { BoxLook } from '@/three/shelf/shelf-box';
@@ -83,7 +84,10 @@ export function Shelf({ boxes, index, onPick, onOpen }: Props) {
     if (box === undefined) return;
     if (box !== index) onPick(box);
     else if (boxes[box]?.object) onOpen();
-    else view.current.toss(box);
+    else {
+      playSound('hmm');
+      view.current.toss(box);
+    }
   };
   const leave = () => {
     view.current?.hover(undefined);

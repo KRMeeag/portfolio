@@ -7,6 +7,7 @@ import {
   type Object3D,
   type PerspectiveCamera,
 } from 'three';
+import { playSound } from '@/lib/sound/sound';
 import { TAU } from '../lib/math';
 import { createBlink } from './blink';
 import { createCostumeChange } from './costume-change';
@@ -114,6 +115,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     /** Pops in from nothing. */
     arrive() {
       arrivedAt = now;
+      playSound('me');
       if (!still) flinch.startArrival(now);
     },
     leave() {
@@ -148,6 +150,7 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     press(x: number, y: number, camera: PerspectiveCamera) {
       const point = intersect(x, y, camera);
       const hasSettled = arrivedAt !== null && now - arrivedAt > SETTLED_AFTER;
+      if (point && arrivedAt !== null) playSound('boop');
       if (point && hasSettled && !change.isChanging && !still) press.start(point, now);
       flinch.start(point ? space.worldToLocal(point.clone()) : null, now, still);
       rest.stop();

@@ -4,6 +4,7 @@ import { caseStudySections } from '@/lib/content/options';
 import { getPicture } from '@/lib/pictures';
 import { Block } from './block';
 import { getBlocks, getStops } from './blocks';
+import { CaseStudySounds } from './case-study-sounds';
 import styles from './case-study.module.css';
 import { CodeLinks } from './code-links';
 import { Cover } from './cover';
@@ -41,6 +42,7 @@ export function CaseStudy({ project, next }: Props) {
 
   return (
     <div style={colors}>
+      <CaseStudySounds />
       <main id="content">
         <Cover project={project} stops={stops} />
         <ProgressBar
