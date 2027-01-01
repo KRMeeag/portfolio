@@ -8,7 +8,7 @@ I'm a full-stack software engineer heading toward DevOps and cloud, and I like m
 
 ## Two ways to see it
 
-Some visitors want to play, others have ten tabs open and need the facts. So the site has two versions with the same content, and a switch between them.
+Some visitors have the time to stay and get to know the person behind the work. Others have many tabs open and need the facts quickly. So the site has two versions with the same content, and a switch between them.
 
 | Explore                                                                                                                                                            | Skim                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,9 +37,9 @@ Some decisions that may be interesting if you read the code:
 
 - **All content is data.** Every word, link and colour is in [`src/content`](src/content). Both versions, the case studies, the search data and the link previews read the same files, so they can't disagree. A mistake in a file stops the build and says where it is.
 - **One renderer for many scenes.** Browsers allow only a few 3D canvases at once, and the page has far more. Below the first screen, [one renderer](src/three/stage/stage.ts) draws each scene in turn and copies it to its place. What nobody can see isn't drawn.
-- **The loading screen is honest.** It counts the bytes of the models that are really arriving, and it offers the short version from the first moment.
+- **The loading screen shows real progress.** It counts the bytes of the models as they arrive, and it offers the short version from the first moment.
 - **The sounds are code.** They are [made from tones and noise](src/lib/sound/sounds.ts) in the browser, so there are no recordings. Nothing plays until you turn sound on.
-- **The link previews build themselves.** The picture you see when you share a page is [drawn from the same content](src/features/link-preview) while the site is built.
+- **The link previews are generated.** The picture you see when you share a page is [drawn from the same content](src/features/link-preview) while the site is built.
 - **It works without the extras.** Without 3D there are pictures, without JavaScript there is all the text, and with reduced motion nothing moves by itself. Everything works with a keyboard.
 
 ## Find your way around
