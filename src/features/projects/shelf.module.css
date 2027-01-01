@@ -89,6 +89,6 @@
 
 @media (width >= 56.25rem) {
   .shelf {
-    margin-top: -5vh;
+    margin-top: calc(-0.05 * var(--screen-height));
   }
 }

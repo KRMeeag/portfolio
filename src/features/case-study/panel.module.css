@@ -7,7 +7,7 @@
     position: sticky;
     top: 0;
     display: block;
-    height: 100svh;
+    height: var(--screen-height);
     padding: 16px 16px 16px 0;
   }
 }
@@ -48,7 +48,7 @@
   top: 50%;
   right: 0;
   left: 0;
-  width: min(100% - 80px, (100svh - 216px) * var(--ratio));
+  width: min(100% - 80px, (var(--screen-height) - 216px) * var(--ratio));
   margin: auto;
   border-radius: 18px;
   box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.7);

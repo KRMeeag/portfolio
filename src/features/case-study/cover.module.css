@@ -132,7 +132,7 @@
 
 @media (width >= 56.25rem) {
   .cover {
-    height: 100svh;
+    height: var(--screen-height);
     min-height: 600px;
     padding: 16px;
   }

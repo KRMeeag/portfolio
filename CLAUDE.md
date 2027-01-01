@@ -72,6 +72,7 @@ tests/           unit tests for content, browser tests for the main paths
 - Every page is static. Anything that depends on the visitor goes in a small route handler that the page calls later.
 - Pictures use `next/image` with real sizes, fonts use `next/font`. Below-the-fold and 3D code loads late.
 - Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`. Set a property in one of the two, never in both: a module always wins over a utility class.
+- Sections as high as the screen use `var(--screen-height)`, never `vh` or `svh`: browsers inside other apps change those while the visitor scrolls, and the page would jump. Only windows in front of the page, the loader and the error pages use the units directly.
 - Windows over the page are native `<dialog>` elements: they keep the focus inside, close with Escape and give the focus back.
 - Add a dependency only when it saves real work, and say why in the pull request.
 
