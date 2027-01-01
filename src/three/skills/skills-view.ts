@@ -63,7 +63,6 @@ export async function createSkillsView(stage: Stage, options: Options) {
   let arrivedAt: number | null = null;
   let flippedAt: number | null = null;
   let wasTurned = false;
-  let pointer: { x: number; y: number } | null = null;
 
   const showProps = async (group: number) => {
     await floating.prepare(propsOf(group));
@@ -100,19 +99,21 @@ export async function createSkillsView(stage: Stage, options: Options) {
     },
     update(dt) {
       now += dt;
-      const wanders = { x: Math.sin(now * 0.3) * 0.3, y: Math.cos(now * 0.21) * 0.2 };
-      const looksAt = still ? { x: 0, y: 0 } : (pointer ?? wanders);
-      floating.update(now, { camera, layout, pointer: looksAt, still });
+      // It sways by itself and not with the pointer, which is busy choosing a skill.
+      const sway = still
+        ? { x: 0, y: 0 }
+        : { x: Math.sin(now * 0.3) * 0.3, y: Math.cos(now * 0.21) * 0.2 };
+      floating.update(now, { camera, layout, pointer: sway, still });
 
       const age = arrivedAt === null ? 0 : still ? Infinity : now - arrivedAt;
       const float = still ? 0 : 1;
       const spin = still ? 0 : TAU * (1 - easeInOut(progress(age, 0, FIRST_SPIN)));
       coin.group.visible = age > 0;
-      coin.group.position.set(looksAt.x * 0.12, Math.sin(now * 1.1) * 0.08 * float, COIN_Z);
+      coin.group.position.set(sway.x * 0.12, Math.sin(now * 1.1) * 0.08 * float, COIN_Z);
       coin.group.scale.setScalar(layout.coinScale * popIn(age));
       coin.group.rotation.set(
-        -looksAt.y * 0.35 + Math.sin(now * 0.8) * 0.05 * float,
-        looksAt.x * 0.5 + Math.sin(now * 0.6) * 0.18 * float + flip() - spin,
+        -sway.y * 0.35 + Math.sin(now * 0.8) * 0.05 * float,
+        sway.x * 0.5 + Math.sin(now * 0.6) * 0.18 * float + flip() - spin,
         0,
       );
     },
@@ -139,10 +140,6 @@ export async function createSkillsView(stage: Stage, options: Options) {
       current = { group, icon };
       if (arrivedAt !== null && !still) playSound('coin', { step: skill });
       if (isNewGroup) showProps(group).catch(() => {});
-    },
-    /** `x` and `y` are from -1 to 1. Without them, it looks around by itself. */
-    lookAt(point: { x: number; y: number } | null) {
-      pointer = point;
     },
     setStill(value: boolean) {
       still = value;

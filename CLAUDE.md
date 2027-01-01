@@ -124,7 +124,7 @@ tests/           unit tests for content, browser tests for the main paths
 
 ## Skills, Career so far, Trophy shelf, Say hello back
 
-- **Skills**: a new skill needs an icon name in `skillIcons` (`lib/content/options.ts`) and a drawing with the same name in `public/images/skill-logos.svg`. The coin and the list use the same drawing.
+- **Skills**: a new skill needs an icon name in `skillIcons` (`lib/content/options.ts`) and a drawing with the same name in `public/images/skill-logos.svg`. The coin and the list use the same drawing. The coin and the things around it sway by themselves and never follow the pointer: it is busy choosing a skill.
 - **Career so far**: the list is newest first, the tower is oldest at the bottom. Each role brings the colour and the short name of its block.
 - **Trophy shelf**: a story says what happened and why it matters. Its pictures are certificates, never people.
 - **Say hello back**: pointing at a link, or at its object, plays its act. Each act says where the hands go, and `three/contact/reach.ts` works out the arms, so an act cannot stretch them out of shape. On a phone the acts play by themselves until the visitor touches one: the first tap plays it, the second opens the link.

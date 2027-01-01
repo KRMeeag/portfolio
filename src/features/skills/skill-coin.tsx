@@ -6,7 +6,6 @@ import { Skeleton } from '@/components/skeleton/skeleton';
 import { SkillLogo } from '@/components/skill-logo';
 import { fill } from '@/lib/fill';
 import { useStageView } from '@/lib/use-stage-view';
-import { viewPoint } from '@/lib/view-point';
 import type { ScreenWords } from '@/three/props/motion';
 import type { SkillGroup } from './skill-groups';
 import styles from './skills.module.css';
@@ -51,15 +50,7 @@ export function SkillCoin({ groups, group, skill, screens, label }: Props) {
           <Skeleton key={prop} className="rounded-2xl" />
         ))}
       </SceneSkeleton>
-      <canvas
-        ref={canvas}
-        className="absolute inset-0 size-full"
-        onPointerMove={(event) => {
-          const [x, y] = viewPoint(event.currentTarget, event);
-          view.current?.lookAt({ x, y });
-        }}
-        onPointerLeave={() => view.current?.lookAt(null)}
-      />
+      <canvas ref={canvas} className="absolute inset-0 size-full" />
       {status === 'flat' && (
         <div className={styles.flat}>
           <SkillLogo icon={icon} className="size-1/2" />
