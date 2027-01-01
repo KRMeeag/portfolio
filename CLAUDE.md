@@ -151,7 +151,7 @@ tests/           unit tests for content, browser tests for the main paths
 - Try every change in Safari and Firefox too. Safari is the one that surprises.
 - No `drop-shadow` filter on something that can be outside the screen: Safari leaves a hole in the top corner of the page. Paint the shadow, as `BoxPicture` does.
 - Windows open with `showDialog` or `showInFront`. They put the focus on the close button, and only show the ring to people who use the keyboard.
-- Show and tell hands its picture to the cover of the case study with a CSS view transition between the two pages (`styles/case-study-opens.css`). A browser without it opens the page at once.
+- Show and tell hands its picture to the cover of the case study with a CSS view transition between the two pages (`styles/case-study-opens.css`). `cover.tsx` makes sure the style sheet is applied before the first frame. A browser without it opens the page at once.
 - The first picture of a page loads before the rest (`isFirst`). All others load late.
 
 ## Error pages
