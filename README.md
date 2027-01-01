@@ -1,79 +1,73 @@
-# Portfolio
+# Kenth Magbanua's portfolio
 
-The portfolio of Kenth Magbanua, a software engineer who also likes making things.
+I'm a full-stack software engineer heading toward DevOps and cloud, and I like making things on the side. This is the code of my portfolio, where a small 3D me unpacks my projects.
 
-It has two ways in:
+**[Visit the site](https://kenthrazen.vercel.app)** or, if you only have a minute, **[read the short version](https://kenthrazen.vercel.app/skim)**.
 
-- **Explore**: the playful version, with a small 3D me who unpacks the projects.
-- **Skim**: the short version, for when you only have a minute.
+[![The first screen of the site: a small 3D figure in a grey hoodie and glasses under the words "I'm a software engineer", with a computer, a rubber duck and a key from a keyboard floating around it](docs/explore.webp)](https://kenthrazen.vercel.app)
 
-[CLAUDE.md](CLAUDE.md) has the plan and the rules.
+## Two ways to see it
 
-## Run it
+Some visitors want to play, others have ten tabs open and need the facts. So the site has two versions with the same content, and a switch between them.
+
+| Explore                                                                                                                                                            | Skim                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![A shelf of boxes, one for each project. The box in front is open and shows a pair of smart glasses](docs/pick-a-box.webp)](https://kenthrazen.vercel.app/#work) | [![A quiet page with my contact details on the left and my projects on the right, each with its role, result and tools](docs/skim.webp)](https://kenthrazen.vercel.app/skim) |
+| The full experience: spin a shelf of project boxes, flip coins for skills, and see my career as a tower that is still under construction.                          | The essentials on one quiet page: projects, experience, skills, awards and my résumé. It loads no 3D code at all.                                                            |
+
+## The projects in it
+
+Each one has a case study: what the problem was, which part was mine, what was hard, and how it turned out.
+
+- **Second Vision**: an AI navigation wearable for visually impaired people. My thesis, and I led the team of four. [Case study](https://kenthrazen.vercel.app/work/second-vision), [device code](https://github.com/KRMeeag/second-vision), [model code](https://github.com/KRMeeag/second-vision-ai)
+- **SG Elections Live**: real-time turnout for our student election, built solo. [Case study](https://kenthrazen.vercel.app/work/sg-elections-live), [page code](https://github.com/KRMeeag/live-vote-count-frontend-2526), [server code](https://github.com/KRMeeag/live-vote-count-backend-2526)
+- **Sobre**: a point of sale for sari-sari stores, the small neighbourhood shops of the Philippines. I led the project and built its inventory side. [Case study](https://kenthrazen.vercel.app/work/sobre), [app code](https://github.com/KRMeeag/sobre-project-frontend), [server code](https://github.com/KRMeeag/sobre-project-backend)
+
+## How it is built
+
+| For          | I use                                                       |
+| ------------ | ----------------------------------------------------------- |
+| The pages    | Next.js, React, TypeScript, Tailwind CSS                    |
+| The 3D       | three.js, without a wrapper                                 |
+| The content  | JSON files, checked with zod                                |
+| The tests    | Vitest for the logic, Playwright for the built site         |
+| Going online | GitHub Actions checks every pull request, Vercel deploys it |
+
+Some decisions that may be interesting if you read the code:
+
+- **All content is data.** Every word, link and colour is in [`src/content`](src/content). Both versions, the case studies, the search data and the link previews read the same files, so they can't disagree. A mistake in a file stops the build and says where it is.
+- **One renderer for many scenes.** Browsers allow only a few 3D canvases at once, and the page has far more. Below the first screen, [one renderer](src/three/stage/stage.ts) draws each scene in turn and copies it to its place. What nobody can see isn't drawn.
+- **The loading screen is honest.** It counts the bytes of the models that are really arriving, and it offers the short version from the first moment.
+- **The sounds are code.** They are [made from tones and noise](src/lib/sound/sounds.ts) in the browser, so there are no recordings. Nothing plays until you turn sound on.
+- **The link previews build themselves.** The picture you see when you share a page is [drawn from the same content](src/features/link-preview) while the site is built.
+- **It works without the extras.** Without 3D there are pictures, without JavaScript there is all the text, and with reduced motion nothing moves by itself. Everything works with a keyboard.
+
+## Find your way around
+
+```
+src/
+  app/          the pages and their addresses
+  content/      every word, link and colour, as JSON
+  features/     one folder for each section of the site
+  components/   the parts that sections share
+  three/        everything 3D, with the finished models
+  lib/          loading and checking content, sound, search data
+tests/          unit tests and browser tests
+```
+
+## Run it yourself
 
 You need Node 22.22 or newer.
 
 ```bash
+git clone https://github.com/KRMeeag/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to change the content, run the tests and send a change.
 
-## Change the content
+## Say hello
 
-Every word, link, colour and picture name is in [`src/content`](src/content). No other file needs a change.
-
-| To change                             | Open                                              |
-| ------------------------------------- | ------------------------------------------------- |
-| Name, headline, location              | `site.json`                                       |
-| The sentences and outfits in the hero | `hero.json`                                       |
-| About me                              | `about.json`                                      |
-| Skills, roles, awards                 | `skills.json`, `career.json`, `awards.json`       |
-| Email, LinkedIn, GitHub               | `contact.json`                                    |
-| A project                             | `projects/<name>/details.json`                    |
-| Its case study                        | `projects/<name>/case-study.json`                 |
-| The order of the projects             | `projects.json`                                   |
-| The résumé                            | `resume.json`, and the files it names             |
-| The 404 and “Oops” pages              | `errors.json`                                     |
-| What search results and links say     | `seo` in `explore.json` and `skim.json`           |
-| Buttons, menus, labels                | `ui.json`, `skim.json`, `loader.json`, and others |
-
-- **To add a project**, copy a folder in `projects`, change the words, then add the folder's name to `order` in `projects.json`.
-- **To change a picture**, replace the file in `public/images`. Its size is read for you.
-- **The picture that shows when you share a link** is drawn from the same words, so it changes with them.
-- **To change what the mini-me wears or what floats around it**, change `outfit`, `eyewear` and `props` in `hero.json`. To see all of them, run the site and open [/dev](http://localhost:3000/dev), a page that only exists on your computer.
-- Editors such as VS Code suggest the allowed values while you type.
-- A mistake stops the build and says where it is:
-
-```
-There is a mistake in src/content/hero.json
-  traits[1].theme.ink: must be a colour such as #F2B33D
-```
-
-If you change a schema in `src/lib/content/schemas`, run `npm run content:schemas`.
-
-## Put it online
-
-On Vercel, import the repository and deploy: there is nothing to set up. To use your own address, or another host, set `SITE_URL`, for example `https://example.com`. The sitemap and the links for search engines are made from it.
-
-## Check it
-
-| Command             | What it does                      |
-| ------------------- | --------------------------------- |
-| `npm run lint`      | Finds mistakes in the code        |
-| `npm run typecheck` | Checks the types                  |
-| `npm test`          | Runs the unit tests               |
-| `npm run build`     | Builds the site                   |
-| `npm run test:e2e`  | Opens the built site in a browser |
-| `npm run format`    | Formats every file                |
-
-The browser tests need a browser once: `npx playwright install chromium`.
-
-## Commits
-
-Messages follow [Conventional Commits](https://www.conventionalcommits.org), such as `fix(loader): keep the tear strip inside small screens`. A hook checks them.
-
-## Built with
-
-Next.js, React, TypeScript, Tailwind CSS and three.js.
+The best ways to reach me are at [the end of the site](https://kenthrazen.vercel.app/#contact).
