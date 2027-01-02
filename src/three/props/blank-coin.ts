@@ -3,6 +3,7 @@ import {
   Color,
   ExtrudeGeometry,
   Group,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   type ColorRepresentation,
@@ -30,10 +31,9 @@ export function pressLogo(shapes: string) {
   const outlines = paths.flatMap((path) => path.toShapes());
   const logo = new ExtrudeGeometry(outlines, { ...LOGO, curveSegments: 8 });
   // Drawings count downwards, 3D counts upwards.
-  logo.translate(-GRID / 2, -GRID / 2, 0);
-  logo.rotateX(Math.PI);
-  logo.scale(LOGO_WIDTH / GRID, LOGO_WIDTH / GRID, LOGO_WIDTH / GRID);
-  return logo;
+  const size = LOGO_WIDTH / GRID;
+  const place = new Matrix4().makeScale(size, -size, -size);
+  return logo.applyMatrix4(place.setPosition((-GRID / 2) * size, (GRID / 2) * size, 0));
 }
 
 /** A coin with room for a logo on its face. */
