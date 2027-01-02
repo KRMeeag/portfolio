@@ -31,10 +31,13 @@ describe('createFloatingProps', () => {
     return props;
   };
 
-  it('is ready only when all of them are loaded', async () => {
-    const props = await start();
-    expect(props.isReady(['mug', 'fish'])).toBe(true);
-    expect(props.isReady(['mug', 'lomi'])).toBe(false);
+  it('puts each of them in the scene once, when it is loaded', async () => {
+    const scene = new Scene();
+    const onLoad = vi.fn();
+    const props = createFloatingProps(scene, { screens, onLoad });
+    await Promise.all([props.prepare(['mug', 'fish']), props.prepare(['fish', 'lomi'])]);
+    expect(onLoad).toHaveBeenCalledTimes(3);
+    expect(scene.children).toHaveLength(3);
   });
 
   it('pops them in and gives each a real place and turn', async () => {

@@ -132,7 +132,6 @@ export async function loadFigure(
     elbowLeft: part(model, 'elbow-left'),
     wristLeft: part(model, 'wrist-left'),
     prepare,
-    isReady: (next: Look) => outfits.has(next.outfit),
     wear(next: Look) {
       const outfit = outfits.get(next.outfit);
       if (!outfit) return;

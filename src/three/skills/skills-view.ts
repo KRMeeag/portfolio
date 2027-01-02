@@ -4,6 +4,7 @@ import { playSound } from '@/lib/sound/sound';
 import { easeInOut, popIn, progress, TAU } from '../lib/math';
 import { createFlash, createStudio } from '../lib/studio';
 import { createCamera } from '../lib/view';
+import type { Urgency } from '../lib/warm-up';
 import type { PropName } from '../models';
 import { createFloatingProps } from '../props/floating-props';
 import type { ScreenWords } from '../props/motion';
@@ -65,8 +66,14 @@ export async function createSkillsView(stage: Stage, options: Options) {
   let wasTurned = false;
   let pointer: { x: number; y: number } | null = null;
 
-  const showProps = async (group: number) => {
+  /** Loads the things of a group and gets them ready to draw. */
+  const prepareProps = async (group: number, urgency?: Urgency) => {
     await floating.prepare(propsOf(group));
+    await stage.prepare({ scene, camera }, urgency);
+  };
+
+  const showProps = async (group: number) => {
+    await prepareProps(group);
     // Something else may have been chosen in the meantime.
     if (group !== current.group || arrivedAt === null) return;
     floating.leave(now);
@@ -131,7 +138,7 @@ export async function createSkillsView(stage: Stage, options: Options) {
       floating.enter(propsOf(current.group), now + PROPS_AFTER);
       if (!still) playSound('coin', { step: options.skill, special: true });
       // The other groups are ready before anyone asks for them.
-      groups.forEach(({ props }) => floating.prepare(props).catch(() => {}));
+      groups.forEach((_, each) => prepareProps(each, 'background').catch(() => {}));
     },
     show(group: number, icon: SkillIcon, skill: number) {
       const isNewGroup = group !== current.group;

@@ -92,7 +92,6 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     group,
     rig,
     prepare: rig.prepare,
-    isReady: rig.isReady,
     /** How high above the ground it is. */
     lift: 0,
     bubble,

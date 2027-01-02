@@ -11,6 +11,7 @@ import { createShadowSplit } from '../lib/shadow-split';
 import { createSoftShadow } from '../lib/soft-shadow';
 import { createFlash, createStudio } from '../lib/studio';
 import { createCamera, pointInView, WALL_Z } from '../lib/view';
+import { createWarmUp } from '../lib/warm-up';
 import type { PropName } from '../models';
 import type { ScreenWords } from '../props/motion';
 import { createFloatingProps } from '../props/floating-props';
@@ -131,14 +132,21 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     });
   };
 
+  const warmUp = createWarmUp(renderer);
+  /** The traits that can be shown without a stutter. */
+  const ready = new Set<number>();
+  let canDraw = false;
   let isPaused = false;
   let isOnScreen = true;
   let last = performance.now();
   const frame = (time: number) => {
     const dt = clamp((time - last) / 1000, 0, LONGEST_STEP);
     last = time;
-    if (isPaused || !isOnScreen || isCovered(canvas)) return;
-    update(dt);
+    // The other traits can wait until the hero is back. What is on the screen comes first.
+    const isWarmingUp = (isOnScreen || !canDraw) && warmUp.step();
+    const isResting = isPaused || isCovered(canvas);
+    if (!canDraw || !isOnScreen || (isResting && !isWarmingUp)) return;
+    if (!isResting) update(dt);
     renderer.render(scene, camera);
   };
 
@@ -148,9 +156,9 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     isOnScreen = isIntersecting;
   });
   resize();
-  // Prepares the shaders now, so the entrance doesn't stutter.
-  await renderer.compileAsync(scene, camera);
   renderer.setAnimationLoop(frame);
+  await warmUp.prepare(scene, camera, 'alone');
+  canDraw = true;
 
   const traitAt = (index: number) => traits[index] ?? first;
   const greet = (trait: HeroTrait, delay: number) => {
@@ -158,15 +166,18 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
   };
 
   return {
-    /** Loads what a trait needs. Until then `isReady` is false and it can't be shown. */
+    /**
+     * Loads what a trait needs and gets it ready to draw. Until then `isReady` is false and it
+     * can't be shown.
+     */
     async prepare(index: number) {
+      if (ready.has(index)) return;
       const trait = traitAt(index);
       await Promise.all([figure.prepare(trait), props.prepare(trait.props)]);
+      await warmUp.prepare(scene, camera, 'background');
+      ready.add(index);
     },
-    isReady(index: number) {
-      const trait = traitAt(index);
-      return figure.isReady(trait) && props.isReady(trait.props);
-    },
+    isReady: (index: number) => ready.has(index),
     /** The mini-me pops in, already dressed for a trait. */
     arrive(index = current) {
       current = index;

@@ -69,6 +69,7 @@ export async function createFigureView(stage: Stage, options: FigureViewOptions)
       if (next.outfit === look.outfit && next.eyewear === look.eyewear) return;
       look = next;
       await figure.prepare(next);
+      await stage.prepare(view);
       if (look !== next) return;
       if (atOnce || !figure.isHere) figure.wear(next);
       else figure.changeInto(next, () => {});
