@@ -16,6 +16,8 @@ export function createRenderer(canvas: HTMLCanvasElement) {
   } catch {
     return null;
   }
+  // Asking for error messages makes the browser wait for each shader.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = EXPOSURE;
   renderer.shadowMap.enabled = true;
