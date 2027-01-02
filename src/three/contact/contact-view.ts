@@ -3,7 +3,7 @@ import type { ContactWay } from '@/lib/content/options';
 import { logoPaths } from '@/lib/logo-paths';
 import { createFigure } from '../figure/figure';
 import { placeInFrame } from '../figure/frame';
-import { shapePatches, type Look } from '../figure/load-figure';
+import type { Look } from '../figure/load-figure';
 import { loadDisplayFont } from '../lib/fonts';
 import { createShadowSplit } from '../lib/shadow-split';
 import { createFlash, createStudio } from '../lib/studio';
@@ -57,7 +57,7 @@ export async function createContactView(stage: Stage, options: Options) {
       look,
       still,
       idle: IDLE,
-      onDress: (part) => shadows.assign(part, 'figure', shapePatches),
+      onDress: (part) => shadows.assign(part, 'figure'),
     }),
     createLinks(options.links, (link) => shadows.assign(link, 'prop')),
     loadDisplayFont(),
@@ -105,7 +105,6 @@ export async function createContactView(stage: Stage, options: Options) {
       figure.dispose();
       links.dispose();
       bubble.dispose();
-      shadows.dispose();
       flash.light.dispose();
       studio.dispose();
     },

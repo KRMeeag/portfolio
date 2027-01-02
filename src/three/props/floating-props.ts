@@ -67,7 +67,6 @@ export function createFloatingProps(scene: Object3D, { screens, onLoad }: Option
     async prepare(names: PropName[]) {
       await Promise.all(names.map(load));
     },
-    isReady: (names: PropName[]) => names.every((name) => loaded.has(name)),
     enter(names: PropName[], startsAt: number) {
       names.forEach((name, slot) => {
         const prop = loaded.get(name);

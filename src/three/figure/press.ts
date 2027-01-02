@@ -1,6 +1,6 @@
 import { Vector3, type Camera, type Object3D } from 'three';
+import { createDent } from '../lib/dent';
 import { easeOutCubic, progress, TAU } from '../lib/math';
-import type { ShaderPatch } from '../lib/patch-material';
 import { createBurst } from './burst';
 
 const RADIUS = 0.3;
@@ -15,57 +15,23 @@ const LINES = {
   onTop: true,
 } satisfies Parameters<typeof createBurst>[0];
 
-const UNIFORMS = `
-uniform vec3 pressPoint;
-uniform vec3 pressDirection;
-uniform vec3 pressAmount; // depth, 1 / radius squared, pinch
-`;
-const DENT = `
-{
-	vec3 offset = mvPosition.xyz - pressPoint;
-	float spread = dot( offset, offset ) * pressAmount.y;
-	float weight = exp( -spread );
-	float depth = pressAmount.x * ( 1.0 - 0.75 * spread ) * weight;
-	vec3 sideways = offset - pressDirection * dot( offset, pressDirection );
-	mvPosition.xyz += pressDirection * depth - sideways * pressAmount.z * weight;
-	#ifndef FLAT_SHADED
-	vec3 slope = pressAmount.x * ( 0.75 * spread - 1.75 ) * weight * 2.0 * pressAmount.y * offset;
-	vNormal = normalize( vNormal - slope * dot( pressDirection, vNormal ) );
-	#endif
-	gl_Position = projectionMatrix * mvPosition;
-}
-`;
-
 /** A click pushes the mini-me in where it was clicked, and only there. It springs back like rubber. */
 export function createPress(figure: Object3D) {
-  const uniforms = {
-    pressPoint: { value: new Vector3() },
-    pressDirection: { value: new Vector3(0, 0, -1) },
-    pressAmount: { value: new Vector3(0, 1, 0) },
-  };
-  const patch: ShaderPatch = {
-    key: 'press',
-    apply(shader) {
-      Object.assign(shader.uniforms, uniforms);
-      shader.vertexShader = `${UNIFORMS}${shader.vertexShader.replace(
-        '#include <project_vertex>',
-        `#include <project_vertex>\n${DENT}`,
-      )}`;
-    },
-  };
+  const dent = createDent();
   const burst = createBurst(LINES);
   const spot = new Vector3();
   const world = new Vector3();
+  const inView = new Vector3();
   let startedAt: number | null = null;
 
   const clear = () => {
     startedAt = null;
-    uniforms.pressAmount.value.set(0, 1, 0);
+    dent.clear();
     burst.group.visible = false;
   };
 
   return {
-    patch,
+    patch: dent.patch,
     group: burst.group,
     clear,
     dispose: burst.dispose,
@@ -90,13 +56,11 @@ export function createPress(figure: Object3D) {
           : Math.exp(-4.6 * after) * Math.cos((after * TAU) / 0.3);
 
       figure.localToWorld(world.copy(spot));
-      uniforms.pressPoint.value.copy(world).applyMatrix4(camera.matrixWorldInverse);
-      uniforms.pressDirection.value.copy(uniforms.pressPoint.value).normalize();
-      uniforms.pressAmount.value.set(
-        0.5 * radius * depth,
-        1 / radius ** 2,
-        (depth > 0 ? 0.46 : 0.62) * depth,
-      );
+      dent.push(inView.copy(world).applyMatrix4(camera.matrixWorldInverse), {
+        depth: 0.5 * radius * depth,
+        radius,
+        pinch: (depth > 0 ? 0.46 : 0.62) * depth,
+      });
 
       const out = progress(age, 0.02, 0.4);
       burst.group.visible = out > 0 && out < 1;

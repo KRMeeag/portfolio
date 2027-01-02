@@ -45,7 +45,7 @@ type FigureOptions = {
   /** Small movements while nothing happens. Leave out for a scene that is busy already. */
   idle?: Partial<typeof CALM_IDLE>;
   /** Runs for the body and for each outfit when it is loaded. */
-  onDress: (part: Object3D) => void;
+  onDress?: (part: Object3D) => void;
 };
 
 /** A spring that starts at nothing, goes past full size and settles there. */
@@ -92,7 +92,6 @@ export async function createFigure({ look, still, idle, onDress }: FigureOptions
     group,
     rig,
     prepare: rig.prepare,
-    isReady: rig.isReady,
     /** How high above the ground it is. */
     lift: 0,
     bubble,

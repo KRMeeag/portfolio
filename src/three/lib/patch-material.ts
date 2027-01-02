@@ -6,10 +6,15 @@ export type ShaderPatch = {
   apply: (shader: WebGLProgramParametersWithUniforms) => void;
 };
 
+/** Changes a material's shader. It has to happen before the material is drawn. */
+export function patchInPlace(material: Material, patches: ShaderPatch[]) {
+  material.onBeforeCompile = (shader) => patches.forEach((patch) => patch.apply(shader));
+  material.customProgramCacheKey = () => patches.map((patch) => patch.key).join('+');
+}
+
 /** Copies a material and changes the copy's shader. */
 export function patchMaterial<T extends Material>(source: T, patches: ShaderPatch[]): T {
   const material = source.clone();
-  material.onBeforeCompile = (shader) => patches.forEach((patch) => patch.apply(shader));
-  material.customProgramCacheKey = () => patches.map((patch) => patch.key).join('+');
+  patchInPlace(material, patches);
   return material;
 }

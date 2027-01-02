@@ -2,6 +2,7 @@ import type { PerspectiveCamera, Scene } from 'three';
 import { isCovered } from '@/lib/dialogs';
 import { clamp } from '../lib/math';
 import { createRenderer, createRoomLight } from '../lib/renderer';
+import { createWarmUp, type Urgency } from '../lib/warm-up';
 
 const MAX_PIXEL_RATIO = 1.6;
 const LONGEST_STEP = 0.05;
@@ -35,6 +36,7 @@ export function createStage() {
   const renderer = createRenderer(buffer);
   if (!renderer) return null;
   const room = createRoomLight(renderer).texture;
+  const warmUp = createWarmUp(renderer);
 
   const placed = new Map<Element, Placed>();
   const near = new Set<Placed>();
@@ -71,8 +73,11 @@ export function createStage() {
   const frame = (time: number) => {
     const dt = clamp((time - last) / 1000, 0, LONGEST_STEP);
     last = time;
+    warmUp.step();
     for (const each of near) if (!isCovered(each.canvas)) draw(each, dt);
   };
+
+  const schedule = () => void renderer.setAnimationLoop(near.size || warmUp.isBusy ? frame : null);
 
   const visibility = new IntersectionObserver(
     (entries) => {
@@ -80,7 +85,7 @@ export function createStage() {
         const each = placed.get(target);
         if (each) near[isIntersecting ? 'add' : 'delete'](each);
       }
-      renderer.setAnimationLoop(near.size ? frame : null);
+      schedule();
     },
     { rootMargin: HEAD_START },
   );
@@ -88,8 +93,12 @@ export function createStage() {
   return {
     /** The light that every scene reflects. */
     room,
-    /** Prepares the shaders of a view, so its first picture doesn't stutter. */
-    prepare: ({ scene, camera }: View) => renderer.compileAsync(scene, camera),
+    /** Gets everything in a view ready to draw, so that nothing stutters when it shows. */
+    async prepare({ scene, camera }: Pick<View, 'scene' | 'camera'>, urgency: Urgency = 'awaited') {
+      const isReady = warmUp.prepare(scene, camera, urgency);
+      schedule();
+      await isReady.finally(schedule);
+    },
     /** Shows a view in a canvas. Returns a function that takes it away again. */
     add(canvas: HTMLCanvasElement, view: View) {
       const context = canvas.getContext('2d');
