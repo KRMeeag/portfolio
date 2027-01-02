@@ -84,6 +84,8 @@ docs/            pictures for the README
 - The models are made in a separate project that is not in this repository. Code finds a moving part by its name, for example `trigger` in `gluegun.glb`. A unit test checks that every name exists.
 - A scene decides nothing about the page: it gets its words, colours and options from the component that starts it, and offers simple actions such as `arrive`, `show` and `press`.
 - Every scene has a still version, pauses when it is off the screen, and lets go of everything in `dispose`.
+- Whatever is added to a scene goes through `prepare` before it shows: `stage.prepare` in the sections, `warmUp.prepare` in the hero (`three/lib/warm-up.ts`). It draws the new parts out of sight, a little in each frame. Without it, the first time they show is a stutter on a phone.
+- Every new mix of material settings and kinds of light is one more shader to build. Use a mix that exists. `three/lib/share-shaders.ts` and `createLights` even out the differences that nobody sees.
 - To look at every outfit and prop, run `npm run dev` and open `/dev`. The page does not exist on the live site.
 
 ## Design rules
