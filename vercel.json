@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "skim.kenthrazen.com" }],
+      "destination": "https://www.kenthrazen.com/skim",
+      "permanent": false
+    }
+  ]
+}
