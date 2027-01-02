@@ -75,6 +75,7 @@ docs/            pictures for the README
 - Every page is static. Anything that depends on the visitor goes in a small route handler that the page calls later.
 - Pictures use `next/image` with real sizes, fonts use `next/font`. Below-the-fold and 3D code loads late.
 - Styling: Tailwind classes for layout, spacing and type. A CSS module next to the component for keyframes, container queries and drawn scenes. Colours and fonts always come from the tokens in `styles/`. Set a property in one of the two, never in both: a module always wins over a utility class.
+- Sections as high as the screen use `var(--screen-height)`, never `vh` or `svh`: browsers inside other apps change those while the visitor scrolls, and the page would jump. Only windows in front of the page, the loader and the error pages use the units directly.
 - Windows over the page are native `<dialog>` elements: they keep the focus inside, close with Escape and give the focus back.
 - Add a dependency only when it saves real work, and say why in the pull request.
 
@@ -127,7 +128,7 @@ docs/            pictures for the README
 
 ## Skills, Career so far, Trophy shelf, Say hello back
 
-- **Skills**: a new skill needs an icon name in `skillIcons` (`lib/content/options.ts`) and a drawing with the same name in `public/images/skill-logos.svg`. The coin and the list use the same drawing.
+- **Skills**: a new skill needs an icon name in `skillIcons` (`lib/content/options.ts`) and a drawing with the same name in `public/images/skill-logos.svg`. The coin and the list use the same drawing. The coin and the things around it sway by themselves and never follow the pointer: it is busy choosing a skill.
 - **Career so far**: the list is newest first, the tower is oldest at the bottom. Each role brings the colour and the short name of its block.
 - **Trophy shelf**: a story says what happened and why it matters. Its pictures are certificates, never people.
 - **Say hello back**: pointing at a link, or at its object, plays its act. Each act says where the hands go, and `three/contact/reach.ts` works out the arms, so an act cannot stretch them out of shape. On a phone the acts play by themselves until the visitor touches one: the first tap plays it, the second opens the link.

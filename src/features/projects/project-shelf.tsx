@@ -85,7 +85,9 @@ export function ProjectShelf({ words, projects, showAndTell }: Props) {
       </header>
       <Shelf boxes={projects.map(({ box }) => box)} index={index} onPick={turnTo} onOpen={open} />
       <ShelfWords words={words} projects={projects} index={index} onPick={turnTo}>
-        <div className="mt-[clamp(8px,1.8vh,18px)] max-md:hidden">{action}</div>
+        <div className="mt-[clamp(8px,0.018*var(--screen-height),18px)] max-md:hidden">
+          {action}
+        </div>
       </ShelfWords>
       <p aria-live="polite" className="sr-only">
         {hasMoved && title}

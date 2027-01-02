@@ -63,9 +63,9 @@
   .block[data-opens='true'] {
     gap: 16px;
     justify-content: center;
-    min-height: 82svh;
+    min-height: calc(0.82 * var(--screen-height));
     padding: 48px 0;
-    scroll-margin-top: 9svh;
+    scroll-margin-top: calc(0.09 * var(--screen-height));
   }
 
   .name {

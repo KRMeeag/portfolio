@@ -6,7 +6,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: max(100svh, 590px);
+  min-height: max(var(--screen-height), 590px);
   padding-top: 60px;
   overflow: hidden;
   background: radial-gradient(
@@ -217,8 +217,9 @@
   .section {
     --side: 48px;
 
-    min-height: max(100svh, 600px);
-    padding-block: clamp(28px, 6.2vh, 60px) clamp(10px, 2.2vh, 22px);
+    min-height: max(var(--screen-height), 600px);
+    padding-block: clamp(28px, 0.062 * var(--screen-height), 60px)
+      clamp(10px, 0.022 * var(--screen-height), 22px);
     background-image: radial-gradient(
       ellipse 34% 30% at 50% 44%,
       rgb(255 248 236 / 0.16),
@@ -231,7 +232,7 @@
   }
 
   .heading {
-    font-size: min(7.4vw, 100px, 11.2vh);
+    font-size: min(7.4vw, 100px, 0.112 * var(--screen-height));
     line-height: 0.94;
   }
 
@@ -246,7 +247,7 @@
   }
 
   .name {
-    font-size: min(3.375rem, 6.2vh);
+    font-size: min(3.375rem, 0.062 * var(--screen-height));
   }
 
   .briefs {
@@ -256,7 +257,7 @@
   }
 
   .company {
-    --tall: min(380px, 42vh);
+    --tall: min(380px, 0.42 * var(--screen-height));
 
     position: absolute;
     bottom: 0;
@@ -264,7 +265,7 @@
   }
 
   .miniMe {
-    width: min(270px, 30vh);
+    width: min(270px, 0.3 * var(--screen-height));
     height: var(--tall);
   }
 

@@ -5,7 +5,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--footer));
+  min-height: calc(var(--screen-height) - var(--footer));
   overflow: hidden;
   background: radial-gradient(ellipse 80% 40% at 60% 62%, rgb(255 255 255 / 0.22), transparent 72%)
     var(--page-paper);
@@ -86,7 +86,7 @@
 @media (width >= 56.25rem) and (aspect-ratio >= 6/5) {
   .section {
     display: block;
-    height: calc(100svh - var(--footer));
+    height: calc(var(--screen-height) - var(--footer));
     min-height: 590px;
     background-image: radial-gradient(
       ellipse 40% 56% at 74% 66%,
@@ -104,8 +104,8 @@
   }
 
   .heading {
-    top: clamp(64px, 10svh, 104px);
-    font-size: min(9.9vw, 136px, 17svh);
+    top: clamp(64px, 0.1 * var(--screen-height), 104px);
+    font-size: min(9.9vw, 136px, 0.17 * var(--screen-height));
     white-space: nowrap;
   }
 
@@ -123,7 +123,7 @@
   .details {
     --page-paper: inherit;
 
-    bottom: clamp(32px, 6svh, 60px);
+    bottom: clamp(32px, 0.06 * var(--screen-height), 60px);
     max-width: min(700px, 56%);
     border-radius: 0;
     background: none;

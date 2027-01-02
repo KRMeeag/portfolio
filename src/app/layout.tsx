@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { InlineScript } from '@/components/inline-script';
 import { ResumeViewer } from '@/components/resume/resume-viewer';
+import { ScreenHeight } from '@/components/screen-height';
 import { Scrollbar } from '@/components/scrollbar/scrollbar';
 import { TabNap } from '@/components/tab-nap';
 import { skipParcelScript } from '@/features/loader/skip-parcel-script';
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <ResumeViewer />
+        <ScreenHeight />
         <Scrollbar />
         <TabNap icon="/images/tab-icon/nap.svg" />
       </body>

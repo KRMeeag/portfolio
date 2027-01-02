@@ -32,3 +32,8 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* How high a full-screen section is. `components/screen-height.tsx` keeps it still on phones. */
+:root {
+  --screen-height: 100svh;
+}
