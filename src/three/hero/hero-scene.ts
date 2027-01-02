@@ -2,7 +2,7 @@ import { Mesh, PlaneGeometry, Scene } from 'three';
 import { isCovered } from '@/lib/dialogs';
 import { watchVisibility } from '@/lib/watch-visibility';
 import { createFigure } from '../figure/figure';
-import { shapePatches, type Look } from '../figure/load-figure';
+import type { Look } from '../figure/load-figure';
 import { FEET_Y } from '../figure/measures';
 import { loadDisplayFont } from '../lib/fonts';
 import { clamp } from '../lib/math';
@@ -73,7 +73,7 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
     createFigure({
       look: first,
       still,
-      onDress: (part) => shadows.assign(part, 'figure', shapePatches),
+      onDress: (part) => shadows.assign(part, 'figure'),
     }),
     loadDisplayFont(),
   ]);
@@ -216,7 +216,6 @@ export async function createHeroScene(container: HTMLElement, options: HeroOptio
       sizes.disconnect();
       stopWatching();
       figure.dispose();
-      shadows.dispose();
       studio.dispose();
       room.dispose();
       renderer.dispose();

@@ -3,7 +3,6 @@ import { createFigure } from '../figure/figure';
 import { placeInFrame, type Frame } from '../figure/frame';
 import { createGesture, type GestureName } from '../figure/gesture';
 import type { Look } from '../figure/load-figure';
-import { createSleeveShadow } from '../figure/sleeve-shadow';
 import { createStudio } from '../lib/studio';
 import { createCamera } from '../lib/view';
 import type { Stage, View } from './stage';
@@ -36,8 +35,7 @@ export async function createFigureView(stage: Stage, options: FigureViewOptions)
   });
   studio.wall.visible = Boolean(shadow);
 
-  const sleeves = createSleeveShadow();
-  const figure = await createFigure({ look, still, idle, onDress: sleeves.assign });
+  const figure = await createFigure({ look, still, idle });
   const gesture = createGesture(figure.rig);
   figure.setMovement(gesture.movement);
   scene.add(figure.group);
@@ -58,7 +56,6 @@ export async function createFigureView(stage: Stage, options: FigureViewOptions)
     },
     dispose() {
       figure.dispose();
-      sleeves.dispose();
       studio.dispose();
     },
   };

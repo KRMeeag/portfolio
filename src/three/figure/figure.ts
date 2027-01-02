@@ -45,7 +45,7 @@ type FigureOptions = {
   /** Small movements while nothing happens. Leave out for a scene that is busy already. */
   idle?: Partial<typeof CALM_IDLE>;
   /** Runs for the body and for each outfit when it is loaded. */
-  onDress: (part: Object3D) => void;
+  onDress?: (part: Object3D) => void;
 };
 
 /** A spring that starts at nothing, goes past full size and settles there. */

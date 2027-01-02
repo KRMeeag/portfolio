@@ -3,6 +3,7 @@ import {
   Group,
   Matrix4,
   Mesh,
+  MeshDepthMaterial,
   SkinnedMesh,
   type Material,
   type Object3D,
@@ -10,7 +11,7 @@ import {
 } from 'three';
 import type { eyewear } from '@/lib/content/options';
 import { loadModel } from '../lib/load-model';
-import { patchMaterial, type ShaderPatch } from '../lib/patch-material';
+import { patchInPlace, patchMaterial, type ShaderPatch } from '../lib/patch-material';
 import { figureModel, outfitModels, type OutfitName } from '../models';
 import { keepVolume } from './keep-volume';
 import { FEET_Y, MODEL_SCALE, NECK_Z } from './measures';
@@ -26,9 +27,6 @@ function part(model: Object3D, name: string) {
   return found;
 }
 
-/** The changes a part's shadow must follow too. */
-export const shapePatches = (mesh: Mesh) => (mesh.userData.sleeve ? [keepVolume] : []);
-
 /**
  * Loads the mini-me. `patches` are added to every material, `onDress` runs for each new outfit.
  * Only one outfit is loaded at first; `prepare` loads another one.
@@ -36,7 +34,7 @@ export const shapePatches = (mesh: Mesh) => (mesh.userData.sleeve ? [keepVolume]
 export async function loadFigure(
   look: Look,
   patches: ShaderPatch[],
-  onDress: (outfit: Object3D) => void,
+  onDress: (outfit: Object3D) => void = () => {},
 ) {
   const model = await loadModel(figureModel);
   const root = new Group();
@@ -47,14 +45,21 @@ export async function loadFigure(
   root.add(body);
 
   const materials = new Map<Material, Material>();
+  const sleeveShadow = new MeshDepthMaterial();
+  patchInPlace(sleeveShadow, [keepVolume]);
   const dress = (object: Object3D) => {
     object.traverse((mesh) => {
       if (!(mesh instanceof Mesh)) return;
       const source = mesh.material as Material;
+      const isSleeve = Boolean(mesh.userData.sleeve);
       const material =
-        materials.get(source) ?? patchMaterial(source, [...shapePatches(mesh), ...patches]);
-      // A sleeve is seen from both sides, and only its back side casts a shadow.
-      if (mesh.userData.sleeve) material.shadowSide = BackSide;
+        materials.get(source) ??
+        patchMaterial(source, [...(isSleeve ? [keepVolume] : []), ...patches]);
+      if (isSleeve) {
+        // It is seen from both sides, and only its back side casts a shadow, which bends with it.
+        material.shadowSide = BackSide;
+        mesh.customDepthMaterial = sleeveShadow;
+      }
       materials.set(source, material);
       mesh.material = material;
       mesh.receiveShadow = true;
@@ -142,6 +147,7 @@ export async function loadFigure(
     },
     dispose() {
       materials.forEach((material) => material.dispose());
+      sleeveShadow.dispose();
     },
   };
   rig.wear(look);
