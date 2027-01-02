@@ -52,7 +52,10 @@ src/
   styles/        design tokens
 public/          pictures, résumé PDF
 tests/           unit tests for content, browser tests for the main paths
+docs/            pictures for the README
 ```
+
+`README.md` is for visitors: what the site is, what it shows and how it is built. `CONTRIBUTING.md` is for whoever works on it: commands, changing the content, sending a change. When a change makes one of them wrong, correct it in the same pull request.
 
 ## Content rules
 
