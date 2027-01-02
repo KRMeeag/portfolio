@@ -2,6 +2,7 @@ import {
   BoxGeometry,
   Group,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
   Scene,
@@ -9,6 +10,7 @@ import {
   type WebGLRenderer,
 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { shareShaders } from '@/three/lib/share-shaders';
 import { createWarmUp } from '@/three/lib/warm-up';
 
 /** Stands in for the browser's 3D. It notes what it was asked to draw. */
@@ -136,5 +138,34 @@ describe('getting a scene ready to draw', () => {
     await finish(warmUp);
     await failure;
     await expect(second).resolves.toBeUndefined();
+  });
+});
+
+describe('sharing shaders', () => {
+  const keyOf = (material: MeshStandardMaterial) => material.customProgramCacheKey();
+
+  it('makes a surface with and one without a picture ask for the same shader', () => {
+    const plain = new MeshStandardMaterial();
+    const other = new MeshStandardMaterial();
+    shareShaders(new Mesh(new BoxGeometry(), plain));
+    shareShaders(new Mesh(new BoxGeometry(), other));
+    expect(plain.map).not.toBeNull();
+    expect(plain.map).toBe(other.map);
+    expect(keyOf(plain)).toBe(keyOf(other));
+  });
+
+  it('keeps the shader changes that a material already has', () => {
+    const patched = new MeshStandardMaterial();
+    patched.customProgramCacheKey = () => 'mine';
+    shareShaders(new Mesh(new BoxGeometry(), patched));
+    expect(keyOf(patched)).toBe('mine');
+  });
+
+  it('gives a flat colour only the white picture', () => {
+    const flat = new MeshBasicMaterial();
+    const before = flat.customProgramCacheKey();
+    shareShaders(new Mesh(new BoxGeometry(), flat));
+    expect(flat.map).not.toBeNull();
+    expect(flat.customProgramCacheKey()).toBe(before);
   });
 });

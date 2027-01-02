@@ -14,6 +14,8 @@ function applyNotes(model: Group) {
     part.castShadow = part.userData.shadow !== false;
     const material = part.material as Material;
     if (material.userData.toneMapped === false) material.toneMapped = false;
+    // Glass seen from both sides would be drawn in two rounds, each with its own shader.
+    material.forceSinglePass = true;
   });
   return model;
 }

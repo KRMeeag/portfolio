@@ -44,15 +44,18 @@ export function createLights(scene: Scene, options: LightOptions) {
   const key = new DirectionalLight('#fff6ea', 2.4);
   key.position.set(KEY_OFFSET[0], KEY_OFFSET[1], KEY_OFFSET[2] + z);
   key.target.position.z = z;
-  key.castShadow = shadowSize !== undefined;
-  if (shadowSize) key.shadow.mapSize.set(shadowSize, shadowSize);
+  // Without shadows it still has an empty shadow map. Scenes with the same kinds of light share shaders.
+  key.castShadow = true;
+  key.shadow.autoUpdate = shadowSize !== undefined;
+  key.shadow.needsUpdate = true;
+  key.shadow.mapSize.setScalar(shadowSize ?? 1);
   Object.assign(key.shadow.camera, {
     left: -reach,
     right: reach,
     top: reach,
     bottom: -reach,
     near: 1,
-    far: 40,
+    far: shadowSize ? 40 : 1.01,
   });
   key.shadow.radius = 2;
   key.shadow.bias = -0.0004;

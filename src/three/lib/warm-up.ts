@@ -9,6 +9,7 @@ import {
   type Scene,
   type WebGLRenderer,
 } from 'three';
+import { shareShaders } from './share-shaders';
 
 /** How much of each frame the preparation may take. */
 const SHARE = {
@@ -97,6 +98,7 @@ export function createWarmUp(renderer: WebGLRenderer) {
       if (object instanceof Light) object.layers.enable(LAYER);
       else if (isPart(object) && !warm.has(object)) cold.push(object);
     });
+    cold.forEach(shareShaders);
 
     // The browser builds shaders beside its other work, as long as nothing needs them yet.
     let building = 0;
